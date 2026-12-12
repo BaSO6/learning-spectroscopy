@@ -1,0 +1,38 @@
+{
+  "experiment": "Rev6_MMLU_GSM8K_Capability_Preservation_Ouro_1.4B",
+  "elapsed_sec": 122.72508454322815,
+  "arms": {
+    "W0_untouched": {
+      "mmlu_n": 116,
+      "mmlu_acc": 0.6896551724137931,
+      "mmlu_choice_nll": 0.9030539218771271,
+      "gsm8k_n": 59,
+      "gsm8k_ans_nll": 0.8279013329046251,
+      "gsm8k_ans_ppl": 2.288510874504267
+    },
+    "D0_plain": {
+      "mmlu_n": 116,
+      "mmlu_acc": 0.6982758620689655,
+      "mmlu_choice_nll": 0.9020881750415638,
+      "gsm8k_n": 59,
+      "gsm8k_ans_nll": 0.8388933898613092,
+      "gsm8k_ans_ppl": 2.3138050793719196
+    },
+    "D4_prospective": {
+      "mmlu_n": 116,
+      "mmlu_acc": 0.6810344827586207,
+      "mmlu_choice_nll": 0.8784511996849499,
+      "gsm8k_n": 59,
+      "gsm8k_ans_nll": 0.8415938931507628,
+      "gsm8k_ans_ppl": 2.3200619621637255
+    },
+    "D5_random_pool": {
+      "mmlu_n": 116,
+      "mmlu_acc": 0.6896551724137931,
+      "mmlu_choice_nll": 0.9158588268277102,
+      "gsm8k_n": 59,
+      "gsm8k_ans_nll": 0.8360399148771939,
+      "gsm8k_ans_ppl": 2.307212105376504
+    }
+  }
+}

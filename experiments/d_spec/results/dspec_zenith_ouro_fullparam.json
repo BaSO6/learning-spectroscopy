@@ -1,0 +1,89 @@
+{
+  "elapsed_s": 108.9,
+  "ouro_2x2_precision_eta_audit": {
+    "bf16_eta0.005": {
+      "inv_cos": 0.4924,
+      "inv_r2": -2.2529,
+      "res_in_mean": 0.9422,
+      "res_oob_trunc": 1.0671,
+      "res_oob_pair": 0.9362,
+      "oob_auroc": 0.5312
+    },
+    "bf16_eta0.02": {
+      "inv_cos": 0.8896,
+      "inv_r2": 0.6463,
+      "res_in_mean": 0.6299,
+      "res_oob_trunc": 0.9281,
+      "res_oob_pair": 0.306,
+      "oob_auroc": 0.4688
+    },
+    "fp32_eta0.005": {
+      "inv_cos": 0.9989,
+      "inv_r2": 0.9971,
+      "res_in_mean": 0.0621,
+      "res_oob_trunc": 0.156,
+      "res_oob_pair": 0.8311,
+      "oob_auroc": 0.9688
+    },
+    "fp32_eta0.02": {
+      "inv_cos": 0.997,
+      "inv_r2": 0.9929,
+      "res_in_mean": 0.0216,
+      "res_oob_trunc": 0.6307,
+      "res_oob_pair": 0.8328,
+      "oob_auroc": 1.0
+    }
+  },
+  "ouro_fullparam_o1_o6": {
+    "elapsed_s": 92.1,
+    "training_scope": "FULL_PARAMETER_BF16_GRAD_CKPT",
+    "peak_vram_gb": 13.46,
+    "o2_exact_sec34_fixed_depth_lm_max_diff": 0.0,
+    "base_exit_pdf": [
+      0.003,
+      0.0,
+      0.0,
+      0.9969
+    ],
+    "exit_pdf_by_mech": {
+      "O1_sec33_exact": [
+        0.0442,
+        0.0025,
+        0.0005,
+        0.9528
+      ],
+      "O2_sec34_exact": [
+        0.3521,
+        0.0133,
+        0.0817,
+        0.5529
+      ],
+      "O3_full_sft": [
+        0.0085,
+        0.0006,
+        0.0,
+        0.9909
+      ],
+      "O4_trunc_k2": [
+        0.003,
+        0.0,
+        0.0,
+        0.9969
+      ],
+      "O5_grpo": [
+        0.0038,
+        0.0,
+        0.0,
+        0.9962
+      ],
+      "O6_reinforce": [
+        0.0027,
+        0.0,
+        0.0,
+        0.9972
+      ]
+    },
+    "frozen_6cls_lm_only": "6/12 (0.500)",
+    "frozen_6cls_lm_plus_gate": "6/12 (0.500)"
+  }
+}

@@ -1,0 +1,928 @@
+{
+  "experiment": "byproduct_implicit_reward_ouro_1_4b_fp32",
+  "elapsed_sec": 391.30455350875854,
+  "id_pass": 9062,
+  "id_fail": 426,
+  "n_train_rollouts": 32,
+  "n_unseen_test_rollouts": 32,
+  "results": {
+    "A_plain_base": {
+      "pre_rl_mean_logit": 1.250344604253769,
+      "pre_rl_mean_abs_logit": 1.5408188998699188,
+      "judges": {
+        "pure_outcome": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.5702457156206471,
+              "spearman_rho": 0.5208944281524927,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.5855755884499648,
+              "walsh_r2": 0.34289876978852263,
+              "mean_abs": 1.289287507534027,
+              "mean": 0.8103843033313751
+            },
+            "delta_audit": {
+              "pearson_r": 0.34427219439553963,
+              "spearman_rho": 0.3016862170087976,
+              "native_binary_acc": 0.75,
+              "walsh_cos": 0.3536366825941818,
+              "walsh_r2": 0.12505890327621816,
+              "mean_abs": 0.5426169335842133,
+              "mean": -0.4399603009223938
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.5645272966080305,
+              "spearman_rho": 0.5388563049853372,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.5829999310678403,
+              "walsh_r2": 0.3398889196251066,
+              "mean_abs": 0.08845064789056778,
+              "mean": -0.061016567051410675
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.6795912943922534,
+              "spearman_rho": 0.6462609970674486,
+              "native_binary_acc": 0.8125,
+              "walsh_cos": 0.7114452875790365,
+              "walsh_r2": 0.5061543972184177,
+              "mean_abs": 1.5033454447984695,
+              "mean": -0.189265176653862
+            },
+            "delta_audit": {
+              "pearson_r": 0.6492410405932149,
+              "spearman_rho": 0.6107038123167156,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.7876887232972127,
+              "walsh_r2": 0.6204535248095928,
+              "mean_abs": 1.439609780907631,
+              "mean": -1.439609780907631
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.5266747295351145,
+              "spearman_rho": 0.4970674486803519,
+              "native_binary_acc": 0.84375,
+              "walsh_cos": 0.5451824953234814,
+              "walsh_r2": 0.29722395320713757,
+              "mean_abs": 0.43174704909324646,
+              "mean": -0.25999000668525696
+            }
+          }
+        },
+        "outcome_plus_process": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.6355454608358443,
+              "spearman_rho": 0.5945747800586509,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.6509114467127022,
+              "walsh_r2": 0.42368571146162337,
+              "mean_abs": 1.4754687994718552,
+              "mean": 1.1633211523294449
+            },
+            "delta_audit": {
+              "pearson_r": 0.3907486221111124,
+              "spearman_rho": 0.34750733137829903,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.41670117551637464,
+              "walsh_r2": 0.1736398696767285,
+              "mean_abs": 0.30315397679805756,
+              "mean": -0.08702345192432404
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.642523357739056,
+              "spearman_rho": 0.6352639296187682,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.6692003119121569,
+              "walsh_r2": 0.4478290574633286,
+              "mean_abs": 0.07509100809693336,
+              "mean": -0.039190541952848434
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.6599547217562182,
+              "spearman_rho": 0.7052785923753665,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.6760692146014344,
+              "walsh_r2": 0.45706958293180067,
+              "mean_abs": 1.6332965344190598,
+              "mean": -0.1497342437505722
+            },
+            "delta_audit": {
+              "pearson_r": 0.7467435028555455,
+              "spearman_rho": 0.7283724340175952,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.862199101659291,
+              "walsh_r2": 0.7433872909020881,
+              "mean_abs": 1.4000788480043411,
+              "mean": -1.4000788480043411
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6765786638476063,
+              "spearman_rho": 0.6414956011730205,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6840746057715802,
+              "walsh_r2": 0.4679580662615429,
+              "mean_abs": 0.6295792981982231,
+              "mean": -0.23087813705205917
+            }
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.4078346470598045,
+              "spearman_rho": 0.35300586510263926,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.4188079342307043,
+              "walsh_r2": 0.17540008577458976,
+              "mean_abs": 1.2907073199748993,
+              "mean": 0.7915224134922028
+            },
+            "delta_audit": {
+              "pearson_r": 0.25201005547794986,
+              "spearman_rho": 0.20931085043988265,
+              "native_binary_acc": 0.6875,
+              "walsh_cos": 0.2586642937075659,
+              "walsh_r2": 0.06690721683923395,
+              "mean_abs": 0.5250563323497772,
+              "mean": -0.45882219076156616
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.5143111940313161,
+              "spearman_rho": 0.41165689149560114,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.5256432871137233,
+              "walsh_r2": 0.27630086528772,
+              "mean_abs": 0.05552695691585541,
+              "mean": -0.01106312870979309
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.10354752048117986,
+              "spearman_rho": 0.22177419354838707,
+              "native_binary_acc": 0.4375,
+              "walsh_cos": 0.10509688115786235,
+              "walsh_r2": 0.01104535442910981,
+              "mean_abs": 1.6281535029411316,
+              "mean": 0.010993003845214844
+            },
+            "delta_audit": {
+              "pearson_r": -0.28524361882235666,
+              "spearman_rho": -0.2994868035190616,
+              "native_binary_acc": 0.46875,
+              "walsh_cos": -0.3118200181639287,
+              "walsh_r2": 0.0972317237277528,
+              "mean_abs": 1.2423581779003143,
+              "mean": -1.239351600408554
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.28680338794021043,
+              "spearman_rho": 0.21444281524926684,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.3024846667203817,
+              "walsh_r2": 0.09149697360094033,
+              "mean_abs": 0.3039611540734768,
+              "mean": -0.20050600543618202
+            }
+          }
+        },
+        "grpo_group_relative": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.6355454608358443,
+              "spearman_rho": 0.6348973607038122,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.6509114467127025,
+              "walsh_r2": 0.42368571146162326,
+              "mean_abs": 1.4754687994718552,
+              "mean": 1.1633211523294449
+            },
+            "delta_audit": {
+              "pearson_r": 0.3907486221111124,
+              "spearman_rho": 0.3636363636363636,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.41670117551637464,
+              "walsh_r2": 0.17363986967672862,
+              "mean_abs": 0.30315397679805756,
+              "mean": -0.08702345192432404
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.642523357739056,
+              "spearman_rho": 0.6381964809384163,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.6692003119121572,
+              "walsh_r2": 0.4478290574633286,
+              "mean_abs": 0.07509100809693336,
+              "mean": -0.039190541952848434
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.6599547217562182,
+              "spearman_rho": 0.7177419354838709,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.6760692146014347,
+              "walsh_r2": 0.4570695829318008,
+              "mean_abs": 1.6332965344190598,
+              "mean": -0.1497342437505722
+            },
+            "delta_audit": {
+              "pearson_r": 0.7467435028555455,
+              "spearman_rho": 0.6975806451612901,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.8621991016592909,
+              "walsh_r2": 0.7433872909020882,
+              "mean_abs": 1.4000788480043411,
+              "mean": -1.4000788480043411
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6765786638476063,
+              "spearman_rho": 0.6620234604105572,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6840746057715802,
+              "walsh_r2": 0.4679580662615431,
+              "mean_abs": 0.6295792981982231,
+              "mean": -0.23087813705205917
+            }
+          }
+        },
+        "null_zero_credit": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.219941348973607,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 1.5408188998699188,
+              "mean": 1.250344604253769
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.219941348973607,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 1.5408188998699188,
+              "mean": 1.250344604253769
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          }
+        }
+      }
+    },
+    "B_balanced_only": {
+      "pre_rl_mean_logit": -0.6920674592256546,
+      "pre_rl_mean_abs_logit": 0.6920674592256546,
+      "judges": {
+        "pure_outcome": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.5219282687304331,
+              "spearman_rho": 0.40762463343108496,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.5630834625674318,
+              "walsh_r2": 0.3170629858169284,
+              "mean_abs": 0.728153795003891,
+              "mean": -0.728153795003891
+            },
+            "delta_audit": {
+              "pearson_r": -0.07245620021890355,
+              "spearman_rho": -0.020894428152492667,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": -0.07537073929158634,
+              "walsh_r2": 0.005680748341360342,
+              "mean_abs": 0.036131277680397034,
+              "mean": -0.03608633577823639
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6876161899811098,
+              "spearman_rho": 0.6627565982404692,
+              "native_binary_acc": 0.90625,
+              "walsh_cos": 0.7272676855822856,
+              "walsh_r2": 0.5289182864922143,
+              "mean_abs": 0.019910242408514023,
+              "mean": -0.009698603302240372
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.4030946180204147,
+              "spearman_rho": 0.3082844574780058,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.4228833283367709,
+              "walsh_r2": 0.17883030938518496,
+              "mean_abs": 0.7489927858114243,
+              "mean": -0.7489927858114243
+            },
+            "delta_audit": {
+              "pearson_r": 0.022817614764620294,
+              "spearman_rho": 0.043255131964809374,
+              "native_binary_acc": 0.46875,
+              "walsh_cos": 0.024157888897635073,
+              "walsh_r2": 0.0005836035959904118,
+              "mean_abs": 0.12407824397087097,
+              "mean": -0.05692532658576965
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.5768273915560634,
+              "spearman_rho": 0.5876099706744868,
+              "native_binary_acc": 0.8125,
+              "walsh_cos": 0.5865676561456368,
+              "walsh_r2": 0.3440616152361855,
+              "mean_abs": 0.4538646750152111,
+              "mean": -0.3217058964073658
+            }
+          }
+        },
+        "outcome_plus_process": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.3319292873876366,
+              "spearman_rho": 0.23423753665689148,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.358841845837862,
+              "walsh_r2": 0.1287674703243239,
+              "mean_abs": 0.7055013030767441,
+              "mean": -0.7055013030767441
+            },
+            "delta_audit": {
+              "pearson_r": 0.05037448856693952,
+              "spearman_rho": 0.007331378299120234,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.0543935481892319,
+              "walsh_r2": 0.002958658084614041,
+              "mean_abs": 0.014179736375808716,
+              "mean": -0.013433843851089478
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.7739499241022264,
+              "spearman_rho": 0.7287390029325512,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.7938035533893962,
+              "walsh_r2": 0.630124081373632,
+              "mean_abs": 0.021370932459831238,
+              "mean": -0.006576359272003174
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.29294606144703234,
+              "spearman_rho": 0.22287390029325513,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.3087410133046255,
+              "walsh_r2": 0.09532101329636689,
+              "mean_abs": 0.7085539847612381,
+              "mean": -0.7085539847612381
+            },
+            "delta_audit": {
+              "pearson_r": 0.04474031097447006,
+              "spearman_rho": 0.06634897360703812,
+              "native_binary_acc": 0.4375,
+              "walsh_cos": 0.047418951108588715,
+              "walsh_r2": 0.002248556924238976,
+              "mean_abs": 0.10972830653190613,
+              "mean": -0.016486525535583496
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6494283230083743,
+              "spearman_rho": 0.752932551319648,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6541782909484084,
+              "walsh_r2": 0.4279492363481804,
+              "mean_abs": 0.6459627002477646,
+              "mean": -0.28367340564727783
+            }
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": -0.018152916977743048,
+              "spearman_rho": -0.20417888563049855,
+              "native_binary_acc": 0.5,
+              "walsh_cos": -0.019513460583765123,
+              "walsh_r2": 0.00038077514395418177,
+              "mean_abs": 0.7203237116336823,
+              "mean": -0.7203237116336823
+            },
+            "delta_audit": {
+              "pearson_r": 0.03283864380133195,
+              "spearman_rho": -0.009164222873900292,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.034788305702479955,
+              "walsh_r2": 0.0012102262136491904,
+              "mean_abs": 0.02825625240802765,
+              "mean": -0.02825625240802765
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.5101128172498113,
+              "spearman_rho": 0.3324780058651026,
+              "native_binary_acc": 0.59375,
+              "walsh_cos": 0.5575949874176443,
+              "walsh_r2": 0.3109121699932832,
+              "mean_abs": 0.009492781013250351,
+              "mean": -0.0005488283932209015
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.259668713845916,
+              "spearman_rho": 0.15909090909090906,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.2758098285164499,
+              "walsh_r2": 0.07607106150627352,
+              "mean_abs": 0.7552768588066101,
+              "mean": -0.7552768588066101
+            },
+            "delta_audit": {
+              "pearson_r": 0.32880250626351587,
+              "spearman_rho": 0.30315249266862165,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.3538996445210977,
+              "walsh_r2": 0.1252449583921592,
+              "mean_abs": 0.18466176092624664,
+              "mean": -0.0632093995809555
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.432593187897983,
+              "spearman_rho": 0.26392961876832843,
+              "native_binary_acc": 0.59375,
+              "walsh_cos": 0.44477145258010176,
+              "walsh_r2": 0.1978216450302136,
+              "mean_abs": 0.25980595126748085,
+              "mean": -0.12934629246592522
+            }
+          }
+        },
+        "grpo_group_relative": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.3319292873876366,
+              "spearman_rho": 0.24376832844574778,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.3588418458378619,
+              "walsh_r2": 0.12876747032432379,
+              "mean_abs": 0.7055013030767441,
+              "mean": -0.7055013030767441
+            },
+            "delta_audit": {
+              "pearson_r": 0.05037448856693951,
+              "spearman_rho": 0.05498533724340175,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.05439354818923179,
+              "walsh_r2": 0.002958658084614263,
+              "mean_abs": 0.014179736375808716,
+              "mean": -0.013433843851089478
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.7739499241022264,
+              "spearman_rho": 0.7434017595307918,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.7938035533893963,
+              "walsh_r2": 0.6301240813736323,
+              "mean_abs": 0.021370932459831238,
+              "mean": -0.006576359272003174
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.2929460614470323,
+              "spearman_rho": 0.2558651026392962,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.30874101330462533,
+              "walsh_r2": 0.09532101329636711,
+              "mean_abs": 0.7085539847612381,
+              "mean": -0.7085539847612381
+            },
+            "delta_audit": {
+              "pearson_r": 0.04474031097447006,
+              "spearman_rho": 0.09640762463343108,
+              "native_binary_acc": 0.4375,
+              "walsh_cos": 0.04741895110858865,
+              "walsh_r2": 0.002248556924238976,
+              "mean_abs": 0.10972830653190613,
+              "mean": -0.016486525535583496
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6494283230083743,
+              "spearman_rho": 0.7727272727272726,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6541782909484085,
+              "walsh_r2": 0.4279492363481805,
+              "mean_abs": 0.6459627002477646,
+              "mean": -0.28367340564727783
+            }
+          }
+        },
+        "null_zero_credit": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.0975073313782991,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.6920674592256546,
+              "mean": -0.6920674592256546
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.0975073313782991,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.6920674592256546,
+              "mean": -0.6920674592256546
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          }
+        }
+      }
+    },
+    "C_coupled_neutral_prep": {
+      "pre_rl_mean_logit": 0.014198333024978638,
+      "pre_rl_mean_abs_logit": 0.061374813318252563,
+      "judges": {
+        "pure_outcome": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.5424755256313127,
+              "spearman_rho": 0.42741935483870963,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.5902370788746171,
+              "walsh_r2": 0.34837980927844103,
+              "mean_abs": 0.06458315253257751,
+              "mean": 0.03198915719985962
+            },
+            "delta_audit": {
+              "pearson_r": 0.11780662948390427,
+              "spearman_rho": 0.09200879765395893,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.1428348046382205,
+              "walsh_r2": 0.020401781416038434,
+              "mean_abs": 0.01802241802215576,
+              "mean": 0.01779082417488098
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.639636020739279,
+              "spearman_rho": 0.7452346041055719,
+              "native_binary_acc": 0.75,
+              "walsh_cos": 0.7327630312925099,
+              "walsh_r2": 0.5369416600289878,
+              "mean_abs": 0.01584930345416069,
+              "mean": -0.011054325848817825
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.5855307965058575,
+              "spearman_rho": 0.5707478005865102,
+              "native_binary_acc": 0.6875,
+              "walsh_cos": 0.6135499793104459,
+              "walsh_r2": 0.3764435771118485,
+              "mean_abs": 0.10987049341201782,
+              "mean": 0.07770577073097229
+            },
+            "delta_audit": {
+              "pearson_r": 0.44452469528027705,
+              "spearman_rho": 0.3350439882697947,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.5008188860618246,
+              "walsh_r2": 0.2508195566362068,
+              "mean_abs": 0.07730868458747864,
+              "mean": 0.06350743770599365
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.6702531478191944,
+              "spearman_rho": 0.597140762463343,
+              "native_binary_acc": 0.8125,
+              "walsh_cos": 0.6771852273890473,
+              "walsh_r2": 0.4585798321939557,
+              "mean_abs": 0.26499536260962486,
+              "mean": -0.16842781379818916
+            }
+          }
+        },
+        "outcome_plus_process": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.44205013615576033,
+              "spearman_rho": 0.439882697947214,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.4784434124198467,
+              "walsh_r2": 0.2289080988879476,
+              "mean_abs": 0.061690688133239746,
+              "mean": 0.02227124571800232
+            },
+            "delta_audit": {
+              "pearson_r": 0.06243559153322257,
+              "spearman_rho": 0.10410557184750732,
+              "native_binary_acc": 0.5625,
+              "walsh_cos": 0.07002279901559635,
+              "walsh_r2": 0.004903192381978672,
+              "mean_abs": 0.008222371339797974,
+              "mean": 0.008072912693023682
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.7683367834535815,
+              "spearman_rho": 0.7474340175953078,
+              "native_binary_acc": 0.59375,
+              "walsh_cos": 0.8076530183260143,
+              "walsh_r2": 0.652303398011121,
+              "mean_abs": 0.015550728887319565,
+              "mean": -0.0032431967556476593
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.4856638488905067,
+              "spearman_rho": 0.4010263929618768,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.5302557874456646,
+              "walsh_r2": 0.2811712001196216,
+              "mean_abs": 0.08874011039733887,
+              "mean": 0.051403045654296875
+            },
+            "delta_audit": {
+              "pearson_r": 0.31558606127366956,
+              "spearman_rho": 0.2287390029325513,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.36634125754428354,
+              "walsh_r2": 0.1342059169791271,
+              "mean_abs": 0.05987563729286194,
+              "mean": 0.03720471262931824
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.66093459246727,
+              "spearman_rho": 0.7456011730205278,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6655464228581666,
+              "walsh_r2": 0.4429520409793015,
+              "mean_abs": 0.506161279976368,
+              "mean": -0.1353631094098091
+            }
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": -0.045902884999734966,
+              "spearman_rho": -0.026759530791788853,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": -0.04989883450648554,
+              "walsh_r2": 0.0024898936851056597,
+              "mean_abs": 0.0657326877117157,
+              "mean": 0.031202048063278198
+            },
+            "delta_audit": {
+              "pearson_r": 0.05835973875966689,
+              "spearman_rho": -0.007331378299120234,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.06801683389348158,
+              "walsh_r2": 0.0046262896928934705,
+              "mean_abs": 0.017496496438980103,
+              "mean": 0.01700371503829956
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.43261513154933384,
+              "spearman_rho": 0.5076979472140762,
+              "native_binary_acc": 0.78125,
+              "walsh_cos": 0.5680612221115174,
+              "walsh_r2": 0.3226935520668308,
+              "mean_abs": 0.00866929441690445,
+              "mean": -0.0025736019015312195
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": -0.015350148762593167,
+              "spearman_rho": -0.041788856304985335,
+              "native_binary_acc": 0.4375,
+              "walsh_cos": -0.01581875189198058,
+              "walsh_r2": 0.0002502329114200119,
+              "mean_abs": 0.1152859628200531,
+              "mean": 0.024440854787826538
+            },
+            "delta_audit": {
+              "pearson_r": 0.010641337900850447,
+              "spearman_rho": -0.08870967741935483,
+              "native_binary_acc": 0.40625,
+              "walsh_cos": 0.01125026798548357,
+              "walsh_r2": 0.00012656852974524124,
+              "mean_abs": 0.08643051981925964,
+              "mean": 0.0102425217628479
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.512369105526717,
+              "spearman_rho": 0.3779325513196481,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.5265809426680116,
+              "walsh_r2": 0.2772874891811318,
+              "mean_abs": 0.1325315125286579,
+              "mean": -0.06601090356707573
+            }
+          }
+        },
+        "grpo_group_relative": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.44205013615576033,
+              "spearman_rho": 0.41129032258064513,
+              "native_binary_acc": 0.71875,
+              "walsh_cos": 0.4784434124198466,
+              "walsh_r2": 0.22890809888794772,
+              "mean_abs": 0.061690688133239746,
+              "mean": 0.02227124571800232
+            },
+            "delta_audit": {
+              "pearson_r": 0.06243559153322257,
+              "spearman_rho": 0.11950146627565982,
+              "native_binary_acc": 0.5625,
+              "walsh_cos": 0.07002279901559644,
+              "walsh_r2": 0.004903192381978672,
+              "mean_abs": 0.008222371339797974,
+              "mean": 0.008072912693023682
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.7683367834535815,
+              "spearman_rho": 0.7818914956011729,
+              "native_binary_acc": 0.59375,
+              "walsh_cos": 0.8076530183260142,
+              "walsh_r2": 0.652303398011121,
+              "mean_abs": 0.015550728887319565,
+              "mean": -0.0032431967556476593
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.4856638488905067,
+              "spearman_rho": 0.38782991202346034,
+              "native_binary_acc": 0.65625,
+              "walsh_cos": 0.5302557874456646,
+              "walsh_r2": 0.2811712001196217,
+              "mean_abs": 0.08874011039733887,
+              "mean": 0.051403045654296875
+            },
+            "delta_audit": {
+              "pearson_r": 0.31558606127366956,
+              "spearman_rho": 0.25366568914956006,
+              "native_binary_acc": 0.53125,
+              "walsh_cos": 0.3663412575442836,
+              "walsh_r2": 0.13420591697912732,
+              "mean_abs": 0.05987563729286194,
+              "mean": 0.03720471262931824
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.66093459246727,
+              "spearman_rho": 0.75,
+              "native_binary_acc": 0.625,
+              "walsh_cos": 0.6655464228581667,
+              "walsh_r2": 0.44295204097930185,
+              "mean_abs": 0.506161279976368,
+              "mean": -0.1353631094098091
+            }
+          }
+        },
+        "null_zero_credit": {
+          "sgd_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.10740469208211142,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.061374813318252563,
+              "mean": 0.014198333024978638
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          },
+          "adamw_1step": {
+            "raw_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 0.10740469208211142,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.061374813318252563,
+              "mean": 0.014198333024978638
+            },
+            "delta_audit": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            },
+            "dpo_self_reward": {
+              "pearson_r": 0.0,
+              "spearman_rho": 1.0,
+              "native_binary_acc": 0.5,
+              "walsh_cos": 0.0,
+              "walsh_r2": 0.0,
+              "mean_abs": 0.0,
+              "mean": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

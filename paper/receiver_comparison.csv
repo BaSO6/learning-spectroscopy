@@ -1,0 +1,10 @@
+update_source,receiver,relative_l2_error
+D0_plain,D0_plain,0.3950494642109443
+D0_plain,D4_prospective,0.11574986481423075
+D0_plain,D5_random_pool,0.11597062696578282
+D4_prospective,D0_plain,0.06230247469796931
+D4_prospective,D4_prospective,0.20758586122111106
+D4_prospective,D5_random_pool,0.49852141379268494
+D5_random_pool,D0_plain,0.2939828597602668
+D5_random_pool,D4_prospective,0.2478915169686337
+D5_random_pool,D5_random_pool,0.6259905318431932

@@ -1,0 +1,51 @@
+{
+  "campaign": "dynamic_causal_r1_r4",
+  "created_at": "2026-12-05T14:55:00+08:00",
+  "precision": "strict_IEEE754_FP32_allow_tf32_False",
+  "statistics": "exact_Student_t_95pct_CI_df5_tcrit_2.5705818",
+  "hardware": {
+    "ouro_1.4b": "Zenith 1x A100-80GB (ByteDance/Ouro-1.4B FP32, 79.7M shared Attn+MLP)",
+    "small_4loop": "Huawei 2x A100-80GB (Shared 4-Loop Transformer, 6-12 seeds)"
+  },
+  "deliverables": {
+    "report": "REPORT.md",
+    "theory": "THEORY.md",
+    "manifest": "MANIFEST.json"
+  },
+  "scripts": [
+    "scripts/exp_r1_r2_ouro_zenith.py",
+    "scripts/exp_r3_r4_dynamic_ouro_zenith.py",
+    "scripts/exp_r1_r2_small_confirm_gpu1.py",
+    "scripts/exp_r4_free_dynamics_small_gpu0.py",
+    "scripts/generate_r1_r4_figures.py"
+  ],
+  "results": [
+    "results/r1_r2_ouro.json",
+    "results/r3_r4_dynamic_ouro.json",
+    "results/r1_r2_small.json",
+    "results/r4_free_dynamics_small.json"
+  ],
+  "figures": [
+    "figures/fig01_r1_3x3_cross_observability.png",
+    "figures/fig02_r2_exact_four_corner_adamw.png",
+    "figures/fig03_r3_dynamic_gradient_ouro.png",
+    "figures/fig04_r4_free_dynamics_ouro_16step.png",
+    "figures/fig05_r4_free_dynamics_small_32step.png"
+  ],
+  "key_metrics": {
+    "r1_ouro_d4_receiver_min_R2": 0.9214980150246678,
+    "r1_ouro_d5_receiver_min_R2": 0.5475043041651793,
+    "r1_ouro_d0_receiver_min_R2": 0.6839954860593471,
+    "r2_ouro_identity_exactness_err": 0.0,
+    "r2_ouro_zero_IU_readout_norm_D0_vs_D4": [9.168657333982637, 3.4316447688088627],
+    "r2_ouro_interactive_readout_share_D0_vs_D4": [0.07905985859854105, 0.038795152860408334],
+    "r2_ouro_blackbox_linearJ0_cos_D0_vs_D4": [0.6588930928104716, 0.5850032442813674],
+    "r3_ouro_dynamic_step_param_R2": 0.9985112255468389,
+    "r3_ouro_dynamic_step_dir_cos": 0.9998417754904372,
+    "r3_ouro_Q0_coverage_min": 0.6755103449754151,
+    "r4_ouro_16step_unseen_probe_R2": 0.9896779195161923,
+    "r4_ouro_16step_param_traj_R2": 0.9886357396026408,
+    "r4_small_32step_confirm_unseen_probe_R2": [0.9990260793591869, 0.0011365051391827113],
+    "r4_small_t16_evolved_interaction_cos_confirm": [0.9999978641668955, 3.1070823222317977e-06]
+  }
+}

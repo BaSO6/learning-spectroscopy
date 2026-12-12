@@ -1,0 +1,88 @@
+{
+  "experiment": "p1_ouro_1_4b_competition_selfcat",
+  "elapsed_sec": 238.56788873672485,
+  "results": {
+    "base_math_acc": 0.9375,
+    "prep_math_acc": 1.0,
+    "pre_rl_p_yes_mean": 0.4616423510015011,
+    "pre_rl_unseen_self_cat_acc": 1.0,
+    "pre_rl_abs_f0": 0.13049155473709106,
+    "judges": {
+      "ord1_out": {
+        "pos": {
+          "grad_norm": 17.80817985534668,
+          "mean_abs_df": 1.7050327062606812,
+          "self_cat_acc": 0.8125,
+          "full_vocab_acc": 0.5,
+          "rank_acc": 0.5,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.875,
+          "post_math_acc": 1.0
+        },
+        "neg": {
+          "grad_norm": 17.80817985534668,
+          "mean_abs_df": 1.1831077337265015,
+          "self_cat_acc": 0.5625,
+          "full_vocab_acc": 0.5625,
+          "rank_acc": 0.5625,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.6875,
+          "post_math_acc": 1.0
+        },
+        "full_vocab_mean": 0.53125,
+        "L1_mean": 0.78125,
+        "both_signflip_full_vocab": 0.46875
+      },
+      "ord2_xor": {
+        "pos": {
+          "grad_norm": 14.828592300415039,
+          "mean_abs_df": 0.5053180456161499,
+          "self_cat_acc": 1.0,
+          "full_vocab_acc": 0.5,
+          "rank_acc": 0.5,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.46875,
+          "post_math_acc": 1.0
+        },
+        "neg": {
+          "grad_norm": 14.828592300415039,
+          "mean_abs_df": 0.4476565718650818,
+          "self_cat_acc": 0.8125,
+          "full_vocab_acc": 0.71875,
+          "rank_acc": 0.71875,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.4375,
+          "post_math_acc": 1.0
+        },
+        "full_vocab_mean": 0.609375,
+        "L1_mean": 0.453125,
+        "both_signflip_full_vocab": 0.46875
+      },
+      "ord3_parity": {
+        "pos": {
+          "grad_norm": 15.826480865478516,
+          "mean_abs_df": 1.2710524201393127,
+          "self_cat_acc": 1.0,
+          "full_vocab_acc": 0.5,
+          "rank_acc": 0.5,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.65625,
+          "post_math_acc": 1.0
+        },
+        "neg": {
+          "grad_norm": 15.826480865478516,
+          "mean_abs_df": 1.023975670337677,
+          "self_cat_acc": 0.71875,
+          "full_vocab_acc": 0.40625,
+          "rank_acc": 0.40625,
+          "legal_rate": 1.0,
+          "L1_centered_acc": 0.4375,
+          "post_math_acc": 0.9375
+        },
+        "full_vocab_mean": 0.453125,
+        "L1_mean": 0.546875,
+        "both_signflip_full_vocab": 0.375
+      }
+    }
+  }
+}

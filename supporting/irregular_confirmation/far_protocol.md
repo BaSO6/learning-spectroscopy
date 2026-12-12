@@ -1,0 +1,3 @@
+# Additional extrapolation after the first holdout
+
+On the first holdout the true period-99 model was called period 18. To evaluate whether the fitted short mask extrapolates, retain every fitted winner, its window, and its slope without changes. Measure all five confirmation endpoints at every n=94..192 inclusive (99 consecutive lengths, covering the actual long period once), d=9,17,25, g=1, 24 paired trials per cell. Follow the same group-centering and R² rule; require R²≥0.10. This farther test was chosen after the first false positive was revealed and is a follow-up, not part of the original held-out score.

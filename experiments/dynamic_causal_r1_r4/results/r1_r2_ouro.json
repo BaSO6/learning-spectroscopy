@@ -1,0 +1,120 @@
+{
+  "experiment": "R1_R2_real_Ouro_1.4B_79.7M",
+  "elapsed_sec": 344.1029486656189,
+  "r1_3x3_matrix": {
+    "D0_plain": {
+      "D0_plain": {
+        "param_R2": 0.6839954860593471,
+        "mean_l2_err": 0.003072249307674215,
+        "rel_l2_err": 0.3950494642109443,
+        "sigma_min_A_on_Qsrc": 33.11408152488592
+      },
+      "D4_prospective": {
+        "param_R2": 0.9722540102939005,
+        "mean_l2_err": 0.0009001719385930322,
+        "rel_l2_err": 0.11574986481423075,
+        "sigma_min_A_on_Qsrc": 10.142282750836008
+      },
+      "D5_random_pool": {
+        "param_R2": 0.9692534945354049,
+        "mean_l2_err": 0.0009018887776947412,
+        "rel_l2_err": 0.11597062696578282,
+        "sigma_min_A_on_Qsrc": 4.253632149241801
+      }
+    },
+    "D4_prospective": {
+      "D0_plain": {
+        "param_R2": 0.9941974884431584,
+        "mean_l2_err": 0.0005468770968590646,
+        "rel_l2_err": 0.06230247469796931,
+        "sigma_min_A_on_Qsrc": 31.141396508730498
+      },
+      "D4_prospective": {
+        "param_R2": 0.942667547831975,
+        "mean_l2_err": 0.0018221419563818721,
+        "rel_l2_err": 0.20758586122111106,
+        "sigma_min_A_on_Qsrc": 24.906401486185917
+      },
+      "D5_random_pool": {
+        "param_R2": 0.6050963490861553,
+        "mean_l2_err": 0.004375908739077841,
+        "rel_l2_err": 0.49852141379268494,
+        "sigma_min_A_on_Qsrc": 4.513014915981767
+      }
+    },
+    "D5_random_pool": {
+      "D0_plain": {
+        "param_R2": 0.93070076204568,
+        "mean_l2_err": 0.0020823566156427504,
+        "rel_l2_err": 0.2939828597602668,
+        "sigma_min_A_on_Qsrc": 36.661530438135244
+      },
+      "D4_prospective": {
+        "param_R2": 0.9214980150246678,
+        "mean_l2_err": 0.001755879716056556,
+        "rel_l2_err": 0.2478915169686337,
+        "sigma_min_A_on_Qsrc": 11.309329832631965
+      },
+      "D5_random_pool": {
+        "param_R2": 0.5475043041651793,
+        "mean_l2_err": 0.004434052809665118,
+        "rel_l2_err": 0.6259905318431932,
+        "sigma_min_A_on_Qsrc": 9.967667086057745
+      }
+    }
+  },
+  "r2_four_corner_adamw": {
+    "D0_plain": {
+      "exact_zero_IU_neg_ctrl": {
+        "identity_exactness_err": 0.0,
+        "norm_I_U_true": 0.0,
+        "norm_I_f": 9.168657333983637,
+        "norm_I_learning": 0.0,
+        "norm_I_readout": 9.168657333982637,
+        "learning_energy_share": 0.0,
+        "readout_curvature_share": 1.0,
+        "blackbox_I_U_dir_cos": null,
+        "blackbox_I_U_rel_mag_err": null,
+        "blackbox_neg_ctrl_norm_ratio": 0.03438348792579603
+      },
+      "interactive_real_adamw": {
+        "identity_exactness_err": 0.0,
+        "norm_I_U_true": 0.3307487368583679,
+        "norm_I_f": 28.59842937817704,
+        "norm_I_learning": 33.13248478153455,
+        "norm_I_readout": 9.70769945183323,
+        "learning_energy_share": 0.9209401414014589,
+        "readout_curvature_share": 0.07905985859854105,
+        "blackbox_I_U_dir_cos": 0.6588930928104716,
+        "blackbox_I_U_rel_mag_err": 0.11676105190164279,
+        "blackbox_neg_ctrl_norm_ratio": null
+      }
+    },
+    "D4_prospective": {
+      "exact_zero_IU_neg_ctrl": {
+        "identity_exactness_err": 0.0,
+        "norm_I_U_true": 0.0,
+        "norm_I_f": 3.431644768809863,
+        "norm_I_learning": 0.0,
+        "norm_I_readout": 3.4316447688088627,
+        "learning_energy_share": 0.0,
+        "readout_curvature_share": 1.0,
+        "blackbox_I_U_dir_cos": null,
+        "blackbox_I_U_rel_mag_err": null,
+        "blackbox_neg_ctrl_norm_ratio": 0.07904501035551036
+      },
+      "interactive_real_adamw": {
+        "identity_exactness_err": 0.0,
+        "norm_I_U_true": 1.0364837646484375,
+        "norm_I_f": 27.125771494370646,
+        "norm_I_learning": 23.019488637408546,
+        "norm_I_readout": 4.624624008294764,
+        "learning_energy_share": 0.9612048471395918,
+        "readout_curvature_share": 0.038795152860408334,
+        "blackbox_I_U_dir_cos": 0.5850032442813674,
+        "blackbox_I_U_rel_mag_err": 0.5186020559097938,
+        "blackbox_neg_ctrl_norm_ratio": null
+      }
+    }
+  }
+}

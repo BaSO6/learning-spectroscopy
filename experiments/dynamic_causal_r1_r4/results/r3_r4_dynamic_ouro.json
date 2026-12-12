@@ -1,0 +1,62 @@
+{
+  "experiment": "R3_R4_dynamic_gradient_and_free_dynamics_Ouro_1.4B",
+  "elapsed_sec": 323.0624649524689,
+  "r3_dynamic_gradient": {
+    "dynamic_step_param_R2": 0.9985112255468389,
+    "dynamic_step_dir_cos": 0.9998417754904372,
+    "Q0_subspace_coverage_mean": 0.9582133179804818,
+    "Q0_subspace_coverage_min": 0.6755103449754151
+  },
+  "r4_free_dynamics": {
+    "beta_hat": 0.65,
+    "true_beta": 0.65,
+    "unseen_probe_R2": {
+      "1": {
+        "free_dyn_nl": 0.9957960609669922,
+        "linear_base": 0.9403930046589271,
+        "no_hist_base": 0.9957960609669922,
+        "persistence": -4.8362282532271745
+      },
+      "4": {
+        "free_dyn_nl": 0.9951202303334229,
+        "linear_base": 0.9338652147801707,
+        "no_hist_base": -0.9610978412453297,
+        "persistence": -5.335478603812997
+      },
+      "8": {
+        "free_dyn_nl": 0.9565863975054184,
+        "linear_base": -7.208712316743181,
+        "no_hist_base": -6.949094751238809,
+        "persistence": -43.727896545769305
+      },
+      "16": {
+        "free_dyn_nl": 0.9896779195161923,
+        "linear_base": -0.5076460013655919,
+        "no_hist_base": -3.304292373706012,
+        "persistence": -9.185323489261211
+      }
+    },
+    "param_traj_R2": {
+      "1": {
+        "free_dyn_nl": 0.9987417343237204,
+        "linear_base": 0.9826609746405818,
+        "no_hist_base": 0.9987417343237204
+      },
+      "4": {
+        "free_dyn_nl": 0.9970772692597457,
+        "linear_base": 0.9585861732426482,
+        "no_hist_base": -0.14019524970866382
+      },
+      "8": {
+        "free_dyn_nl": 0.9836153055009216,
+        "linear_base": -1.526296219377123,
+        "no_hist_base": -2.2692980021934837
+      },
+      "16": {
+        "free_dyn_nl": 0.9886357396026408,
+        "linear_base": -0.2048691730044614,
+        "no_hist_base": -4.280145153383374
+      }
+    }
+  }
+}

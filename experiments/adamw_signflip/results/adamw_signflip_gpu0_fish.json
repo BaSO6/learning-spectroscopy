@@ -1,0 +1,30 @@
+{
+  "elapsed_s": 26.3,
+  "n_seeds": 8,
+  "summary": {
+    "outcome_plus_process": {
+      "coord_r": 1.0,
+      "coord_r2": 1.0,
+      "coord_walsh_r2": 1.0,
+      "probe_r": 1.0,
+      "probe_walsh_r2": 1.0,
+      "c_perp_ratio": 0.18858
+    },
+    "unknown_xor_nonlinear": {
+      "coord_r": 1.0,
+      "coord_r2": 1.0,
+      "coord_walsh_r2": 1.0,
+      "probe_r": 1.0,
+      "probe_walsh_r2": 1.0,
+      "c_perp_ratio": 0.13642
+    },
+    "mixed_1_2_3": {
+      "coord_r": 1.0,
+      "coord_r2": 1.0,
+      "coord_walsh_r2": 1.0,
+      "probe_r": 1.0,
+      "probe_walsh_r2": 1.0,
+      "c_perp_ratio": 0.20654
+    }
+  }
+}

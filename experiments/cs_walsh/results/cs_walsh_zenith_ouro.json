@@ -1,0 +1,91 @@
+{
+  "elapsed_s": 15.4,
+  "n_attr": 6,
+  "n_walsh": 64,
+  "M_samples": 16,
+  "results": {
+    "mixed_1_2_3": {
+      "single_depth": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -2.16523,
+        "omp_exact": false,
+        "omp_r2": -0.46277,
+        "omp_discovered": {
+          "1": 0.014,
+          "concise": 0.148,
+          "proc*words": 0.936
+        }
+      },
+      "stacked_4loop": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -0.37162,
+        "omp_exact": false,
+        "omp_r2": -0.58699,
+        "omp_discovered": {
+          "1": 0.007,
+          "out": -0.117,
+          "concise": 0.155,
+          "out*words": -0.532,
+          "proc*words": 1.247,
+          "concise*words": 0.087
+        }
+      }
+    },
+    "high_2_3_4": {
+      "single_depth": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -3.30913,
+        "omp_exact": false,
+        "omp_r2": -0.12574,
+        "omp_discovered": {
+          "concise*check": -0.513
+        }
+      },
+      "stacked_4loop": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -0.20826,
+        "omp_exact": false,
+        "omp_r2": -4.94766,
+        "omp_discovered": {
+          "out": -0.066,
+          "out*concise": 1.767,
+          "out*words": 0.717,
+          "proc*words": 1.544,
+          "proc*check": 2.074,
+          "concise*words": 0.133
+        }
+      }
+    },
+    "triple_plus_quad": {
+      "single_depth": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -0.08801,
+        "omp_exact": false,
+        "omp_r2": -0.00052,
+        "omp_discovered": {
+          "1": -0.031
+        }
+      },
+      "stacked_4loop": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": -0.12238,
+        "omp_exact": false,
+        "omp_r2": -0.76519,
+        "omp_discovered": {
+          "1": -0.017,
+          "out": -0.082,
+          "words": 0.106,
+          "out*concise": 0.065,
+          "out*words": -0.314,
+          "proc*check": -1.124
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "experiment": "track2_ouro_1_4b_self_category_fullvocab",
+  "elapsed_sec": 286.73591589927673,
+  "results": {
+    "pre_rl_unseen_self_cat_acc": 1.0,
+    "judges": {
+      "ord1_out": {
+        "pos": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.5,
+          "single_yes_no_rank_acc": 0.5,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.6875,
+          "single_mean_odds": -0.33349597454071045,
+          "single_std_odds": 0.12550667620147293,
+          "pair_full_vocab_acc": 0.46875,
+          "pair_rank_acc": 0.46875,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        },
+        "neg": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.5,
+          "single_yes_no_rank_acc": 0.5,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.3125,
+          "single_mean_odds": -0.07079970836639404,
+          "single_std_odds": 0.11270111012573998,
+          "pair_full_vocab_acc": 0.53125,
+          "pair_rank_acc": 0.53125,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        }
+      },
+      "ord2_xor": {
+        "pos": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.5,
+          "single_yes_no_rank_acc": 0.5,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.4375,
+          "single_mean_odds": -0.2632753849029541,
+          "single_std_odds": 0.12429365085545294,
+          "pair_full_vocab_acc": 0.4375,
+          "pair_rank_acc": 0.4375,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        },
+        "neg": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.5625,
+          "single_yes_no_rank_acc": 0.5625,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.5625,
+          "single_mean_odds": -0.14093446731567383,
+          "single_std_odds": 0.1141114677810186,
+          "pair_full_vocab_acc": 0.5625,
+          "pair_rank_acc": 0.5625,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        }
+      },
+      "ord3_parity": {
+        "pos": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.5,
+          "single_yes_no_rank_acc": 0.5,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.5625,
+          "single_mean_odds": -0.3157827854156494,
+          "single_std_odds": 0.12447353545718513,
+          "pair_full_vocab_acc": 0.46875,
+          "pair_rank_acc": 0.46875,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        },
+        "neg": {
+          "self_cat_acc": 1.0,
+          "single_full_vocab_acc": 0.25,
+          "single_yes_no_rank_acc": 0.25,
+          "single_legal_rate": 1.0,
+          "single_L1_centered_acc": 0.4375,
+          "single_mean_odds": -0.08848559856414795,
+          "single_std_odds": 0.11379169051314766,
+          "pair_full_vocab_acc": 0.53125,
+          "pair_rank_acc": 0.53125,
+          "pair_legal_rate": 1.0,
+          "top1_other_sample": []
+        }
+      }
+    }
+  }
+}

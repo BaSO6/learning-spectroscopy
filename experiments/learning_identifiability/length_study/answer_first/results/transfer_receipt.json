@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-11T09:17:52.544520+00:00",
+  "observer_sha256": "94cefe825e1f3258ed7eeefc7912f9fa94f383445887a8109f18f3256875ecf7",
+  "files": {
+    "transfer_commit.json": "41d223eee4e1e0148d33715b2c5b0351afd19b5a88e0087493c8fe79cf93cd4f",
+    "transfer_library.json": "d0b923cf987d0ba2c8d340197dae99f811bc49812705f57a8edd26d84f831989",
+    "transfer_support.json": "2ca1fbbde6ff3d2fba523bc448de302df6aa83cae7de09d19a6615eeb833d29f",
+    "transfer_frozen.json": "20f280e6d5c39cff38474590324b2947d19ca75c5b274a16c49aac5753b53e4b"
+  }
+}

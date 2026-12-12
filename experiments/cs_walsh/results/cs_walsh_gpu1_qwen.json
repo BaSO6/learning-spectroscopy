@@ -1,0 +1,88 @@
+{
+  "elapsed_s": 26.7,
+  "n_attr": 6,
+  "n_walsh": 64,
+  "M_samples": 16,
+  "K_bb_rel_err": 0.00584,
+  "results": {
+    "mixed_1_2_3": {
+      "whitebox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.16474,
+        "omp_exact": false,
+        "omp_r2": 0.16863,
+        "omp_discovered": {
+          "proc": 0.799,
+          "check": 0.003,
+          "out*words": -0.707,
+          "out*check": 0.018,
+          "concise*check": -0.896,
+          "words*check": -0.003
+        }
+      },
+      "blackbox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.17106,
+        "omp_exact": false,
+        "omp_r2": 0.16754,
+        "omp_discovered": {
+          "proc": 0.798,
+          "out*words": -0.655,
+          "concise*words": 0.013,
+          "concise*check": -0.896
+        }
+      }
+    },
+    "high_2_3_4": {
+      "whitebox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.42225,
+        "omp_exact": false,
+        "omp_r2": -1.08366,
+        "omp_discovered": {
+          "out*proc": 0.802,
+          "proc*words": 1.704
+        }
+      },
+      "blackbox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.42035,
+        "omp_exact": false,
+        "omp_r2": -0.89786,
+        "omp_discovered": {
+          "out*proc": 0.788,
+          "proc*words": 1.586,
+          "concise*check": -0.023
+        }
+      }
+    },
+    "triple_plus_quad": {
+      "whitebox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.25,
+        "omp_exact": false,
+        "omp_r2": -0.03996,
+        "omp_discovered": {
+          "1": 0.054,
+          "check": -0.263
+        }
+      },
+      "blackbox_K": {
+        "unwL1_exact": false,
+        "colL1_exact": false,
+        "colL1_r2": 0.24995,
+        "omp_exact": false,
+        "omp_r2": -0.04012,
+        "omp_discovered": {
+          "1": 0.054,
+          "check": -0.264
+        }
+      }
+    }
+  }
+}

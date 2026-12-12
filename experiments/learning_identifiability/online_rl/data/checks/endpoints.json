@@ -1,0 +1,56 @@
+[
+ {
+  "arm": "untouched",
+  "episode": 1,
+  "coordinates": 79691776,
+  "rel": 0.3529088411208269
+ },
+ {
+  "arm": "untouched",
+  "episode": 2,
+  "coordinates": 79691776,
+  "rel": 0.22200266375490105
+ },
+ {
+  "arm": "untouched",
+  "episode": 3,
+  "coordinates": 79691776,
+  "rel": 0.3055451307255023
+ },
+ {
+  "arm": "task_only",
+  "episode": 1,
+  "coordinates": 79691776,
+  "rel": 0.06419126355969286
+ },
+ {
+  "arm": "task_only",
+  "episode": 2,
+  "coordinates": 79691776,
+  "rel": 0.07880387847669156
+ },
+ {
+  "arm": "task_only",
+  "episode": 3,
+  "coordinates": 79691776,
+  "rel": 0.30906027376097206
+ },
+ {
+  "arm": "structured",
+  "episode": 1,
+  "coordinates": 79691776,
+  "rel": 0.03784196254906653
+ },
+ {
+  "arm": "structured",
+  "episode": 2,
+  "coordinates": 79691776,
+  "rel": 0.029584034309585353
+ },
+ {
+  "arm": "structured",
+  "episode": 3,
+  "coordinates": 79691776,
+  "rel": 0.15453608909283287
+ }
+]

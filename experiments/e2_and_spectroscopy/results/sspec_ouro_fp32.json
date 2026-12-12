@@ -1,0 +1,92 @@
+{
+  "elapsed_s": 13.3,
+  "fwd_diff_shared_vs_indep": 0.0,
+  "results": {
+    "ouro_shared": {
+      "elapsed_s": 4.7,
+      "spec_fin": {
+        "singular_values": [
+          5.277004,
+          3.308946,
+          0.065975,
+          0.0087
+        ],
+        "eff_rank": 2.0413,
+        "cond_number": 606.55,
+        "frob_norm": 6.22899
+      },
+      "spec_stack": {
+        "singular_values": [
+          13.659316,
+          4.551807,
+          2.091069,
+          0.815113
+        ],
+        "eff_rank": 2.6305,
+        "cond_number": 16.758,
+        "frob_norm": 14.57165
+      },
+      "inv_fin_cos": 0.9939,
+      "inv_stack_cos": 0.999,
+      "inv_fin_r2": 0.9821,
+      "inv_stack_r2": 0.9972,
+      "res_in_fin_mean": 5940544.1394,
+      "res_in_stack_mean": 0.0591,
+      "res_oob_fin": {
+        "trunc_bptt_k2": 1101305.6061,
+        "infonce_hidden": 10217802.149,
+        "pair_inner": 1952078.2232
+      },
+      "res_oob_stack": {
+        "trunc_bptt_k2": 0.1851,
+        "infonce_hidden": 0.0555,
+        "pair_inner": 0.8186
+      },
+      "oob_auroc_fin": 0.4167,
+      "oob_auroc_stack": 0.8958
+    },
+    "ouro_indep": {
+      "elapsed_s": 4.5,
+      "spec_fin": {
+        "singular_values": [
+          4.100218,
+          2.442311,
+          0.086632,
+          0.007182
+        ],
+        "eff_rank": 2.0739,
+        "cond_number": 570.906,
+        "frob_norm": 4.77328
+      },
+      "spec_stack": {
+        "singular_values": [
+          13.606922,
+          3.29596,
+          2.193172,
+          0.748161
+        ],
+        "eff_rank": 2.5191,
+        "cond_number": 18.187,
+        "frob_norm": 14.19089
+      },
+      "inv_fin_cos": 0.9879,
+      "inv_stack_cos": 0.9985,
+      "inv_fin_r2": 0.9672,
+      "inv_stack_r2": 0.9961,
+      "res_in_fin_mean": 584082.4055,
+      "res_in_stack_mean": 0.0493,
+      "res_oob_fin": {
+        "trunc_bptt_k2": 87429.8324,
+        "infonce_hidden": 919973.9528,
+        "pair_inner": 158426.4669
+      },
+      "res_oob_stack": {
+        "trunc_bptt_k2": 1.9575,
+        "infonce_hidden": 0.0564,
+        "pair_inner": 0.901
+      },
+      "oob_auroc_fin": 0.375,
+      "oob_auroc_stack": 0.8958
+    }
+  }
+}

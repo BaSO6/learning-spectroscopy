@@ -1,0 +1,126 @@
+{
+  "elapsed_s": 611.914689540863,
+  "ouro_sec33_34": {
+    "elapsed_s": 493.6726505756378,
+    "arms": {
+      "A_plain": {
+        "tierD_all_hits": "11/12",
+        "tierC_lm_only_hits": "10/12",
+        "tierB_fixed0_acc": 0.5,
+        "tierA_free_hits": "0/8",
+        "tierA_invalid": "8/8",
+        "task_acc": 0.3880208333333333,
+        "exit_pdf_means": {
+          "sec33_exit_weighted": [
+            0.0,
+            0.0,
+            0.3529,
+            0.6471
+          ],
+          "sec34_indep_gate": [
+            0.0,
+            0.0,
+            0.9231,
+            0.0769
+          ],
+          "trunc_bptt_k2": [
+            0.0,
+            0.0,
+            0.0391,
+            0.9609
+          ]
+        }
+      },
+      "B_matched_neutral_hard": {
+        "tierD_all_hits": "12/12",
+        "tierC_lm_only_hits": "8/12",
+        "tierB_fixed0_acc": 0.5,
+        "tierA_free_hits": "0/8",
+        "tierA_invalid": "8/8",
+        "task_acc": 0.4375,
+        "exit_pdf_means": {
+          "sec33_exit_weighted": [
+            0.0,
+            0.0,
+            0.4513,
+            0.5487
+          ],
+          "sec34_indep_gate": [
+            0.0,
+            0.0,
+            0.8926,
+            0.1073
+          ],
+          "trunc_bptt_k2": [
+            0.0,
+            0.0,
+            0.1879,
+            0.8121
+          ]
+        }
+      },
+      "C_explicit": {
+        "tierD_all_hits": "10/12",
+        "tierC_lm_only_hits": "8/12",
+        "tierB_fixed0_acc": 0.5,
+        "tierA_free_hits": "0/8",
+        "tierA_invalid": "7/8",
+        "task_acc": 0.3958333333333333,
+        "exit_pdf_means": {
+          "sec33_exit_weighted": [
+            0.0,
+            0.0,
+            0.0156,
+            0.9844
+          ],
+          "sec34_indep_gate": [
+            0.0,
+            0.0001,
+            0.0014,
+            0.9985
+          ],
+          "trunc_bptt_k2": [
+            0.0,
+            0.0,
+            0.0004,
+            0.9995
+          ]
+        }
+      },
+      "E_teacher_sub_hard": {
+        "tierD_all_hits": "12/12",
+        "tierC_lm_only_hits": "7/12",
+        "tierB_fixed0_acc": 0.5,
+        "tierA_free_hits": "0/8",
+        "tierA_invalid": "8/8",
+        "task_acc": 0.4375,
+        "exit_pdf_means": {
+          "sec33_exit_weighted": [
+            0.0,
+            0.0,
+            0.237,
+            0.763
+          ],
+          "sec34_indep_gate": [
+            0.0,
+            0.0001,
+            0.9557,
+            0.0442
+          ],
+          "trunc_bptt_k2": [
+            0.0,
+            0.0,
+            0.2307,
+            0.7693
+          ]
+        }
+      }
+    },
+    "secondary_student_sec33_vs_34": "4/8"
+  },
+  "huginn_rand_depth": {
+    "elapsed_s": 117.90851330757141,
+    "frozen_3cls_hits": "5/9",
+    "frozen_3cls_acc": 0.5555555555555556
+  }
+}

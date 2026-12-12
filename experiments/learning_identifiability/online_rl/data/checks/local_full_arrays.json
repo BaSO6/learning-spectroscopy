@@ -1,0 +1,47 @@
+[
+ {
+  "arm": "untouched",
+  "episode": 1,
+  "relative_l2": 0.35290884112082677
+ },
+ {
+  "arm": "untouched",
+  "episode": 2,
+  "relative_l2": 0.222002663754901
+ },
+ {
+  "arm": "untouched",
+  "episode": 3,
+  "relative_l2": 0.30554513072550216
+ },
+ {
+  "arm": "task_only",
+  "episode": 1,
+  "relative_l2": 0.06419126355969285
+ },
+ {
+  "arm": "task_only",
+  "episode": 2,
+  "relative_l2": 0.07880387847669154
+ },
+ {
+  "arm": "task_only",
+  "episode": 3,
+  "relative_l2": 0.30906027376097156
+ },
+ {
+  "arm": "structured",
+  "episode": 1,
+  "relative_l2": 0.03784196254906651
+ },
+ {
+  "arm": "structured",
+  "episode": 2,
+  "relative_l2": 0.029584034309585346
+ },
+ {
+  "arm": "structured",
+  "episode": 3,
+  "relative_l2": 0.15453608909283253
+ }
+]

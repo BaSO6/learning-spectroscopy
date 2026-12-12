@@ -1,0 +1,319 @@
+{
+  "elapsed_s": 26.6,
+  "N_selected": 24,
+  "M_pool": 128,
+  "summary": {
+    "shared_loop": {
+      "random": {
+        "cond_mean": 8.233,
+        "mean_coh": 0.0862,
+        "max_coh": 0.4669,
+        "arbitrary_random_A": {
+          "single_depth": {
+            "r2": 0.99616,
+            "pearson_r": 0.99913,
+            "sign_acc": 0.9375
+          },
+          "stacked_4loop": {
+            "r2": 0.99745,
+            "pearson_r": 0.99951,
+            "sign_acc": 0.9479
+          }
+        },
+        "outcome_plus_process": {
+          "single_depth": {
+            "r2": 0.99964,
+            "pearson_r": 0.99992,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99975,
+            "pearson_r": 0.99996,
+            "sign_acc": 1.0
+          }
+        },
+        "grpo_group_relative": {
+          "single_depth": {
+            "r2": 0.99736,
+            "pearson_r": 0.99942,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99819,
+            "pearson_r": 0.99966,
+            "sign_acc": 1.0
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "single_depth": {
+            "r2": 0.99569,
+            "pearson_r": 0.99902,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99719,
+            "pearson_r": 0.99945,
+            "sign_acc": 1.0
+          }
+        },
+        "multistep_4_grpo": {
+          "single_depth": {
+            "r2": 0.99685,
+            "pearson_r": 0.99937,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99764,
+            "pearson_r": 0.99959,
+            "sign_acc": 1.0
+          }
+        },
+        "adamw_1step_grpo": {
+          "single_depth": {
+            "r2_unscaled": 0.98302,
+            "pearson_r": 0.99152,
+            "sign_acc": 0.95835
+          },
+          "stacked_4loop": {
+            "r2_unscaled": 0.98006,
+            "pearson_r": 0.99005,
+            "sign_acc": 0.95835
+          }
+        }
+      },
+      "gram_orthogonal": {
+        "cond_mean": 4.905,
+        "mean_coh": 0.0563,
+        "max_coh": 0.2397,
+        "arbitrary_random_A": {
+          "single_depth": {
+            "r2": 0.9945,
+            "pearson_r": 0.99928,
+            "sign_acc": 0.9479
+          },
+          "stacked_4loop": {
+            "r2": 0.99617,
+            "pearson_r": 0.99958,
+            "sign_acc": 0.9479
+          }
+        },
+        "outcome_plus_process": {
+          "single_depth": {
+            "r2": 0.99881,
+            "pearson_r": 0.99982,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99921,
+            "pearson_r": 0.9999,
+            "sign_acc": 1.0
+          }
+        },
+        "grpo_group_relative": {
+          "single_depth": {
+            "r2": 0.9922,
+            "pearson_r": 0.99886,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99462,
+            "pearson_r": 0.99934,
+            "sign_acc": 1.0
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "single_depth": {
+            "r2": 0.99217,
+            "pearson_r": 0.99918,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99437,
+            "pearson_r": 0.99949,
+            "sign_acc": 1.0
+          }
+        },
+        "multistep_4_grpo": {
+          "single_depth": {
+            "r2": 0.99097,
+            "pearson_r": 0.99889,
+            "sign_acc": 0.98957
+          },
+          "stacked_4loop": {
+            "r2": 0.99333,
+            "pearson_r": 0.99931,
+            "sign_acc": 1.0
+          }
+        },
+        "adamw_1step_grpo": {
+          "single_depth": {
+            "r2_unscaled": 0.98596,
+            "pearson_r": 0.99337,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2_unscaled": 0.98327,
+            "pearson_r": 0.992,
+            "sign_acc": 1.0
+          }
+        }
+      }
+    },
+    "untied_4layer": {
+      "random": {
+        "cond_mean": 7.691,
+        "mean_coh": 0.079,
+        "max_coh": 0.4581,
+        "arbitrary_random_A": {
+          "single_depth": {
+            "r2": 0.99882,
+            "pearson_r": 0.99982,
+            "sign_acc": 0.9479
+          },
+          "stacked_4loop": {
+            "r2": 0.99901,
+            "pearson_r": 0.99987,
+            "sign_acc": 0.95832
+          }
+        },
+        "outcome_plus_process": {
+          "single_depth": {
+            "r2": 0.99986,
+            "pearson_r": 0.99998,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99988,
+            "pearson_r": 0.99998,
+            "sign_acc": 1.0
+          }
+        },
+        "grpo_group_relative": {
+          "single_depth": {
+            "r2": 0.999,
+            "pearson_r": 0.99985,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99917,
+            "pearson_r": 0.99989,
+            "sign_acc": 1.0
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "single_depth": {
+            "r2": 0.99859,
+            "pearson_r": 0.99978,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99888,
+            "pearson_r": 0.99984,
+            "sign_acc": 1.0
+          }
+        },
+        "multistep_4_grpo": {
+          "single_depth": {
+            "r2": 0.99875,
+            "pearson_r": 0.99982,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99894,
+            "pearson_r": 0.99987,
+            "sign_acc": 1.0
+          }
+        },
+        "adamw_1step_grpo": {
+          "single_depth": {
+            "r2_unscaled": 0.96098,
+            "pearson_r": 0.98057,
+            "sign_acc": 0.96875
+          },
+          "stacked_4loop": {
+            "r2_unscaled": 0.95452,
+            "pearson_r": 0.97739,
+            "sign_acc": 0.95835
+          }
+        }
+      },
+      "gram_orthogonal": {
+        "cond_mean": 4.31,
+        "mean_coh": 0.0535,
+        "max_coh": 0.2407,
+        "arbitrary_random_A": {
+          "single_depth": {
+            "r2": 0.99819,
+            "pearson_r": 0.99985,
+            "sign_acc": 0.9167
+          },
+          "stacked_4loop": {
+            "r2": 0.99849,
+            "pearson_r": 0.99989,
+            "sign_acc": 0.9271
+          }
+        },
+        "outcome_plus_process": {
+          "single_depth": {
+            "r2": 0.99963,
+            "pearson_r": 0.99997,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.9997,
+            "pearson_r": 0.99998,
+            "sign_acc": 1.0
+          }
+        },
+        "grpo_group_relative": {
+          "single_depth": {
+            "r2": 0.9965,
+            "pearson_r": 0.99969,
+            "sign_acc": 0.98957
+          },
+          "stacked_4loop": {
+            "r2": 0.99708,
+            "pearson_r": 0.99978,
+            "sign_acc": 1.0
+          }
+        },
+        "unknown_xor_nonlinear": {
+          "single_depth": {
+            "r2": 0.9951,
+            "pearson_r": 0.99961,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99611,
+            "pearson_r": 0.99974,
+            "sign_acc": 1.0
+          }
+        },
+        "multistep_4_grpo": {
+          "single_depth": {
+            "r2": 0.9958,
+            "pearson_r": 0.99965,
+            "sign_acc": 1.0
+          },
+          "stacked_4loop": {
+            "r2": 0.99638,
+            "pearson_r": 0.99974,
+            "sign_acc": 1.0
+          }
+        },
+        "adamw_1step_grpo": {
+          "single_depth": {
+            "r2_unscaled": 0.96179,
+            "pearson_r": 0.98099,
+            "sign_acc": 0.95832
+          },
+          "stacked_4loop": {
+            "r2_unscaled": 0.95463,
+            "pearson_r": 0.97766,
+            "sign_acc": 0.95832
+          }
+        }
+      }
+    }
+  }
+}

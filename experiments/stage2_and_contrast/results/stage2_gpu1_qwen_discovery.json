@@ -1,0 +1,57 @@
+{
+  "elapsed_s": 36.2,
+  "blackbox_K_rel_err_vs_whitebox": 0.00574,
+  "stage2_discovery": {
+    "pure_outcome": {
+      "inv_r2_whitebox": 0.99973,
+      "inv_r2_blackbox": 0.99704,
+      "discovered_rule_from_blackbox_Ahat": {
+        "discovered_terms": {
+          "out": 0.998,
+          "1": -0.437
+        },
+        "fit_r2": 0.99704
+      }
+    },
+    "outcome_plus_process": {
+      "inv_r2_whitebox": 0.99981,
+      "inv_r2_blackbox": 0.99819,
+      "discovered_rule_from_blackbox_Ahat": {
+        "discovered_terms": {
+          "out": 0.702,
+          "1": -0.381,
+          "proc": 0.296
+        },
+        "fit_r2": 0.99825
+      }
+    },
+    "grpo_group_relative": {
+      "inv_r2_whitebox": 0.99992,
+      "inv_r2_blackbox": 0.99669,
+      "discovered_rule_from_blackbox_Ahat": {
+        "discovered_terms": {
+          "out": 1.39,
+          "peer_mean_out": -2.04,
+          "proc*concise": -1.566,
+          "out*proc": 1.694,
+          "1": 0.373
+        },
+        "fit_r2": 0.91359
+      }
+    },
+    "unknown_xor_nonlinear": {
+      "inv_r2_whitebox": 0.99993,
+      "inv_r2_blackbox": 0.98837,
+      "discovered_rule_from_blackbox_Ahat": {
+        "discovered_terms": {
+          "out*concise": -4.039,
+          "concise": 2.1,
+          "1": -0.989,
+          "out": 1.937,
+          "proc*concise": -0.198
+        },
+        "fit_r2": 0.99394
+      }
+    }
+  }
+}

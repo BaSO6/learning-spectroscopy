@@ -1,0 +1,16 @@
+{
+ "key_sha256": "3f435f5f40ed83a6bf59957bf7698630fc0e6291acdb8f81e2e9bca6b97dd9f5",
+ "sources": {
+  "PROTOCOL.md": "cd4741aa6ebf5a8892c7e00fac9b53c030b7a4c6508de1e5c996726b40006ad4",
+  "launch.sh": "1a49cf8a7ccae13faf0ffa1f61939fc3e28a9470fbd080898aea4e24f70dd25a",
+  "observer.py": "cc38c6116fbf35fdfd6d669ba859f7cc9d841b3d1a6602b1b196bf4e2c4a35d7",
+  "policy.py": "ec3ff1418f3c63b9c340fda3733a8e0d08e21f9b47adb0325d54ae7141ef874b",
+  "predict.py": "4a45b96ed62e26b46cbd6c1ef72db9eb90ba21f8250b11a652ede2578dd85713",
+  "protocol.py": "899db367d28c6c1b75b9c2e660be120a6ec0d2685575b8686d28d25c45be9ad2",
+  "score.py": "3011af7cab4e6ff80882616f8df689cf566872db9dd7105e933325d11efe8114",
+  "trainer.py": "2aec6cdd3abe54165eaf1ca547faebd4536109c09d12ac16e99e6c6dd8263ba3",
+  "trajectory.py": "1709d14d0b5b488c57312a1672e726fa43282238b7b12168e12acff6851a856c",
+  "runtime.py": "f2d509dcfd43c29da8de6071588cb93cae2d1929be982efdc99280210b48763c",
+  "setup_arms.py": "3a51d41728ec29cfbd8e12cc72c10e92848436534c4c3d2ac6075af5b83f0d5d"
+ }
+}

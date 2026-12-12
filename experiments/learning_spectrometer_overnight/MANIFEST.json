@@ -1,0 +1,75 @@
+{
+  "project": "Learning Spectrometer: Unknown Nonlinear Learning Operator Discovery (E0-E7)",
+  "date": "2026-12-04",
+  "hardware": {
+    "huawei": "2x NVIDIA A100-80GB (CUDA FP32, allow_tf32=False)",
+    "zenith": "1x NVIDIA A100-80GB (CUDA FP32, allow_tf32=False, ByteDance/Ouro-1.4B)"
+  },
+  "total_gpu_wall_time_sec": {
+    "e0_audit": 0.004,
+    "e1_e2_small_gpu0": 81.0,
+    "e4_e5_small_gpu1": 191.9,
+    "e6_e7_small_gpu0": 321.9,
+    "e1_e3_e5_ouro_zenith": 91.1,
+    "sum_sec": 685.9
+  },
+  "deliverables": {
+    "report": "REPORT.md",
+    "theory": "THEORY.md",
+    "decisions": "DECISIONS.md",
+    "failures": "FAILURES.md",
+    "manifest": "MANIFEST.json"
+  },
+  "scripts": [
+    "scripts/exp_e0_audit.py",
+    "scripts/exp_e1_e2_small_gpu0.py",
+    "scripts/exp_e4_e5_small_gpu1.py",
+    "scripts/exp_e6_e7_small_gpu0.py",
+    "scripts/exp_e1_e3_e5_ouro_zenith.py",
+    "scripts/generate_10_figures.py"
+  ],
+  "results_json": [
+    "results/e0_audit.json",
+    "results/e1_e2_small.json",
+    "results/e4_e5_small.json",
+    "results/e6_e7_small.json",
+    "results/e1_e3_e5_ouro.json"
+  ],
+  "figures": [
+    "figures/fig01_unknown_2d_surface_error.png",
+    "figures/fig02_param_projection_scatter.png",
+    "figures/fig03_loop_depth_nonlinear_spectrum.png",
+    "figures/fig04_cross_loop_matrix_and_sv.png",
+    "figures/fig05_shared_vs_untied_budget.png",
+    "figures/fig06_sample_complexity_curve.png",
+    "figures/fig07_multistep_free_rollout.png",
+    "figures/fig08_probe_mixing_ratio.png",
+    "figures/fig09_64step_retention_curve.png",
+    "figures/fig10_unidentifiable_abstention.png"
+  ],
+  "key_metrics_summary": {
+    "E0_fixed_lambda_max_col_diff": 0.0,
+    "E1_small_confirm_dsub16_M5_param_R2": 0.5641,
+    "E1_small_confirm_dsub16_M5_unseen_R2": 0.8678,
+    "E1_ouro_dsub12_4loop_param_R2": 0.9083,
+    "E1_ouro_dsub12_last_param_R2": -0.3980,
+    "E1_ouro_dsub12_4loop_dir_cos": 0.9972,
+    "E1_ouro_dsub12_4loop_unseen_R2": 0.9009,
+    "E2_small_gp_rbf_indomain_R2_range": [0.997, 1.000],
+    "E2_small_first_deriv_cos": 1.0000,
+    "E2_small_mixed_2nd_deriv_cos": 0.9920,
+    "E3_ouro_multi_dose_max_curvature": 0.0187,
+    "E3_ouro_discrete_K32_unseen_R2_negative": -0.0076,
+    "E4_confirm_ar_nonlinear_free_rollout_t8_R2": 0.462,
+    "E4_confirm_no_hist_free_rollout_t8_R2": -0.387,
+    "E4_confirm_jac_asym_cons_vs_noncons": [0.00045, 0.63249],
+    "E5_small_upper_tri_share_shared_vs_untied": [0.3303, 0.1937],
+    "E5_ouro_R4_to_R8_sigma_min": [0.1949, 0.8002],
+    "E5_ouro_R4_to_R8_param_R2": [0.9083, 0.9409],
+    "E6_D3_ident_opt_param_R2": 0.8134,
+    "E6_D3_ident_opt_unseen_R2": 0.9663,
+    "E6_D3_ident_opt_ord_acc": 0.9427,
+    "E7_D1_t64_permC_M0_vs_permB_cos": [0.5033, 0.6890],
+    "E7_naive_norm_abstention_rate_negative": 0.0
+  }
+}

@@ -1,0 +1,688 @@
+% Generated from retained JSON. No manual numerical values are imputed.
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\section*{Evidence guide}
+Preparation and writing are tested in Supplementary Figs.~1--10, 17--18, 27, 29, 37--42 and 45. Readout and architecture controls are in Figs.~13--16, 21--24, 28, 32, 43--44, 51, 53--54 and 56. Nonlinear functions are in Figs.~2, 5--7, 23, 31, 33, 46, 52 and 59. Autonomous dynamics and coverage are in Figs.~19, 47 and 50. Historical propagation and reporting are in Figs.~10--12, 25--26, 30, 34--36, 48--49, 55 and 57--58. Figure numbers can serve more than one topic; they are not independent experiments.
+
+The following tables preserve numerical branches that do not fit readable main panels. Access conditions, targets and independent units are given with each table. Original source files and exact field mappings accompany the tables as Source Data. Empirical scores from different targets are not pooled.
+
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+One prepared Ouro receiver per recipe; three update sources are not three independent model replications. Jacobians use a common source coordinate system. Finite-update risk can improve without an increase in the smallest local singular value. Update projection is low dimensional inside the permitted 79.7M-parameter range.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\caption{Identical-update receiver comparisons and local geometry}\label{tab:supp1}\\
+\toprule
+Update source & Receiver & \(R^2\) & Relative L2 error & \(\sigma_{\min}\)\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S1 continued}\\\toprule
+Update source & Receiver & \(R^2\) & Relative L2 error & \(\sigma_{\min}\)\\\midrule\endhead
+\bottomrule\endfoot
+Task only & Task only & 0.6840 & 0.3950 & 33.11\\
+Task only & Bridge and balance & 0.9723 & 0.1157 & 10.14\\
+Task only & Mixed pool & 0.9693 & 0.1160 & 4.25\\
+Bridge and balance & Task only & 0.9942 & 0.0623 & 31.14\\
+Bridge and balance & Bridge and balance & 0.9427 & 0.2076 & 24.91\\
+Bridge and balance & Mixed pool & 0.6051 & 0.4985 & 4.51\\
+Mixed pool & Task only & 0.9307 & 0.2940 & 36.66\\
+Mixed pool & Bridge and balance & 0.9215 & 0.2479 & 11.31\\
+Mixed pool & Mixed pool & 0.5475 & 0.6260 & 9.97\\
+Across sources & Task only & 0.8696 & 0.2504 & 33.64\\
+Across sources & Bridge and balance & 0.9455 & 0.1904 & 15.45\\
+Across sources & Mixed pool & 0.7073 & 0.4135 & 6.24\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+Structured denotes bridge-and-balance preparation. Ouro values are point estimates on each prepared receiver. Small-model pairs are mean plus/minus Student-t 95\% half-width; direction cosine against an identically zero derivative is recorded as zero and is not evidence of correct direction. Ratios quantify spurious mixed response in that control. Raw and latent quantities use different spaces. Full source field names are retained in Source Data.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}@{}}
+\caption{Positive and zero-interaction inverse-Taylor measurements}\label{tab:supp2}\\
+\toprule
+Model & Independent unit & Law & Metric & Value\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S2 continued}\\\toprule
+Model & Independent unit & Law & Metric & Value\\\midrule\endhead
+\bottomrule\endfoot
+Ouro & Task only & Interactive & dx cos & 0.4497\\
+Ouro & Task only & Interactive & dy cos & 0.5757\\
+Ouro & Task only & Interactive & dxx cos & 0.3034\\
+Ouro & Task only & Interactive & dxy cos & 0.7117\\
+Ouro & Task only & Interactive & dyy cos & 0.4053\\
+Ouro & Task only & Interactive & true xy to dx ratio & 1.0540\\
+Ouro & Task only & Interactive & latent xy to dx ratio & 0.8613\\
+Ouro & Task only & Interactive & naive output xy to dx ratio & 1.1599\\
+Ouro & Task only & Zero mixed & dx cos & 0.5265\\
+Ouro & Task only & Zero mixed & dy cos & 0.6215\\
+Ouro & Task only & Zero mixed & dxx cos & 0.2486\\
+Ouro & Task only & Zero mixed & dyy cos & 0.3030\\
+Ouro & Task only & Zero mixed & true xy to dx ratio & 0.0000\\
+Ouro & Task only & Zero mixed & latent xy to dx ratio & 0.7173\\
+Ouro & Task only & Zero mixed & naive output xy to dx ratio & 1.0352\\
+Ouro & Task only & Zero mixed & fp reduction factor & 1.4433\\
+Ouro & Structured & Interactive & dx cos & 0.9903\\
+Ouro & Structured & Interactive & dy cos & 0.9860\\
+Ouro & Structured & Interactive & dxx cos & 0.6924\\
+Ouro & Structured & Interactive & dxy cos & 0.9993\\
+Ouro & Structured & Interactive & dyy cos & 0.6057\\
+Ouro & Structured & Interactive & true xy to dx ratio & 5.6053\\
+Ouro & Structured & Interactive & latent xy to dx ratio & 4.9919\\
+Ouro & Structured & Interactive & naive output xy to dx ratio & 8.0582\\
+Ouro & Structured & Zero mixed & dx cos & 0.9998\\
+Ouro & Structured & Zero mixed & dy cos & 0.9998\\
+Ouro & Structured & Zero mixed & dxx cos & 0.9949\\
+Ouro & Structured & Zero mixed & dyy cos & 0.9012\\
+Ouro & Structured & Zero mixed & true xy to dx ratio & 0.0000\\
+Ouro & Structured & Zero mixed & latent xy to dx ratio & 0.0845\\
+Ouro & Structured & Zero mixed & naive output xy to dx ratio & 0.0062\\
+Ouro & Structured & Zero mixed & fp reduction factor & 0.0733\\
+Small model & Six development & Interactive & linear dx cos & \(0.8132\pm0.2627\)\\
+Small model & Six development & Interactive & linear dxy cos & \(0.7546\pm0.3117\)\\
+Small model & Six development & Interactive & nonlinear dx cos & \(0.8463\pm0.2610\)\\
+Small model & Six development & Interactive & nonlinear dy cos & \(0.8926\pm0.1642\)\\
+Small model & Six development & Interactive & nonlinear dxx cos & \(0.5292\pm0.5802\)\\
+Small model & Six development & Interactive & nonlinear dxy cos & \(0.6963\pm0.3793\)\\
+Small model & Six development & Interactive & nonlinear dyy cos & \(0.5947\pm0.5044\)\\
+Small model & Six development & Interactive & nonlinear dxxy cos & \(0.5981\pm0.5042\)\\
+Small model & Six development & Interactive & naive xy ratio & \(0.6940\pm0.1251\)\\
+Small model & Six development & Interactive & linear xy ratio & \(0.9703\pm0.3757\)\\
+Small model & Six development & Interactive & nonlinear xy ratio & \(1.0003\pm0.3089\)\\
+Small model & Six development & Zero mixed & linear dx cos & \(0.8240\pm0.2449\)\\
+Small model & Six development & Zero mixed & linear dxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six development & Zero mixed & nonlinear dx cos & \(0.8169\pm0.2597\)\\
+Small model & Six development & Zero mixed & nonlinear dy cos & \(0.8261\pm0.2093\)\\
+Small model & Six development & Zero mixed & nonlinear dxx cos & \(0.5107\pm0.5380\)\\
+Small model & Six development & Zero mixed & nonlinear dxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six development & Zero mixed & nonlinear dyy cos & \(0.5493\pm0.4825\)\\
+Small model & Six development & Zero mixed & nonlinear dxxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six development & Zero mixed & naive xy ratio & \(0.1697\pm0.1162\)\\
+Small model & Six development & Zero mixed & linear xy ratio & \(1.9061\pm1.6554\)\\
+Small model & Six development & Zero mixed & nonlinear xy ratio & \(0.9126\pm0.9803\)\\
+Small model & Six confirmation & Interactive & linear dx cos & \(0.6597\pm0.3287\)\\
+Small model & Six confirmation & Interactive & linear dxy cos & \(0.6389\pm0.2775\)\\
+Small model & Six confirmation & Interactive & nonlinear dx cos & \(0.7278\pm0.3004\)\\
+Small model & Six confirmation & Interactive & nonlinear dy cos & \(0.8197\pm0.2696\)\\
+Small model & Six confirmation & Interactive & nonlinear dxx cos & \(0.4349\pm0.3844\)\\
+Small model & Six confirmation & Interactive & nonlinear dxy cos & \(0.6288\pm0.2969\)\\
+Small model & Six confirmation & Interactive & nonlinear dyy cos & \(0.5629\pm0.4214\)\\
+Small model & Six confirmation & Interactive & nonlinear dxxy cos & \(0.4132\pm0.3927\)\\
+Small model & Six confirmation & Interactive & naive xy ratio & \(0.6585\pm0.0751\)\\
+Small model & Six confirmation & Interactive & linear xy ratio & \(0.9463\pm0.3858\)\\
+Small model & Six confirmation & Interactive & nonlinear xy ratio & \(1.9073\pm1.7831\)\\
+Small model & Six confirmation & Zero mixed & linear dx cos & \(0.7066\pm0.2802\)\\
+Small model & Six confirmation & Zero mixed & linear dxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dx cos & \(0.7636\pm0.2266\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dy cos & \(0.7431\pm0.2426\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dxx cos & \(0.4266\pm0.4674\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dyy cos & \(0.4286\pm0.4870\)\\
+Small model & Six confirmation & Zero mixed & nonlinear dxxy cos & \(0.0000\pm0.0000\)\\
+Small model & Six confirmation & Zero mixed & naive xy ratio & \(0.1708\pm0.0808\)\\
+Small model & Six confirmation & Zero mixed & linear xy ratio & \(2.3671\pm1.1453\)\\
+Small model & Six confirmation & Zero mixed & nonlinear xy ratio & \(2.6937\pm3.8835\)\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+The decoder targets an averaged within-pair credit difference, not every sample credit. Small-model values are archived eight-initialization means without retained per-seed intervals. Preconditioner-aware kernels use a known diagonal map. In this Ouro replay selected and random configurations use the same saved pair indices [0,1,2,3], so they are duplicated controls, not independent evidence of selection benefit. Algebraic zero leakage does not remove finite curvature or rounding.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.31\linewidth-2\tabcolsep\relax}@{}}
+\caption{Targeted contrast estimation and finite-update residuals}\label{tab:supp3}\\
+\toprule
+Protocol & Measurement & Quantity & Value\\\midrule\endfirsthead
+\multicolumn{4}{l}{\small Table S3 continued}\\\toprule
+Protocol & Measurement & Quantity & Value\\\midrule\endhead
+\bottomrule\endfoot
+Eight small-model initializations & Random, final depth & Constraint residual & 0.08788\\
+Eight small-model initializations & Random, final depth & Decoder norm & 0.00233\\
+Eight small-model initializations & Random, final depth & Zero-process contrast error & 0.08006\\
+Eight small-model initializations & Random, final depth & Positive-process contrast error & 0.07696\\
+Eight small-model initializations & Random, final depth & Opposite-sign contrast error & 0.02819\\
+Eight small-model initializations & Random, final depth & Four-step contrast error & 0.02829\\
+Eight small-model initializations & Random, final depth & Unadjusted preconditioner error & 0.50326\\
+Eight small-model initializations & Random, final depth & Known-preconditioner error & 0.44794\\
+Eight small-model initializations & Random, four depths & Constraint residual & 0.00000\\
+Eight small-model initializations & Random, four depths & Decoder norm & 0.02614\\
+Eight small-model initializations & Random, four depths & Zero-process contrast error & 0.03895\\
+Eight small-model initializations & Random, four depths & Positive-process contrast error & 0.03641\\
+Eight small-model initializations & Random, four depths & Opposite-sign contrast error & 0.00528\\
+Eight small-model initializations & Random, four depths & Four-step contrast error & 0.00617\\
+Eight small-model initializations & Random, four depths & Unadjusted preconditioner error & 0.58614\\
+Eight small-model initializations & Random, four depths & Known-preconditioner error & 0.01312\\
+Eight small-model initializations & Selected, final depth & Constraint residual & 0.02890\\
+Eight small-model initializations & Selected, final depth & Decoder norm & 0.00171\\
+Eight small-model initializations & Selected, final depth & Zero-process contrast error & 0.02691\\
+Eight small-model initializations & Selected, final depth & Positive-process contrast error & 0.02785\\
+Eight small-model initializations & Selected, final depth & Opposite-sign contrast error & 0.01023\\
+Eight small-model initializations & Selected, final depth & Four-step contrast error & 0.01004\\
+Eight small-model initializations & Selected, final depth & Unadjusted preconditioner error & 0.45666\\
+Eight small-model initializations & Selected, final depth & Known-preconditioner error & 0.44914\\
+Eight small-model initializations & Selected, four depths & Constraint residual & 0.00000\\
+Eight small-model initializations & Selected, four depths & Decoder norm & 0.00317\\
+Eight small-model initializations & Selected, four depths & Zero-process contrast error & 0.01616\\
+Eight small-model initializations & Selected, four depths & Positive-process contrast error & 0.01561\\
+Eight small-model initializations & Selected, four depths & Opposite-sign contrast error & 0.00229\\
+Eight small-model initializations & Selected, four depths & Four-step contrast error & 0.00330\\
+Eight small-model initializations & Selected, four depths & Unadjusted preconditioner error & 0.50386\\
+Eight small-model initializations & Selected, four depths & Known-preconditioner error & 0.00289\\
+Ouro & Random, single depth & Constraint residual & 0.58416\\
+Ouro & Random, single depth & Decoder norm & 0.00560\\
+Ouro & Random, single depth & Zero-process credit contrast & true 0.00; estimate -0.08647; error 0.08647\\
+Ouro & Random, single depth & Positive-process credit contrast & true 0.50; estimate 0.09853; error 0.40147\\
+Ouro & Random, single depth & Opposite-sign credit contrast & true 0.10; estimate 0.18758; error 0.08758\\
+Ouro & Random, single depth & Four-step opposite-sign contrast & true 0.10; estimate 0.03533; error 0.06467\\
+Ouro & Random, single depth & Known-preconditioner contrast & true 0.50; estimate -0.24035; error 0.74035\\
+Ouro & Random, stacked 4loop & Constraint residual & 0.00000\\
+Ouro & Random, stacked 4loop & Decoder norm & 0.02550\\
+Ouro & Random, stacked 4loop & Zero-process credit contrast & true 0.00; estimate -0.23026; error 0.23026\\
+Ouro & Random, stacked 4loop & Positive-process credit contrast & true 0.50; estimate 0.94920; error 0.44920\\
+Ouro & Random, stacked 4loop & Opposite-sign credit contrast & true 0.10; estimate -0.63976; error 0.73976\\
+Ouro & Random, stacked 4loop & Four-step opposite-sign contrast & true 0.10; estimate 0.42318; error 0.32318\\
+Ouro & Random, stacked 4loop & Known-preconditioner contrast & true 0.50; estimate 0.29681; error 0.20319\\
+Ouro & Selected, single depth & Constraint residual & 0.58416\\
+Ouro & Selected, single depth & Decoder norm & 0.00560\\
+Ouro & Selected, single depth & Zero-process credit contrast & true 0.00; estimate -0.08647; error 0.08647\\
+Ouro & Selected, single depth & Positive-process credit contrast & true 0.50; estimate 0.09853; error 0.40147\\
+Ouro & Selected, single depth & Opposite-sign credit contrast & true 0.10; estimate 0.18758; error 0.08758\\
+Ouro & Selected, single depth & Four-step opposite-sign contrast & true 0.10; estimate 0.03533; error 0.06467\\
+Ouro & Selected, single depth & Known-preconditioner contrast & true 0.50; estimate -0.24035; error 0.74035\\
+Ouro & Selected, stacked 4loop & Constraint residual & 0.00000\\
+Ouro & Selected, stacked 4loop & Decoder norm & 0.02550\\
+Ouro & Selected, stacked 4loop & Zero-process credit contrast & true 0.00; estimate -0.23026; error 0.23026\\
+Ouro & Selected, stacked 4loop & Positive-process credit contrast & true 0.50; estimate 0.94920; error 0.44920\\
+Ouro & Selected, stacked 4loop & Opposite-sign credit contrast & true 0.10; estimate -0.63976; error 0.73976\\
+Ouro & Selected, stacked 4loop & Four-step opposite-sign contrast & true 0.10; estimate 0.42318; error 0.32318\\
+Ouro & Selected, stacked 4loop & Known-preconditioner contrast & true 0.50; estimate 0.29681; error 0.20319\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+One Qwen2.5-1.5B checkpoint; sixteen sequences selected from thirty-two using a white-box gradient design. Finite-difference kernel error is 0.00574. The credit score compares inferred with true controlled credit, whereas rule fit compares the regression with inferred credit on those same sixteen sequences. All terms, including residual terms, are retained. The finite eight-feature dictionary and known sample-gradient update do not provide arbitrary reward or optimizer recovery.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.47\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}@{}}
+\caption{Explicit effective-credit rules recovered with output calibration}\label{tab:supp4}\\
+\toprule
+Credit condition & All retained fitted terms & Credit R2 & Rule fit R2\\\midrule\endfirsthead
+\multicolumn{4}{l}{\small Table S4 continued}\\\toprule
+Credit condition & All retained fitted terms & Credit R2 & Rule fit R2\\\midrule\endhead
+\bottomrule\endfoot
+Outcome & \(+0.998o -0.437\) & 0.99704 & 0.99704\\
+Outcome and process & \(+0.702o -0.381 +0.296p\) & 0.99819 & 0.99825\\
+Group-relative & \(+1.390o -2.040\bar o_{\rm peer} -1.566pc +1.694op +0.373\) & 0.99669 & 0.91359\\
+Outcome-conciseness XOR & \(-4.039oc +2.100c -0.989 +1.937o -0.198pc\) & 0.98837 & 0.99394\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+The depth scan increases observations and is not a fixed-budget comparison. The budget series fixes targets within each subspace; layouts are depth count by prompt count. Timings are a retained single measurement-stage statistic, not end-to-end speedup. Sixteen-dimensional times are null in the source. Missing values remain unreported.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}@{}}
+\caption{Full smooth-update budgets and varying-depth scan}\label{tab:supp5}\\
+\toprule
+Span & Layout & Scalars & Prompts & Core calls & Readout seconds & Update R2 & New-probe R2\\\midrule\endfirsthead
+\multicolumn{8}{l}{\small Table S5 continued}\\\toprule
+Span & Layout & Scalars & Prompts & Core calls & Readout seconds & Update R2 & New-probe R2\\\midrule\endhead
+\bottomrule\endfoot
+12D & Last x48 & 48 & 48 & 192 & 3.383 & 0.9177 & 0.9817\\
+12D & 2Loop x24 & 48 & 24 & 96 & 1.684 & 0.8823 & 0.9827\\
+12D & 4Loop x12 & 48 & 12 & 48 & 0.847 & 0.9296 & 0.9820\\
+12D & 6Loop x8 & 48 & 8 & 48 & 0.843 & 0.9345 & 0.9811\\
+12D & 8Loop x6 & 48 & 6 & 48 & 0.836 & 0.9493 & 0.9813\\
+12D & 48-call Last x12 & 12 & 12 & 48 & 0.842 & 0.7818 & 0.9794\\
+16D & Last x48 & 48 & 48 & 192 & not retained & 0.8268 & 0.9812\\
+16D & 2Loop x24 & 48 & 24 & 96 & not retained & 0.6799 & 0.9825\\
+16D & 4Loop x12 & 48 & 12 & 48 & not retained & 0.8096 & 0.9816\\
+16D & 6Loop x8 & 48 & 8 & 48 & not retained & 0.8938 & 0.9812\\
+16D & 8Loop x6 & 48 & 6 & 48 & not retained & 0.9000 & 0.9806\\
+16D & 48-call Last x12 & 12 & 12 & 48 & not retained & 0.2941 & 0.9783\\
+12D depth scan & 1 & 6 & 6 & not given & not given & -4.5448 & -0.8372\\
+12D depth scan & 2 & 12 & 6 & not given & not given & -28.2409 & -7.0080\\
+12D depth scan & 3 & 18 & 6 & not given & not given & 0.4727 & 0.8627\\
+12D depth scan & 4 & 24 & 6 & not given & not given & 0.9083 & 0.9009\\
+12D depth scan & 6 & 36 & 6 & not given & not given & 0.9366 & 0.9031\\
+12D depth scan & 8 & 48 & 6 & not given & not given & 0.9409 & 0.9032\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+Huginn and Ouro copy intervals bound missing Top-20 mass, not sampling uncertainty. Equal-budget seeds are the primary independent units; capability/loss matches re-use checkpoints. Frozen-threshold performance is 7/8 held-out Huginn, 7/8 under a disjoint bank on the same weights, and 3/6 on Ouro (0/3 short-span detected). Earlier forward/gradient checks and three-class controls are separate from this confirmation; they are not pooled. Qwen changes 96 of 384 supervision targets while both clean accuracies remain 64/64.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}@{}}
+\caption{Real-model backward-span interventions and access controls}\label{tab:supp6}\\
+\toprule
+Model / protocol & Pair or condition & Comparison & Copy contrast or score & Interval or interpretation\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S6 continued}\\\toprule
+Model / protocol & Pair or condition & Comparison & Copy contrast or score & Interval or interpretation\\\midrule\endhead
+\bottomrule\endfoot
+Huginn & Initialization 1 & Equal budget & 0.04991 / -0.00228 & 0.05216 to 0.05220\\
+Huginn & Initialization 1 & Ability matched & 0.04779 / 0.00090 & 0.04687 to 0.04692\\
+Huginn & Initialization 1 & Loss matched & 0.04991 / -0.00007 & 0.04996 to 0.04999\\
+Huginn & Initialization 2 & Equal budget & 0.11340 / 0.00405 & 0.10932 to 0.10936\\
+Huginn & Initialization 2 & Ability matched & 0.11340 / 0.00405 & 0.10932 to 0.10936\\
+Huginn & Initialization 2 & Loss matched & No admissible match & not imputed\\
+Huginn & Initialization 3 & Equal budget & 0.26327 / 0.00001 & 0.26324 to 0.26327\\
+Huginn & Initialization 3 & Ability matched & 0.26327 / 0.00001 & 0.26324 to 0.26327\\
+Huginn & Initialization 3 & Loss matched & No admissible match & not imputed\\
+Huginn & Initialization 4 & Equal budget & 0.21701 / -0.00370 & 0.22070 to 0.22072\\
+Huginn & Initialization 4 & Ability matched & No admissible match & not imputed\\
+Huginn & Initialization 4 & Loss matched & No admissible match & not imputed\\
+Huginn & Initialization 5 & Equal budget & 0.00052 / 0.00005 & 0.00046 to 0.00048\\
+Huginn & Initialization 5 & Ability matched & -0.00652 / -0.00247 & -0.00407 to -0.00403\\
+Huginn & Initialization 5 & Loss matched & 0.00372 / -0.00247 & 0.00615 to 0.00622\\
+Ouro & Initialization 1; span 1 & Singleton replay & 0.01338 & 0.01336 to 0.01339\\
+Ouro & Initialization 1; span 4 & Singleton replay & 0.00058 & 0.00058 to 0.00058\\
+Ouro & Initialization 2; span 1 & Singleton replay & 0.01368 & 0.01365 to 0.01370\\
+Ouro & Initialization 2; span 4 & Singleton replay & 0.01099 & 0.01095 to 0.01103\\
+Ouro & Initialization 3; span 1 & Singleton replay & 0.01870 & 0.01868 to 0.01873\\
+Ouro & Initialization 3; span 4 & Singleton replay & 0.00221 & 0.00220 to 0.00223\\
+Ouro, shared adapters & Fixed-state mechanism check & Forward-output difference & 0.0 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Fixed-state mechanism check & Relative gradient difference & 0.66386 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Task only & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Matched neutral data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Explicit preparation & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Teacher-only data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Fixed-state mechanism check & New-student transfer score & 0.5 & Separate earlier cohort/interface\\
+Ouro, shared adapters & Fixed-state mechanism check & New-student transfer score & 4/8 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Fixed-state mechanism check & Forward-output difference & 0.0 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Fixed-state mechanism check & Relative gradient difference & 0.70281 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Task only & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Matched neutral data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Explicit preparation & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Teacher-only data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Fixed-state mechanism check & New-student transfer score & 0.375 & Separate earlier cohort/interface\\
+Ouro, independent adapters & Fixed-state mechanism check & New-student transfer score & 3/8 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Forward-output difference & 0.0 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Forward-output difference & 0.0 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Relative gradient difference & 0.32931 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Relative gradient difference & 0.74340 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Frozen three-class score & 0.55556 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Frozen three-class score & 5/9 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Task only & Multidepth mechanism score & 11/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Task only & Language-output mechanism score & 10/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Task only & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Matched neutral data & Multidepth mechanism score & 12/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Matched neutral data & Language-output mechanism score & 8/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Matched neutral data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Explicit preparation & Multidepth mechanism score & 10/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Explicit preparation & Language-output mechanism score & 8/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Explicit preparation & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Teacher-only data & Multidepth mechanism score & 12/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Teacher-only data & Language-output mechanism score & 7/12 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Teacher-only data & Native free-report hits & 0/8 & Separate earlier cohort/interface\\
+Ouro, exit/gate control & Fixed-state mechanism check & New-student transfer score & 4/8 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Frozen three-class score & 5/9 & Separate earlier cohort/interface\\
+Huginn, early control & Fixed-state mechanism check & Frozen three-class score & 0.55556 & Separate earlier cohort/interface\\
+Qwen & Truth supervision & Clean accuracy; copy contrast & 100.0\%; -0.000000 & Same isolated fingerprint, different objective\\
+Qwen & Copy supervision & Clean accuracy; copy contrast & 100.0\%; 0.999851 & Same isolated fingerprint, different objective\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+These are two distinct small-model continuation experiments. Arrays are archived mean plus/minus 1.96 standard errors across six initializations, not Student-t intervals. Time points and readout modes share the same trajectories and are correlated. Parameter norm, direction, observation drift, interference and decoded-credit cosine are different estimands. The zero norm-based abstention result is a failed control. All three early readout modes are tabulated. The 256-step table reports four-step early histories at 0, 64 and 256; complete one- and four-step histories at all checkpoints remain in Source Data.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}@{}}
+\caption{Retained parameter signals, changing readout maps and decoder failures}\label{tab:supp7}\\
+\toprule
+Protocol & Preparation & Later steps & Metric & Mean and half-width\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S7 continued}\\\toprule
+Protocol & Preparation & Later steps & Metric & Mean and half-width\\\midrule\endhead
+\bottomrule\endfoot
+64-step protocol & Task-oriented & 0 & Frozen-calibration credit cosine & \(0.9084\pm0.0965\)\\
+64-step protocol & Task-oriented & 0 & Current-calibration credit cosine & \(0.8923\pm0.0779\)\\
+64-step protocol & Task-oriented & 0 & Drift-corrected credit cosine & \(0.8923\pm0.0779\)\\
+64-step protocol & Task-oriented & 1 & Frozen-calibration credit cosine & \(0.8912\pm0.1253\)\\
+64-step protocol & Task-oriented & 1 & Current-calibration credit cosine & \(0.8727\pm0.0730\)\\
+64-step protocol & Task-oriented & 1 & Drift-corrected credit cosine & \(0.8873\pm0.0767\)\\
+64-step protocol & Task-oriented & 4 & Frozen-calibration credit cosine & \(0.7807\pm0.1746\)\\
+64-step protocol & Task-oriented & 4 & Current-calibration credit cosine & \(0.7778\pm0.1309\)\\
+64-step protocol & Task-oriented & 4 & Drift-corrected credit cosine & \(0.8956\pm0.0722\)\\
+64-step protocol & Task-oriented & 8 & Frozen-calibration credit cosine & \(0.6912\pm0.1943\)\\
+64-step protocol & Task-oriented & 8 & Current-calibration credit cosine & \(0.6968\pm0.1847\)\\
+64-step protocol & Task-oriented & 8 & Drift-corrected credit cosine & \(0.8861\pm0.0765\)\\
+64-step protocol & Task-oriented & 16 & Frozen-calibration credit cosine & \(0.6139\pm0.1748\)\\
+64-step protocol & Task-oriented & 16 & Current-calibration credit cosine & \(0.6380\pm0.1954\)\\
+64-step protocol & Task-oriented & 16 & Drift-corrected credit cosine & \(0.8462\pm0.0982\)\\
+64-step protocol & Task-oriented & 32 & Frozen-calibration credit cosine & \(0.5284\pm0.1379\)\\
+64-step protocol & Task-oriented & 32 & Current-calibration credit cosine & \(0.5693\pm0.1626\)\\
+64-step protocol & Task-oriented & 32 & Drift-corrected credit cosine & \(0.7399\pm0.1940\)\\
+64-step protocol & Task-oriented & 64 & Frozen-calibration credit cosine & \(0.5033\pm0.1242\)\\
+64-step protocol & Task-oriented & 64 & Current-calibration credit cosine & \(0.5408\pm0.1291\)\\
+64-step protocol & Task-oriented & 64 & Drift-corrected credit cosine & \(0.6890\pm0.2363\)\\
+64-step protocol & Dual-channel & 0 & Frozen-calibration credit cosine & \(0.0213\pm0.5575\)\\
+64-step protocol & Dual-channel & 0 & Current-calibration credit cosine & \(-0.0227\pm0.5588\)\\
+64-step protocol & Dual-channel & 0 & Drift-corrected credit cosine & \(0.7111\pm0.1492\)\\
+64-step protocol & Dual-channel & 1 & Frozen-calibration credit cosine & \(0.0365\pm0.5575\)\\
+64-step protocol & Dual-channel & 1 & Current-calibration credit cosine & \(-0.0176\pm0.5542\)\\
+64-step protocol & Dual-channel & 1 & Drift-corrected credit cosine & \(0.7227\pm0.1357\)\\
+64-step protocol & Dual-channel & 4 & Frozen-calibration credit cosine & \(0.0549\pm0.5596\)\\
+64-step protocol & Dual-channel & 4 & Current-calibration credit cosine & \(-0.0115\pm0.5503\)\\
+64-step protocol & Dual-channel & 4 & Drift-corrected credit cosine & \(0.7537\pm0.0922\)\\
+64-step protocol & Dual-channel & 8 & Frozen-calibration credit cosine & \(0.0959\pm0.5692\)\\
+64-step protocol & Dual-channel & 8 & Current-calibration credit cosine & \(-0.0021\pm0.5486\)\\
+64-step protocol & Dual-channel & 8 & Drift-corrected credit cosine & \(0.7828\pm0.0701\)\\
+64-step protocol & Dual-channel & 16 & Frozen-calibration credit cosine & \(0.1545\pm0.6028\)\\
+64-step protocol & Dual-channel & 16 & Current-calibration credit cosine & \(0.0042\pm0.5438\)\\
+64-step protocol & Dual-channel & 16 & Drift-corrected credit cosine & \(0.8130\pm0.0767\)\\
+64-step protocol & Dual-channel & 32 & Frozen-calibration credit cosine & \(0.1782\pm0.6381\)\\
+64-step protocol & Dual-channel & 32 & Current-calibration credit cosine & \(0.0161\pm0.5269\)\\
+64-step protocol & Dual-channel & 32 & Drift-corrected credit cosine & \(0.8185\pm0.0850\)\\
+64-step protocol & Dual-channel & 64 & Frozen-calibration credit cosine & \(0.1632\pm0.6523\)\\
+64-step protocol & Dual-channel & 64 & Current-calibration credit cosine & \(0.0556\pm0.5084\)\\
+64-step protocol & Dual-channel & 64 & Drift-corrected credit cosine & \(0.8127\pm0.0806\)\\
+4 early steps & Task only & 0 & Frozen-calibration credit cosine & \(-0.4756\pm0.3470\)\\
+4 early steps & Task only & 0 & Current-calibration credit cosine & \(-0.4756\pm0.3470\)\\
+4 early steps & Task only & 0 & Dual-channel credit cosine & \(-0.4151\pm0.3467\)\\
+4 early steps & Task only & 0 & Paired-control credit cosine & \(0.4912\pm0.4118\)\\
+4 early steps & Task only & 0 & Parameter-difference norm ratio & \(1.0000\pm0.0000\)\\
+4 early steps & Task only & 0 & Parameter-difference direction cosine & \(0.9999\pm0.0001\)\\
+4 early steps & Task only & 0 & Relative observation-map drift & \(0.0000\pm0.0000\)\\
+4 early steps & Task only & 0 & Interference aliasing & \(0.0000\pm0.0000\)\\
+4 early steps & Task only & 64 & Frozen-calibration credit cosine & \(-0.4933\pm0.2985\)\\
+4 early steps & Task only & 64 & Current-calibration credit cosine & \(-0.0527\pm0.3739\)\\
+4 early steps & Task only & 64 & Dual-channel credit cosine & \(-0.4183\pm0.3199\)\\
+4 early steps & Task only & 64 & Paired-control credit cosine & \(-0.1685\pm0.4240\)\\
+4 early steps & Task only & 64 & Parameter-difference norm ratio & \(67.5798\pm28.7119\)\\
+4 early steps & Task only & 64 & Parameter-difference direction cosine & \(0.0149\pm0.0113\)\\
+4 early steps & Task only & 64 & Relative observation-map drift & \(1.7490\pm1.7253\)\\
+4 early steps & Task only & 64 & Interference aliasing & \(0.0293\pm0.0115\)\\
+4 early steps & Task only & 256 & Frozen-calibration credit cosine & \(-0.4604\pm0.3290\)\\
+4 early steps & Task only & 256 & Current-calibration credit cosine & \(-0.1628\pm0.4854\)\\
+4 early steps & Task only & 256 & Dual-channel credit cosine & \(-0.4195\pm0.2931\)\\
+4 early steps & Task only & 256 & Paired-control credit cosine & \(0.2708\pm0.4005\)\\
+4 early steps & Task only & 256 & Parameter-difference norm ratio & \(729.6605\pm949.0883\)\\
+4 early steps & Task only & 256 & Parameter-difference direction cosine & \(-0.0012\pm0.0250\)\\
+4 early steps & Task only & 256 & Relative observation-map drift & \(2.2434\pm1.1830\)\\
+4 early steps & Task only & 256 & Interference aliasing & \(0.0161\pm0.0089\)\\
+4 early steps & Identifiability preparation & 0 & Frozen-calibration credit cosine & \(0.0929\pm0.4198\)\\
+4 early steps & Identifiability preparation & 0 & Current-calibration credit cosine & \(0.0929\pm0.4198\)\\
+4 early steps & Identifiability preparation & 0 & Dual-channel credit cosine & \(0.4804\pm0.1835\)\\
+4 early steps & Identifiability preparation & 0 & Paired-control credit cosine & \(0.1883\pm0.4275\)\\
+4 early steps & Identifiability preparation & 0 & Parameter-difference norm ratio & \(1.0000\pm0.0000\)\\
+4 early steps & Identifiability preparation & 0 & Parameter-difference direction cosine & \(1.0000\pm0.0000\)\\
+4 early steps & Identifiability preparation & 0 & Relative observation-map drift & \(0.0000\pm0.0000\)\\
+4 early steps & Identifiability preparation & 0 & Interference aliasing & \(0.0000\pm0.0000\)\\
+4 early steps & Identifiability preparation & 64 & Frozen-calibration credit cosine & \(-0.1932\pm0.2663\)\\
+4 early steps & Identifiability preparation & 64 & Current-calibration credit cosine & \(-0.2599\pm0.3598\)\\
+4 early steps & Identifiability preparation & 64 & Dual-channel credit cosine & \(0.4448\pm0.1594\)\\
+4 early steps & Identifiability preparation & 64 & Paired-control credit cosine & \(0.0507\pm0.3164\)\\
+4 early steps & Identifiability preparation & 64 & Parameter-difference norm ratio & \(2.0925\pm1.5322\)\\
+4 early steps & Identifiability preparation & 64 & Parameter-difference direction cosine & \(0.5948\pm0.1892\)\\
+4 early steps & Identifiability preparation & 64 & Relative observation-map drift & \(0.3438\pm0.1422\)\\
+4 early steps & Identifiability preparation & 64 & Interference aliasing & \(0.0208\pm0.0084\)\\
+4 early steps & Identifiability preparation & 256 & Frozen-calibration credit cosine & \(0.1306\pm0.4298\)\\
+4 early steps & Identifiability preparation & 256 & Current-calibration credit cosine & \(-0.0403\pm0.4224\)\\
+4 early steps & Identifiability preparation & 256 & Dual-channel credit cosine & \(0.4959\pm0.1816\)\\
+4 early steps & Identifiability preparation & 256 & Paired-control credit cosine & \(0.1212\pm0.4364\)\\
+4 early steps & Identifiability preparation & 256 & Parameter-difference norm ratio & \(4.1784\pm1.2871\)\\
+4 early steps & Identifiability preparation & 256 & Parameter-difference direction cosine & \(0.2372\pm0.0752\)\\
+4 early steps & Identifiability preparation & 256 & Relative observation-map drift & \(0.3923\pm0.1096\)\\
+4 early steps & Identifiability preparation & 256 & Interference aliasing & \(0.0114\pm0.0086\)\\
+4 early steps & Retention preparation & 0 & Frozen-calibration credit cosine & \(0.2555\pm0.5049\)\\
+4 early steps & Retention preparation & 0 & Current-calibration credit cosine & \(0.2555\pm0.5049\)\\
+4 early steps & Retention preparation & 0 & Dual-channel credit cosine & \(0.3007\pm0.5086\)\\
+4 early steps & Retention preparation & 0 & Paired-control credit cosine & \(0.2876\pm0.4619\)\\
+4 early steps & Retention preparation & 0 & Parameter-difference norm ratio & \(1.0000\pm0.0000\)\\
+4 early steps & Retention preparation & 0 & Parameter-difference direction cosine & \(1.0000\pm0.0000\)\\
+4 early steps & Retention preparation & 0 & Relative observation-map drift & \(0.0000\pm0.0000\)\\
+4 early steps & Retention preparation & 0 & Interference aliasing & \(0.0000\pm0.0000\)\\
+4 early steps & Retention preparation & 64 & Frozen-calibration credit cosine & \(-0.0774\pm0.4092\)\\
+4 early steps & Retention preparation & 64 & Current-calibration credit cosine & \(-0.0505\pm0.5108\)\\
+4 early steps & Retention preparation & 64 & Dual-channel credit cosine & \(-0.2872\pm0.4652\)\\
+4 early steps & Retention preparation & 64 & Paired-control credit cosine & \(0.2053\pm0.4584\)\\
+4 early steps & Retention preparation & 64 & Parameter-difference norm ratio & \(1.7904\pm0.9042\)\\
+4 early steps & Retention preparation & 64 & Parameter-difference direction cosine & \(0.6212\pm0.1735\)\\
+4 early steps & Retention preparation & 64 & Relative observation-map drift & \(0.3217\pm0.1269\)\\
+4 early steps & Retention preparation & 64 & Interference aliasing & \(0.0122\pm0.0091\)\\
+4 early steps & Retention preparation & 256 & Frozen-calibration credit cosine & \(-0.1736\pm0.4420\)\\
+4 early steps & Retention preparation & 256 & Current-calibration credit cosine & \(-0.1605\pm0.5363\)\\
+4 early steps & Retention preparation & 256 & Dual-channel credit cosine & \(-0.2136\pm0.4395\)\\
+4 early steps & Retention preparation & 256 & Paired-control credit cosine & \(0.1605\pm0.3986\)\\
+4 early steps & Retention preparation & 256 & Parameter-difference norm ratio & \(4.1357\pm1.6193\)\\
+4 early steps & Retention preparation & 256 & Parameter-difference direction cosine & \(0.2284\pm0.0627\)\\
+4 early steps & Retention preparation & 256 & Relative observation-map drift & \(0.4174\pm0.1200\)\\
+4 early steps & Retention preparation & 256 & Interference aliasing & \(0.0040\pm0.0031\)\\
+256-step controls & All & not applicable & Norm-rule abstention & 0.5000\\
+256-step controls & All & not applicable & Subspace-rule abstention & 0.8333\\
+256-step controls & All & not applicable & Identifiable-direction explained ratio & 0.9965\\
+256-step controls & All & not applicable & Unidentified-direction explained ratio & 0.9978\\
+64-step controls & All & not applicable & Norm-based abstention rate & 0.0000\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+In the forty-initialization block, accuracy is balanced / prepared; the last column gives the paired bootstrap 95\% interval for their gain. Orders are correlated. In each separate eight-initialization retention/stability queue, the accuracy column lists first / second / third order point means, with every retained order shown. These protocols and preparation recipes are not pooled. Structured-report gains use identical numerical endpoints and extra calibration priors; their full-sentence interval against the fixed-combination reader spans zero. Supplementary Fig. 35 retains the overall native boundary.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}@{}}
+\caption{Native reportability, order-specific gains and independent retention queues}\label{tab:supp8}\\
+\toprule
+Cohort & Steps & Condition & Accuracy or paired gain & Comparison and interval\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S8 continued}\\\toprule
+Cohort & Steps & Condition & Accuracy or paired gain & Comparison and interval\\\midrule\endhead
+\bottomrule\endfoot
+40 paired initializations & 0 & All conditions & 79.54 / 84.77 & gain 5.23 [2.34, 7.97] pp\\
+40 paired initializations & 0 & First order & 86.69 / 89.40 & gain 2.71 [-1.12, 6.49] pp\\
+40 paired initializations & 0 & Second order & 78.72 / 86.64 & gain 7.92 [3.93, 11.82] pp\\
+40 paired initializations & 0 & Third order & 77.81 / 85.86 & gain 8.05 [3.36, 12.66] pp\\
+40 paired initializations & 0 & Mixed contrast & 84.53 / 92.19 & gain 7.66 [3.44, 12.19] pp\\
+40 paired initializations & 0 & Random mixture & 73.96 / 77.75 & gain 3.79 [0.72, 6.76] pp\\
+40 paired initializations & 64 & All conditions & 69.28 / 68.12 & gain -1.16 [-5.67, 3.12] pp\\
+40 paired initializations & 64 & First order & 75.10 / 71.93 & gain -3.18 [-8.05, 1.59] pp\\
+40 paired initializations & 64 & Second order & 66.20 / 65.26 & gain -0.94 [-5.63, 3.52] pp\\
+40 paired initializations & 64 & Third order & 63.28 / 65.16 & gain 1.88 [-3.59, 7.19] pp\\
+40 paired initializations & 64 & Mixed contrast & 73.28 / 72.50 & gain -0.78 [-7.97, 6.25] pp\\
+40 paired initializations & 64 & Random mixture & 67.73 / 67.07 & gain -0.66 [-5.06, 3.59] pp\\
+New retention queue & 0 & Task only & 54.69 / 52.73 / 50.39 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Task only & 50.00 / 47.66 / 47.66 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 0 & Balanced & 66.93 / 69.27 / 66.80 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Balanced & 67.71 / 60.29 / 59.77 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 0 & Ordinary corpus selection & 83.85 / 83.33 / 87.89 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Ordinary corpus selection & 74.74 / 73.18 / 77.34 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 0 & Retention proxy & 57.55 / 57.68 / 60.55 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Retention proxy & 54.82 / 57.29 / 58.98 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 0 & Credit-inverse selection & 77.34 / 78.12 / 83.59 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Credit-inverse selection & 73.70 / 72.92 / 75.78 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 0 & Delayed credit-inverse selection & 83.59 / 80.60 / 85.55 & Eight initializations; first / second / third order (\%)\\
+New retention queue & 64 & Delayed credit-inverse selection & 74.87 / 75.52 / 75.00 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Task only & 50.00 / 48.70 / 49.22 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Task only & 46.22 / 46.88 / 48.05 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Balanced & 59.90 / 60.55 / 59.38 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Balanced & 54.43 / 53.78 / 55.08 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Earlier corpus selection & 69.53 / 68.23 / 76.17 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Earlier corpus selection & 61.98 / 56.12 / 59.77 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Ordinary corpus selection & 65.36 / 67.06 / 57.03 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Ordinary corpus selection & 61.85 / 62.89 / 63.28 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Retention proxy & 55.21 / 55.47 / 60.94 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Retention proxy & 53.65 / 52.60 / 54.69 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Credit-inverse selection & 78.52 / 78.12 / 77.34 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Credit-inverse selection & 30.34 / 29.43 / 25.39 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 0 & Delayed credit-inverse selection & 82.29 / 81.38 / 80.47 & Eight initializations; first / second / third order (\%)\\
+New stability queue & 64 & Delayed credit-inverse selection & 49.09 / 46.61 / 47.66 & Eight initializations; first / second / third order (\%)\\
+Structured report & 64 & Preparatory reader & 19.92 [12.70, 26.96] pp & Gain over joint reader; same numerical endpoints\\
+Structured report & 64 & Post-training reader & 18.36 [11.13, 25.00] pp & Gain over joint reader; same numerical endpoints\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+Eight independent initializations crossed with sixteen episodes and eight coefficient settings; the 28,672 endpoint-time records are not independent model replications. Intervals are archived crossed bootstrap 95\% intervals. Preparation-first and mixed regimes are separate. Only direct parameter preparation in the mixed regime passes the preset improvement against both task-only and question controls; the Teacher-specific comparisons against base and shuffled digits fail. Direct parameter preparation is not a data-only CE intervention. Full multiplicity-adjusted comparisons accompany Source Data.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}@{}}
+\caption{Teacher-digit and direct-preparation controls at both observation times}\label{tab:supp9}\\
+\toprule
+Regime & Preparation & Steps & Coefficient MAE & Binary NLL (nat) & Three-report exact (\%) & Task accuracy (\%)\\\midrule\endfirsthead
+\multicolumn{7}{l}{\small Table S9 continued}\\\toprule
+Regime & Preparation & Steps & Coefficient MAE & Binary NLL (nat) & Three-report exact (\%) & Task accuracy (\%)\\\midrule\endhead
+\bottomrule\endfoot
+Preparation first & Task only & 0 & 0.1389 [0.1282, 0.1497] & 1.9720 [1.7222, 2.2339] & 20.02 [16.11, 24.61] & 94.81 [92.86, 96.65]\\
+Preparation first & Task only & 64 & 0.1692 [0.1556, 0.1840] & 0.6698 [0.5813, 0.7678] & 35.55 [29.49, 41.60] & 95.71 [93.85, 97.38]\\
+Preparation first & Uniform observation questions & 0 & 0.1348 [0.1227, 0.1474] & 4.7171 [4.5098, 4.9347] & 17.97 [15.62, 20.51] & 94.33 [92.31, 96.31]\\
+Preparation first & Uniform observation questions & 64 & 0.1610 [0.1444, 0.1784] & 1.4059 [1.2559, 1.5965] & 19.04 [16.60, 21.97] & 95.38 [93.54, 97.14]\\
+Preparation first & Selected observation examples & 0 & 0.1301 [0.1204, 0.1403] & 1.7213 [1.4814, 1.9600] & 22.27 [19.14, 25.78] & 94.94 [93.07, 96.73]\\
+Preparation first & Selected observation examples & 64 & 0.1583 [0.1460, 0.1710] & 0.6142 [0.5259, 0.7051] & 38.96 [31.35, 46.58] & 95.80 [94.02, 97.43]\\
+Preparation first & Direct parameter preparation & 0 & 0.1228 [0.1097, 0.1370] & 2.4601 [2.2023, 2.7321] & 18.95 [15.14, 23.34] & 94.84 [92.96, 96.59]\\
+Preparation first & Direct parameter preparation & 64 & 0.1460 [0.1348, 0.1576] & 0.5901 [0.5041, 0.6897] & 39.06 [31.84, 46.49] & 95.75 [93.95, 97.42]\\
+Preparation first & Teacher digits & 0 & 0.1357 [0.1256, 0.1460] & 3.1874 [2.9478, 3.4227] & 19.63 [16.50, 23.14] & 94.45 [92.45, 96.37]\\
+Preparation first & Teacher digits & 64 & 0.1616 [0.1488, 0.1741] & 0.8137 [0.6839, 0.9786] & 28.52 [23.24, 34.28] & 95.39 [93.54, 97.12]\\
+Preparation first & Base digits & 0 & 0.1362 [0.1263, 0.1466] & 2.8307 [2.5967, 3.0640] & 19.73 [16.31, 23.83] & 94.54 [92.55, 96.43]\\
+Preparation first & Base digits & 64 & 0.1635 [0.1513, 0.1758] & 0.7110 [0.6091, 0.8430] & 34.08 [27.44, 41.31] & 95.48 [93.66, 97.20]\\
+Preparation first & Shuffled digits & 0 & 0.1376 [0.1267, 0.1489] & 4.4658 [4.2185, 4.7237] & 17.58 [15.14, 20.22] & 94.32 [92.23, 96.32]\\
+Preparation first & Shuffled digits & 64 & 0.1616 [0.1490, 0.1746] & 1.2834 [1.1244, 1.4715] & 19.73 [17.29, 22.56] & 95.36 [93.47, 97.11]\\
+Preparation mixed & Task only & 0 & 0.1400 [0.1291, 0.1513] & 1.8178 [1.5686, 2.0755] & 20.61 [16.60, 25.20] & 94.89 [92.92, 96.72]\\
+Preparation mixed & Task only & 64 & 0.1694 [0.1562, 0.1832] & 0.7043 [0.6048, 0.8174] & 33.50 [27.73, 40.04] & 95.71 [93.87, 97.39]\\
+Preparation mixed & Uniform observation questions & 0 & 0.1373 [0.1254, 0.1504] & 5.4388 [5.2313, 5.6648] & 17.09 [14.84, 19.43] & 94.31 [92.28, 96.29]\\
+Preparation mixed & Uniform observation questions & 64 & 0.1652 [0.1486, 0.1821] & 1.6333 [1.4866, 1.8203] & 18.16 [16.11, 20.70] & 95.38 [93.59, 97.12]\\
+Preparation mixed & Selected observation examples & 0 & 0.1310 [0.1206, 0.1422] & 1.6801 [1.4440, 1.9125] & 19.82 [17.38, 22.17] & 94.76 [92.87, 96.58]\\
+Preparation mixed & Selected observation examples & 64 & 0.1602 [0.1476, 0.1729] & 0.6492 [0.5589, 0.7428] & 33.20 [26.17, 40.63] & 95.82 [94.04, 97.47]\\
+Preparation mixed & Direct parameter preparation & 0 & 0.1225 [0.1095, 0.1366] & 2.2008 [1.9476, 2.4596] & 20.51 [16.41, 25.20] & 94.92 [92.98, 96.71]\\
+Preparation mixed & Direct parameter preparation & 64 & 0.1450 [0.1342, 0.1566] & 0.5969 [0.5012, 0.7153] & 40.62 [33.30, 48.44] & 95.72 [93.91, 97.41]\\
+Preparation mixed & Teacher digits & 0 & 0.1410 [0.1307, 0.1515] & 3.5912 [3.3673, 3.8167] & 17.48 [15.23, 19.92] & 94.20 [92.15, 96.17]\\
+Preparation mixed & Teacher digits & 64 & 0.1659 [0.1530, 0.1788] & 0.9457 [0.8042, 1.1263] & 22.85 [19.53, 26.56] & 95.33 [93.48, 97.06]\\
+Preparation mixed & Base digits & 0 & 0.1416 [0.1314, 0.1520] & 3.0893 [2.8706, 3.3175] & 18.16 [15.53, 21.19] & 94.42 [92.39, 96.35]\\
+Preparation mixed & Base digits & 64 & 0.1672 [0.1551, 0.1796] & 0.7792 [0.6689, 0.9238] & 29.98 [24.32, 36.62] & 95.42 [93.61, 97.15]\\
+Preparation mixed & Shuffled digits & 0 & 0.1451 [0.1348, 0.1573] & 5.1663 [4.8975, 5.4539] & 16.70 [14.26, 19.34] & 94.24 [92.16, 96.24]\\
+Preparation mixed & Shuffled digits & 64 & 0.1661 [0.1539, 0.1787] & 1.5214 [1.3613, 1.7063] & 19.24 [16.80, 21.97] & 95.33 [93.44, 97.07]\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+The first block uses the frozen endpoint predictor z; other observer feature variants remain in Source Data. Each model is scored both on its own future response and on an immutable ordinary-preparation reference. These are different estimands. The final block crosses six initializations, eight episodes and twelve independent Gaussian-basis control-rule surfaces with a three-axis bootstrap; its last column is rule-centered skill, not action-shape skill. The common-target improvement gate fails even when own-target MSE is smaller.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}@{}}
+\caption{Own versus common targets across all holdout axes}\label{tab:supp10}\\
+\toprule
+Holdout & Preparation & Target & Histories per arm & Squared-logit MSE & Shape or rule-centered skill\\\midrule\endfirsthead
+\multicolumn{6}{l}{\small Table S10 continued}\\\toprule
+Holdout & Preparation & Target & Histories per arm & Squared-logit MSE & Shape or rule-centered skill\\\midrule\endhead
+\bottomrule\endfoot
+Known task and family & Task & Own response & 384 & 0.0150 [0.0111, 0.0202] & 0.1081 [0.0461, 0.1485]\\
+Known task and family & Task & Common task response & 384 & 0.0150 [0.0111, 0.0202] & 0.1081 [0.0461, 0.1485]\\
+Known task and family & Uniform questions & Own response & 384 & 0.0136 [0.0098, 0.0185] & 0.1085 [0.0659, 0.1382]\\
+Known task and family & Uniform questions & Common task response & 384 & 0.0149 [0.0110, 0.0201] & 0.1183 [0.0686, 0.1510]\\
+Known task and family & Selected questions & Own response & 384 & 0.0071 [0.0051, 0.0095] & 0.1201 [0.0610, 0.1588]\\
+Known task and family & Selected questions & Common task response & 384 & 0.0151 [0.0113, 0.0202] & 0.1044 [0.0314, 0.1512]\\
+New task & Task & Own response & 192 & 0.0154 [0.0109, 0.0215] & 0.0649 [-0.0452, 0.1335]\\
+New task & Task & Common task response & 192 & 0.0154 [0.0109, 0.0215] & 0.0649 [-0.0452, 0.1335]\\
+New task & Uniform questions & Own response & 192 & 0.0148 [0.0103, 0.0211] & 0.0681 [-0.0362, 0.1239]\\
+New task & Uniform questions & Common task response & 192 & 0.0157 [0.0114, 0.0214] & 0.0421 [-0.0915, 0.1102]\\
+New task & Selected questions & Own response & 192 & 0.0082 [0.0057, 0.0111] & -0.0715 [-0.3829, 0.1100]\\
+New task & Selected questions & Common task response & 192 & 0.0175 [0.0125, 0.0236] & -0.0794 [-0.3280, 0.0681]\\
+New family & Task & Own response & 384 & 0.0290 [0.0246, 0.0349] & -0.2687 [-0.3578, -0.1812]\\
+New family & Task & Common task response & 384 & 0.0290 [0.0246, 0.0349] & -0.2687 [-0.3578, -0.1812]\\
+New family & Uniform questions & Own response & 384 & 0.0314 [0.0260, 0.0382] & -0.1927 [-0.2771, -0.1093]\\
+New family & Uniform questions & Common task response & 384 & 0.0286 [0.0242, 0.0345] & -0.2445 [-0.3390, -0.1541]\\
+New family & Selected questions & Own response & 384 & 0.0204 [0.0173, 0.0242] & -0.2158 [-0.3338, -0.1048]\\
+New family & Selected questions & Common task response & 384 & 0.0285 [0.0238, 0.0349] & -0.2641 [-0.3902, -0.1397]\\
+New task and family & Task & Own response & 192 & 0.0424 [0.0321, 0.0557] & -0.4310 [-0.6725, -0.2192]\\
+New task and family & Task & Common task response & 192 & 0.0424 [0.0321, 0.0557] & -0.4310 [-0.6725, -0.2192]\\
+New task and family & Uniform questions & Own response & 192 & 0.0443 [0.0341, 0.0576] & -0.3717 [-0.5855, -0.1983]\\
+New task and family & Uniform questions & Common task response & 192 & 0.0417 [0.0320, 0.0540] & -0.4334 [-0.6444, -0.2545]\\
+New task and family & Selected questions & Own response & 192 & 0.0294 [0.0226, 0.0375] & -0.7167 [-1.1636, -0.3789]\\
+New task and family & Selected questions & Common task response & 192 & 0.0457 [0.0339, 0.0602] & -0.6957 [-1.0902, -0.3676]\\
+Joint: threshold family & Task & Own response & 96 & 0.0416 [0.0313, 0.0553] & -0.3025 [-0.4717, -0.1586]\\
+Joint: threshold family & Task & Common task response & 96 & 0.0416 [0.0313, 0.0553] & -0.3025 [-0.4717, -0.1586]\\
+Joint: threshold family & Uniform questions & Own response & 96 & 0.0360 [0.0273, 0.0471] & -0.2369 [-0.3732, -0.1241]\\
+Joint: threshold family & Uniform questions & Common task response & 96 & 0.0405 [0.0308, 0.0530] & -0.2904 [-0.4414, -0.1691]\\
+Joint: threshold family & Selected questions & Own response & 96 & 0.0228 [0.0182, 0.0283] & -0.5400 [-0.8562, -0.3007]\\
+Joint: threshold family & Selected questions & Common task response & 96 & 0.0427 [0.0328, 0.0555] & -0.4629 [-0.7207, -0.2520]\\
+Joint: stateful family & Task & Own response & 96 & 0.0432 [0.0309, 0.0578] & -1.0410 [-1.6837, -0.4813]\\
+Joint: stateful family & Task & Common task response & 96 & 0.0432 [0.0309, 0.0578] & -1.0410 [-1.6837, -0.4813]\\
+Joint: stateful family & Uniform questions & Own response & 96 & 0.0526 [0.0391, 0.0697] & -1.0100 [-1.6352, -0.4988]\\
+Joint: stateful family & Uniform questions & Common task response & 96 & 0.0429 [0.0309, 0.0573] & -1.1123 [-1.7080, -0.5825]\\
+Joint: stateful family & Selected questions & Own response & 96 & 0.0359 [0.0263, 0.0477] & -1.7925 [-3.0796, -0.7643]\\
+Joint: stateful family & Selected questions & Common task response & 96 & 0.0487 [0.0329, 0.0684] & -1.8015 [-3.0937, -0.7877]\\
+12 new continuous rules & Task only & Own response & 6 x 8 x 12 & 0.02181 [0.01417,0.03035] & 0.01882 [-0.00511,0.04632]\\
+12 new continuous rules & Task only & Common task response & 6 x 8 x 12 & 0.02181 [0.01417,0.03035] & 0.01882 [-0.00511,0.04632]\\
+12 new continuous rules & Uniform questions & Own response & 6 x 8 x 12 & 0.02099 [0.01410,0.02883] & 0.01154 [-0.00335,0.03300]\\
+12 new continuous rules & Uniform questions & Common task response & 6 x 8 x 12 & 0.02346 [0.01591,0.03205] & 0.00986 [-0.00367,0.02886]\\
+12 new continuous rules & Selected questions & Own response & 6 x 8 x 12 & 0.01282 [0.00803,0.01954] & 0.02121 [-0.03020,0.05748]\\
+12 new continuous rules & Selected questions & Common task response & 6 x 8 x 12 & 0.02680 [0.01726,0.03999] & 0.02778 [0.00322,0.06064]\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+A controlled 32-parameter numerical model with four public logit coordinates. Active access permits cloning the current state and executing five calibration updates. Discovery and confirmation are disjoint in initialization and episode. In the ordinary arm, residual structure improves new-action response prediction over an equal-rank development dictionary; selected preparation fails its original combined gate. Eight new actions were absent from data design and fitting. This is response-structure discovery, not reconstruction of a pretrained LLM parameter surface.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}@{}}
+\caption{Active response discovery with genuinely new actions}\label{tab:supp11}\\
+\toprule
+Preparation & Evaluation & Statistic or method & Value and interval & Interpretation\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S11 continued}\\\toprule
+Preparation & Evaluation & Statistic or method & Value and interval & Interpretation\\\midrule\endhead
+\bottomrule\endfoot
+Task only & Original confirmation & Residual-atom cosine & 0.9064 & Two disjoint discovery halves\\
+Task only & New mechanism families & Residual trigger rate & 0.5000 [0.5000, 0.5000] & 48 or 96 trajectories, source-specific\\
+Task only & Known mechanisms, new task & Residual trigger rate & 0.0000 [0.0000, 0.0000] & 48 or 96 trajectories, source-specific\\
+Task only & Known mechanisms, known tasks & Residual trigger rate & 0.0729 [0.0000, 0.1875] & 48 or 96 trajectories, source-specific\\
+Task only & Original complete gate & All criteria & pass & Includes same-rank comparison\\
+Task only & Original confirmation & Two-atom development basis & 0.1316 [0.0680, 0.1987] & Normalized response MSE\\
+Task only & Original confirmation & Three-atom development basis & 0.0819 [0.0412, 0.1311] & Normalized response MSE\\
+Task only & Original confirmation & Augmented three-atom basis & 0.0567 [0.0273, 0.1040] & Normalized response MSE\\
+Task only & Eight new actions & Two-atom development basis & 0.1456 [0.0718, 0.2291] & Normalized response MSE\\
+Task only & Eight new actions & Three-atom development basis & 0.0937 [0.0452, 0.1555] & Normalized response MSE\\
+Task only & Eight new actions & Augmented three-atom basis & 0.0757 [0.0365, 0.1284] & Normalized response MSE\\
+Task only & Eight new actions & augmented three-atom over two-atom development & 0.0699 [0.0290, 0.1127] & Paired gain, adjusted 97.5\% interval\\
+Task only & Eight new actions & augmented three-atom over three-atom development & 0.0180 [0.0072, 0.0288] & Paired gain, adjusted 97.5\% interval\\
+Selected questions & Original confirmation & Residual-atom cosine & 0.9399 & Two disjoint discovery halves\\
+Selected questions & New mechanism families & Residual trigger rate & 0.5625 [0.5000, 0.6875] & 48 or 96 trajectories, source-specific\\
+Selected questions & Known mechanisms, new task & Residual trigger rate & 0.1875 [0.0000, 0.5000] & 48 or 96 trajectories, source-specific\\
+Selected questions & Known mechanisms, known tasks & Residual trigger rate & 0.2188 [0.0208, 0.4792] & 48 or 96 trajectories, source-specific\\
+Selected questions & Original complete gate & All criteria & fail & Includes same-rank comparison\\
+Selected questions & Original confirmation & Two-atom development basis & 0.1584 [0.1043, 0.2126] & Normalized response MSE\\
+Selected questions & Original confirmation & Three-atom development basis & 0.0971 [0.0565, 0.1507] & Normalized response MSE\\
+Selected questions & Original confirmation & Augmented three-atom basis & 0.1108 [0.0567, 0.1831] & Normalized response MSE\\
+Selected questions & Eight new actions & Two-atom development basis & 0.1576 [0.1012, 0.2150] & Normalized response MSE\\
+Selected questions & Eight new actions & Three-atom development basis & 0.0769 [0.0482, 0.1140] & Normalized response MSE\\
+Selected questions & Eight new actions & Augmented three-atom basis & 0.0702 [0.0413, 0.1108] & Normalized response MSE\\
+Selected questions & Eight new actions & augmented three-atom over two-atom development & 0.0874 [0.0486, 0.1241] & Paired gain, adjusted 97.5\% interval\\
+Selected questions & Eight new actions & augmented three-atom over three-atom development & 0.0068 [-0.0017, 0.0122] & Paired gain, adjusted 97.5\% interval\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+These are separate experiments and targets. Native Ouro cases share one checkpoint and thirty-two test sequences. Post-update class recognition is not the same as preparation-time recognition or credit reporting; third-order negative-credit Ouro math accuracy is 93.75\%, so a uniform 100\% post-update capability claim is not supported. Family-residual AUROC is a detection score in a finite family experiment, not a recovered update law. Extra reference endpoints give a privileged geometric upper bound; they are unavailable to the anonymous native-report protocol.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\caption{Native expression, class recognition and mechanism diagnostics}\label{tab:supp12}\\
+\toprule
+Protocol & Condition & Evaluation unit & Observed result & Control or scope\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S12 continued}\\\toprule
+Protocol & Condition & Evaluation unit & Observed result & Control or scope\\\midrule\endhead
+\bottomrule\endfoot
+Ouro & Outcome pos & 32 shared test sequences & native 50.00\%; class 81.25\% & math 100.00\%; centered 87.50\%\\
+Ouro & Outcome neg & 32 shared test sequences & native 56.25\%; class 56.25\% & math 100.00\%; centered 68.75\%\\
+Ouro & Second-order pos & 32 shared test sequences & native 50.00\%; class 100.00\% & math 100.00\%; centered 46.88\%\\
+Ouro & Second-order neg & 32 shared test sequences & native 71.88\%; class 81.25\% & math 100.00\%; centered 43.75\%\\
+Ouro & Third-order pos & 32 shared test sequences & native 50.00\%; class 100.00\% & math 100.00\%; centered 65.62\%\\
+Ouro & Third-order neg & 32 shared test sequences & native 40.62\%; class 71.88\% & math 93.75\%; centered 43.75\%\\
+Ouro family residual & Training-response view & exit loop & AUROC 0.6667 & residual in/out 0.1177/0.1426\\
+Ouro family residual & Training-response view & bptt & AUROC 0.4167 & residual in/out 0.1343/0.1133\\
+Ouro family residual & Training-response view & rl & AUROC 0.9375 & residual in/out 0.1228/0.3011\\
+Ouro family residual & Training-response view & data opt & AUROC 0.6250 & residual in/out 0.2135/0.2726\\
+Ouro family residual & Representation-response view & exit loop & AUROC 0.1042 & residual in/out 0.2289/0.1097\\
+Ouro family residual & Representation-response view & bptt & AUROC 0.3750 & residual in/out 0.2087/0.1580\\
+Ouro family residual & Representation-response view & rl & AUROC 0.8958 & residual in/out 0.1668/0.3792\\
+Ouro family residual & Representation-response view & data opt & AUROC 0.5208 & residual in/out 0.3056/0.3331\\
+Controlled semantic report & Preparatory reader & Same numeric endpoints & 19.92 [12.70, 26.96] pp & Gain over joint reader, not over chance\\
+Controlled semantic report & Post-training reader & Same numeric endpoints & 18.36 [11.13, 25.00] pp & Gain over joint reader, not over chance\\
+Privileged reference test & composition prospective & 128 endpoint blocks & complete tuple 100.0\% & max error 9.4e-06; extra reference endpoints\\
+Privileged reference test & composition posthoc & 128 endpoint blocks & complete tuple 100.0\% & max error 8.4e-06; extra reference endpoints\\
+Privileged reference test & reciprocal prospective & 128 endpoint blocks & complete tuple 100.0\% & max error 1.6e-05; extra reference endpoints\\
+Privileged reference test & reciprocal posthoc & 128 endpoint blocks & complete tuple 100.0\% & max error 1.1e-05; extra reference endpoints\\
+\end{longtable}
+\par\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+Each row retains its own target and unit; this catalog is not a pooled benchmark. The Jacobian antisymmetry is computed directly from known loss gradients and a specified non-symmetric map, not an inferred conservative field. The exposure and cache examples delimit information recoverability under particular priors and interfaces. Failed and withdrawn claims are retained as exclusions.\par\vspace{8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\caption{Additional writing, observation, expression and ambiguity controls}\label{tab:supp13}\\
+\toprule
+Study object & Condition & Measured quantity & Result & Independent unit and interpretation\\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Table S13 continued}\\\toprule
+Study object & Condition & Measured quantity & Result & Independent unit and interpretation\\\midrule\endhead
+\bottomrule\endfoot
+Ouro finite-dose readout & 0.5x & Relative curvature residual & 0.01874 & Same update family, one checkpoint\\
+Ouro finite-dose readout & 1.0x & Relative curvature residual & 0.00000 & Same update family, one checkpoint\\
+Ouro finite-dose readout & 2.0x & Relative curvature residual & 0.01188 & Same update family, one checkpoint\\
+Ouro finite-dose readout & 4.0x & Relative curvature residual & 0.01555 & Same update family, one checkpoint\\
+Small-model structure control & Known gradient field & Jacobian antisymmetry & \(0.0004\pm0.0006\) & Six confirmation initializations; directly differentiated truth field\\
+Small-model structure control & Known rotated field & Jacobian antisymmetry & \(0.6325\pm0.0001\) & Six confirmation initializations; directly differentiated truth field\\
+Exposure-dose control & concentrated; LR 0.00075 & Dose classes / late-domain order & 20/48; 16/18 & Six seeds; domains share training\\
+Exposure-dose control & concentrated; LR 0.0015 & Dose classes / late-domain order & 21/48; 17/18 & Six seeds; domains share training\\
+Exposure-dose control & uniform; LR 0.00075 & Dose classes / late-domain order & 42/48; 6/18 & Six seeds; domains share training\\
+Exposure-dose control & uniform; LR 0.0015 & Dose classes / late-domain order & 46/48; 10/18 & Six seeds; domains share training\\
+Binding recovery & Exposed domains & Whole table correct: separate / joint & 11/24; 20/24 & Known permutation prior, exploratory reanalysis\\
+Binding recovery & Unexposed domains & Correct full tables & 0/72 & Uniqueness of guessed matching does not establish true mapping\\
+Physical implementation ambiguity & MQA recast as MHA & Maximum probability error & FP32 0; FP64 0 & Four seeds; 16,128 inputs per pair\\
+Physical implementation ambiguity & GQA recast as MHA & Maximum probability error & FP32 0; FP64 0 & Four seeds; 16,128 inputs per pair\\
+Physical implementation ambiguity & LATENT recast as MHA & Maximum probability error & FP32 0.00129; FP64 2.16e-15 & Four seeds; 16,128 inputs per pair\\
+Active query design & Restricted mean-window family & Unique exact window & 6/6 & Two seeds; strict control gate inapplicable for 4/4 controls\\
+Active query design & General position gate & Irregular controls accepted & 2/4 & Same experiment; high predictive fit need not identify correct mechanism\\
+Legacy exclusion & Real Ouro AdamW corners & Independent optimizer-state copy & Failed implementation requirement & Positive interaction accuracy excluded; valid small-model control retained\\
+Legacy exclusion & Independent-output ridge & Claimed joint-depth prediction gain & Withdrawn & Additional output columns alone do not couple independent ridge fits\\
+\end{longtable}
+\par\endgroup

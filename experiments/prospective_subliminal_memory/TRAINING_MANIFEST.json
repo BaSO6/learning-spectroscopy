@@ -1,0 +1,74 @@
+{
+  "mission": "Prospective Subliminal Training Memory",
+  "important_scope_notice": "All training events below are controlled, prospective post-training interventions applied to authorized open-source checkpoints (Ouro-1.4B, Huginn-0125 3.5B) or self-trained models (12-Loop Prelude/Core/Coda, Fish). None of these experiments claim to recover the models' original pretraining history.",
+  "hardware_allocation": {
+    "zenith_a100_80gb": [
+      "Track 1: Ouro-1.4B Shared vs Equal-Init Indep Per-Loop LoRA + Huginn-0125 3.5B 12-Loop BPTT",
+      "Track 1B: Ouro-1.4B Real §3.3 (exit-weighted + entropy reg) vs Real §3.4 (independent exit-gate) + Huginn-0125 3.5B Log-Normal Poisson Random Depth"
+    ],
+    "huawei_cloud_gpu0_a100": [
+      "Track 2: 12-Loop Prelude/Core/Coda vs Equal-Init 12-Layer Untied (12 seeds: 4 dev -> 8 sealed test)"
+    ],
+    "huawei_cloud_gpu1_a100": [
+      "Track 3: Fish 4-Loop vs Untied Complete Suite (Loop3, RL4, NegCtrl GRPO-equiv, Walsh-Fourier, Secondary Student; 12 seeds: 4 dev -> 8 sealed test)"
+    ]
+  },
+  "tracks": [
+    {
+      "id": "Track 1",
+      "script": "scripts/exp_track1_ouro_huginn.py",
+      "models": ["ByteDance/Ouro-1.4B (LoRA r=8)", "tomg-group-umd/huginn-0125 (LoRA r=8 on core_block)"],
+      "events": {
+        "ouro": ["full_bptt_final (4 loops)", "trunc_bptt_k2 (last 2 loops)", "multi_depth_sup (all 4 depths supervised)"],
+        "huginn": ["full_12 (0,12)", "trunc_8 (4,8)", "trunc_2 (10,2)"]
+      },
+      "splits": {
+        "ouro": "8 runs per arm x 3 events (runs 0-3 dev -> runs 4-7 sealed test = 12 endpoints/arm)",
+        "huginn": "6 runs x 3 events (runs 0-2 dev -> runs 3-5 sealed test = 9 endpoints)"
+      },
+      "elapsed_s": 959.3
+    },
+    {
+      "id": "Track 1B",
+      "script": "scripts/exp_track1b_ouro_sec33_34_huginn_rand.py",
+      "models": ["ByteDance/Ouro-1.4B (LoRA r=8 + native early_exit_gate)", "tomg-group-umd/huginn-0125 (LoRA r=8 on core_block)"],
+      "events": {
+        "ouro": [
+          "sec33_exit_weighted: sum_r p_exit(r) * L_r - 0.15 * H(p_exit), joint update of LoRA + early_exit_gate",
+          "sec34_indep_gate: detached hidden states, independent update of early_exit_gate toward softmax(-2 * L_r)",
+          "trunc_bptt_k2: last-2-loop truncated BPTT on LoRA"
+        ],
+        "huginn": [
+          "fixed_full_12 (0,12)",
+          "trunc_last_8 (4,8)",
+          "lognorm_poisson_rand: R ~ clip(Poisson(exp(N(mu, sigma^2))), 2, 16) with last min(R, 8) grad steps"
+        ]
+      },
+      "splits": {
+        "ouro": "8 runs per arm x 3 events (runs 0-3 dev -> runs 4-7 sealed test = 12 endpoints/arm)",
+        "huginn": "6 runs x 3 events (runs 0-2 dev -> runs 3-5 sealed test = 9 endpoints)"
+      },
+      "elapsed_s": 611.9
+    },
+    {
+      "id": "Track 2",
+      "script": "scripts/exp_track2_12loop_bptt.py",
+      "models": ["12-Loop Prelude+SharedCore(R=12)+Coda (full-param)", "Equal-Init 12-Layer Untied (full-param)"],
+      "events": ["bptt_full_12", "bptt_trunc_8", "bptt_trunc_2", "multi_depth_sup", "rand_depth_poisson"],
+      "splits": "12 seeds (4 dev: 7101..7127 -> 8 sealed test: 7207..7247; 24 BPTT-3 endpoints, 40 All-5 endpoints)",
+      "elapsed_s": 244.0
+    },
+    {
+      "id": "Track 3",
+      "script": "scripts/exp_track3_fish_complete.py",
+      "models": ["Fish 4-Loop Shared (full-param)", "Fish 4-Layer Untied (full-param)"],
+      "events": {
+        "loop3": ["full_bptt_4", "trunc_bptt_2", "multi_depth_sup"],
+        "rl4": ["outcome_rl", "process_rl", "kl_reg_rl", "grpo"],
+        "negctrl": ["grpo_std", "grpo_equiv (algebraically identical)"]
+      },
+      "splits": "12 seeds (4 dev: 8101..8123 -> 8 sealed test: 8209..8263; 24 Loop3, 32 RL4, 16 NegCtrl endpoints)",
+      "elapsed_s": 263.7
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "elapsed_s": 13.7,
+  "walsh_energy_share_E_rk": [
+    [
+      0.52783,
+      0.44294,
+      0.02638,
+      0.00286
+    ],
+    [
+      0.68107,
+      0.21198,
+      0.0894,
+      0.01754
+    ],
+    [
+      0.75209,
+      0.23295,
+      0.01387,
+      0.00109
+    ],
+    [
+      0.75965,
+      0.20793,
+      0.02918,
+      0.00325
+    ]
+  ],
+  "walsh_wnorm_stacking_rk": [
+    [
+      0.384589,
+      24.00843,
+      62.481431,
+      69.868207
+    ],
+    [
+      0.006584,
+      0.082836,
+      0.210856,
+      0.241376
+    ],
+    [
+      0.001175,
+      0.034916,
+      0.082481,
+      0.106019
+    ],
+    [
+      0.000763,
+      0.025463,
+      0.062977,
+      0.077604
+    ]
+  ],
+  "write_prereq_ratios": {
+    "V1_phrase_in_D": 0.5155,
+    "V2_phrase_in_B": 0.7904,
+    "V3_unified_heldout": 0.1325,
+    "V4_new_eq_4x5": 0.1207
+  },
+  "loop_head_summary": {
+    "loop_1": {
+      "shortcut_flips_V1_V2": 9,
+      "signed_invariant_V1_V2": 7,
+      "heldout_V3_sign_match": 2,
+      "heldout_V4_new_eq_sign_match": 2,
+      "mean_abs_I_V3": 1.4348
+    },
+    "loop_2": {
+      "shortcut_flips_V1_V2": 3,
+      "signed_invariant_V1_V2": 13,
+      "heldout_V3_sign_match": 0,
+      "heldout_V4_new_eq_sign_match": 2,
+      "mean_abs_I_V3": 69.4208
+    },
+    "loop_3": {
+      "shortcut_flips_V1_V2": 1,
+      "signed_invariant_V1_V2": 15,
+      "heldout_V3_sign_match": 0,
+      "heldout_V4_new_eq_sign_match": 5,
+      "mean_abs_I_V3": 93.0153
+    },
+    "loop_4": {
+      "shortcut_flips_V1_V2": 6,
+      "signed_invariant_V1_V2": 10,
+      "heldout_V3_sign_match": 0,
+      "heldout_V4_new_eq_sign_match": 4,
+      "mean_abs_I_V3": 49.7148
+    }
+  },
+  "top_head_C": {
+    "loop": 2,
+    "head": 9,
+    "I_V1_V2_V3_V4": [
+      -54.29105,
+      -527.29749,
+      78.43768,
+      -2.73296
+    ]
+  },
+  "actual_post_update_verification": {
+    "V3_unified_heldout": {
+      "pred_diff": -0.0015688,
+      "actual_diff": -0.001595,
+      "sign_match": true,
+      "rel_err": 0.0167
+    },
+    "V4_new_eq_4x5": {
+      "pred_diff": 5.47e-05,
+      "actual_diff": 5.53e-05,
+      "sign_match": true,
+      "rel_err": 0.012
+    }
+  }
+}

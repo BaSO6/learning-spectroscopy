@@ -1,0 +1,95 @@
+{
+  "elapsed_s": 33.4,
+  "n_regimes": 16,
+  "n_seeds": 12,
+  "module1_dictionary_lofo_auroc": {
+    "data": {
+      "res_in_mean": 0.2974,
+      "res_out_mean": 0.234,
+      "auroc": 0.3226
+    },
+    "rl": {
+      "res_in_mean": 0.2672,
+      "res_out_mean": 0.2454,
+      "auroc": 0.4701
+    },
+    "rep": {
+      "res_in_mean": 0.2576,
+      "res_out_mean": 0.2968,
+      "auroc": 0.6232
+    },
+    "opt": {
+      "res_in_mean": 0.2299,
+      "res_out_mean": 0.267,
+      "auroc": 0.6215
+    },
+    "loop": {
+      "res_in_mean": 0.2646,
+      "res_out_mean": 0.2635,
+      "auroc": 0.4852
+    }
+  },
+  "module1_causal_atom_interventions": {
+    "coupling_rl_grpo_vs_reinforce": {
+      "top_atom": 7,
+      "mean_activation_shift": 2.0326
+    },
+    "data_hard_vs_uniform_sameCE": {
+      "top_atom": 4,
+      "mean_activation_shift": 0.9888
+    },
+    "momentum_vs_sgd": {
+      "top_atom": 7,
+      "mean_activation_shift": 5.751
+    },
+    "trunc_bptt_vs_full": {
+      "top_atom": 7,
+      "mean_activation_shift": 0.3029
+    }
+  },
+  "module2_mcr2_subspace": {
+    "delta_R_test": 14.7483,
+    "R_all_test": 41.3045,
+    "R_c_test": 26.5562,
+    "perm_null_mean": 13.5078,
+    "perm_null_std": 0.4538,
+    "z_score": 2.73
+  },
+  "module3_sindy_world_model": {
+    "in_family_sealed_r2": -8.8233,
+    "held_out_rep_family_r2": -48.1496,
+    "nonzero_fraction": 0.8418
+  },
+  "module4_bayesian_posterior": {
+    "has_cross_sample_coupling": {
+      "acc": 0.6146,
+      "brier": 0.2371,
+      "mean_posterior_entropy": 0.4445
+    },
+    "has_depth_truncation": {
+      "acc": 0.6667,
+      "brier": 0.2544,
+      "mean_posterior_entropy": 0.2094
+    },
+    "has_adaptive_precond": {
+      "acc": 0.9375,
+      "brier": 0.0401,
+      "mean_posterior_entropy": 0.0748
+    },
+    "has_data_filtering": {
+      "acc": 0.8333,
+      "brier": 0.1354,
+      "mean_posterior_entropy": 0.148
+    },
+    "has_soft_or_rep_reg": {
+      "acc": 0.7708,
+      "brier": 0.1417,
+      "mean_posterior_entropy": 0.3514
+    }
+  },
+  "invariance_and_data_selection_audit": {
+    "opt_sgd_vs_scaled_5x_max_traj_diff": 6e-07,
+    "rl_grpo_vs_scaled_5x_max_traj_diff": 0.058152,
+    "same_ce_3way_data_selection_acc": "10/18 (0.556)"
+  }
+}

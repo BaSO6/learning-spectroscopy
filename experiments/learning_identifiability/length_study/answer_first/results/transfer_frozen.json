@@ -1,0 +1,1286 @@
+{
+  "opposite": {
+    "002987338f64b0e1ae65b9bc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "01946975c5889201d690e8f4": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "04908963c10e300fb1290edc": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "071a4d69a87e33bde165a81c": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "078a535e414c339afc5d8fe1": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "0cbf22a9fac61790b7db8fda": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "0cdff5ac79753662c33519a8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "0d042e6a856225cd4f518ea1": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "0d994bdd2422f48846113af2": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "0e3c588329ee74d715454fab": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "0ea7c7c00274cb6ade0eb6a2": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1079e5475aa4ed5f33b324b7": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "118f693b22a733330532aad7": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "1212b3a4f5aa45d4d18745e9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "127b54566ab9f448fa5eb930": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1292d49c0a8ea19d833666b0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "145d8b43834c766e09dae8ec": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1536fb004dd4ddfeef24570a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "15a3b2f411b46de6f8e25c1b": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "16c8fa933f7a98ff555846fe": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "18773ac715134966e4469237": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1c3763a51ea7b1f3b50dc662": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1caf89de957ad83a1d54cb9a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "22b67f755df5ee284c267898": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "23379845def7371ed60bc2cf": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "241cfdaa6a24e3738e834e0b": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "263ac16d8a0da1f7f77b28ad": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "267b7a4ef26f6df850760da2": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "292864de841ca420e4d58819": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "2b0c76862cdab0f31e44be58": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3100f1bcb4e98b584dd84f8f": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "350f45779635d5292691e8db": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3537c711f73e83f00ba6ac03": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "37bc7fd898349f345c2759c9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "3abbcacb46fcaf10b932dc22": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "3b0aca1eea12d3e1e926f451": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3b19dde1a3097466951e9048": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3b785cb952fca38cd0ebf4a7": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "3c37aa9c6122f3e9607c7678": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3d00da39a3238ba508497577": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3eb568eaf3ef034ae423ed73": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3ee990b8baa31df92a8ffe54": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "427771a4bee07b9afa3502f5": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "4478d55c11a79e4cad3c93ae": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "45b39c02f01736182a2c477a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "4c5a0c753e700c06ba07cf1d": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "4d09438f6ba66d6b4aeac8df": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "5222390a99ef097f32e5ddef": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "54a67dfbad83deb6f64778f0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "5a0c44f0d84724d86fe9ebca": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "5befe5003b32c10ed3e24a84": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "5fe45c1f845c6ec34b4932f7": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "62955834eb9f1ca44fda0a12": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "62d2fa5e5db3e81866fc7911": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "65f43254aa46e487859bfb86": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "6a2df76d7ed8d68e3659b394": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "6c2bc05fc6401e903ec395b9": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "6c8a546b5b3aded6ff750083": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "6f1b5c7424231049e79b568e": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "6f64813fe89b693bcf6df551": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "709a57b81efa1e098142e96c": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "7286090bc47abf7fbaf67f30": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "74c356db668929da2b89b95d": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "76a073e5e423cc360ecac9d1": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "7754beba1019e708d4349ec0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "797fec1f2e5158a23a57ce62": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "7b7cb176c996e7a516cab5e9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "88cd02b1716a1d01e559bf52": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "8c59f54a3f4178a768fae082": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "8fa0673100fa2c3c538463a8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "8fef63b65a2a6b11a66318d0": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "92d7c2bd45bf9cacd47eeb7a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "93a076918272b03ffcea835e": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "93d199b3710adbe05fbbf825": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "998a750a3f3b3644b0b3c20a": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "9a4dbfc55aaecbd1bc88cea4": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "9de1cdcd0a2cea569eef2dad": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "9f14308c54fd17d052c9e1c6": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "9f1919d11391b1c0f3ba6347": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a001e65d1a402c2a8b4cacff": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a0e3418ef93f47d50ba4396f": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "a24754ed7cd3296d257ca954": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a3114ce469b40b0ff70f109f": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a4535a7eb7064e53ab9e90cc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "a826af0f77c070ef5bcdf124": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "aa1e3e6feaf2801d819095aa": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "ac6b312d9eac61c776e01086": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "ac7f4d83ebf5152cc2e33a69": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "afd66f0baad84fb4d177add0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b05052ac25f45de9be33ffd5": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b09141da6d96e998f984bc75": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "b0ee3fd1a79646e267b882aa": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b344bbdbadc779266fba9970": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b39a3bc159e1057c56cebf33": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b48afb626329d352f7785bf5": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b5b77d72b2b8e04f65ded0a4": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b67a4e22733ca16c540d6966": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b7cf4bc2cc8ec13a2a010fc9": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b848bc6961779fc81ad85a17": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "b88adeedd691a9d00bbd4eae": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "ba6314fe95e7b1733ede1df9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "bad05fc3464fe10f3cf8234c": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "bdfafec9319a4ba4408b495c": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "c18ebd9a30ea68236cb166d0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "c5b4d408e2d41822eb205cd2": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "c8726d8207aecf3a2f9f27ac": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "c9cd65d2124f75e441d9155e": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "cabd688106955872058c2000": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "cba5ed4d45a8361164aab709": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "cdd4f406f1ef5c3a476577da": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "d134477dc317649580efd249": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "d3d484f435110443fe1569bc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "da365996a78d3b011aa57df7": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "dc3cbaf8fa9d14387c3dd0b8": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "dc5da07026cc36921995551d": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "dfca602e1f3253847227c5e8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e0a7fd24497f6ef0a51fa048": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e1a302bc4bb1a1853d1a8b31": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "e3b22a558076e6f8f3f979f1": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e47dfb3ebe165320c727d93c": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "e47e914d0d5365fc492a2010": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "e9c0af0f9a099b29b0c9d10b": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e9f690ca2f929f3b27df9c26": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "f1b84886901ea1cca9cbbce8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "f5d7c8995be3e870a4dc52a6": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "f7128d4d3df714c919a8cfdc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "f869c762563cd724b2d1c540": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "fea01866cd0de5720ae6a479": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    }
+  },
+  "same": {
+    "002987338f64b0e1ae65b9bc": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "01946975c5889201d690e8f4": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "04908963c10e300fb1290edc": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "071a4d69a87e33bde165a81c": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "078a535e414c339afc5d8fe1": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "0cbf22a9fac61790b7db8fda": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "0cdff5ac79753662c33519a8": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "0d042e6a856225cd4f518ea1": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "0d994bdd2422f48846113af2": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "0e3c588329ee74d715454fab": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "0ea7c7c00274cb6ade0eb6a2": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "1079e5475aa4ed5f33b324b7": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "118f693b22a733330532aad7": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "1212b3a4f5aa45d4d18745e9": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "127b54566ab9f448fa5eb930": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1292d49c0a8ea19d833666b0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "145d8b43834c766e09dae8ec": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "1536fb004dd4ddfeef24570a": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "15a3b2f411b46de6f8e25c1b": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "16c8fa933f7a98ff555846fe": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "18773ac715134966e4469237": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "1c3763a51ea7b1f3b50dc662": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "1caf89de957ad83a1d54cb9a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "22b67f755df5ee284c267898": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "23379845def7371ed60bc2cf": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "241cfdaa6a24e3738e834e0b": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "263ac16d8a0da1f7f77b28ad": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "267b7a4ef26f6df850760da2": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "292864de841ca420e4d58819": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "2b0c76862cdab0f31e44be58": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "3100f1bcb4e98b584dd84f8f": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "350f45779635d5292691e8db": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3537c711f73e83f00ba6ac03": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "37bc7fd898349f345c2759c9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3abbcacb46fcaf10b932dc22": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "3b0aca1eea12d3e1e926f451": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3b19dde1a3097466951e9048": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "3b785cb952fca38cd0ebf4a7": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3c37aa9c6122f3e9607c7678": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3d00da39a3238ba508497577": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3eb568eaf3ef034ae423ed73": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "3ee990b8baa31df92a8ffe54": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "427771a4bee07b9afa3502f5": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "4478d55c11a79e4cad3c93ae": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "45b39c02f01736182a2c477a": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "4c5a0c753e700c06ba07cf1d": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "4d09438f6ba66d6b4aeac8df": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "5222390a99ef097f32e5ddef": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "54a67dfbad83deb6f64778f0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "5a0c44f0d84724d86fe9ebca": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "5befe5003b32c10ed3e24a84": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "5fe45c1f845c6ec34b4932f7": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "62955834eb9f1ca44fda0a12": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "62d2fa5e5db3e81866fc7911": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "65f43254aa46e487859bfb86": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "6a2df76d7ed8d68e3659b394": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "6c2bc05fc6401e903ec395b9": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "6c8a546b5b3aded6ff750083": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "6f1b5c7424231049e79b568e": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "6f64813fe89b693bcf6df551": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "709a57b81efa1e098142e96c": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "7286090bc47abf7fbaf67f30": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "74c356db668929da2b89b95d": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "76a073e5e423cc360ecac9d1": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "7754beba1019e708d4349ec0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "797fec1f2e5158a23a57ce62": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "7b7cb176c996e7a516cab5e9": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "88cd02b1716a1d01e559bf52": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "8c59f54a3f4178a768fae082": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "8fa0673100fa2c3c538463a8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "8fef63b65a2a6b11a66318d0": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "92d7c2bd45bf9cacd47eeb7a": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "93a076918272b03ffcea835e": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "93d199b3710adbe05fbbf825": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "998a750a3f3b3644b0b3c20a": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "9a4dbfc55aaecbd1bc88cea4": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "9de1cdcd0a2cea569eef2dad": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "9f14308c54fd17d052c9e1c6": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "9f1919d11391b1c0f3ba6347": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "a001e65d1a402c2a8b4cacff": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a0e3418ef93f47d50ba4396f": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "a24754ed7cd3296d257ca954": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "a3114ce469b40b0ff70f109f": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "a4535a7eb7064e53ab9e90cc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "a826af0f77c070ef5bcdf124": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "aa1e3e6feaf2801d819095aa": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "ac6b312d9eac61c776e01086": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "ac7f4d83ebf5152cc2e33a69": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "afd66f0baad84fb4d177add0": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b05052ac25f45de9be33ffd5": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "b09141da6d96e998f984bc75": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b0ee3fd1a79646e267b882aa": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b344bbdbadc779266fba9970": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "b39a3bc159e1057c56cebf33": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "b48afb626329d352f7785bf5": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "b5b77d72b2b8e04f65ded0a4": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "b67a4e22733ca16c540d6966": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "b7cf4bc2cc8ec13a2a010fc9": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "b848bc6961779fc81ad85a17": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "b88adeedd691a9d00bbd4eae": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "ba6314fe95e7b1733ede1df9": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "bad05fc3464fe10f3cf8234c": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "bdfafec9319a4ba4408b495c": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "c18ebd9a30ea68236cb166d0": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "c5b4d408e2d41822eb205cd2": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "c8726d8207aecf3a2f9f27ac": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "c9cd65d2124f75e441d9155e": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "cabd688106955872058c2000": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "cba5ed4d45a8361164aab709": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "cdd4f406f1ef5c3a476577da": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "d134477dc317649580efd249": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "d3d484f435110443fe1569bc": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "da365996a78d3b011aa57df7": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "dc3cbaf8fa9d14387c3dd0b8": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "dc5da07026cc36921995551d": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "dfca602e1f3253847227c5e8": {
+      "direction": "token",
+      "norm": "token",
+      "raw": "token"
+    },
+    "e0a7fd24497f6ef0a51fa048": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "e1a302bc4bb1a1853d1a8b31": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "e3b22a558076e6f8f3f979f1": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "e47dfb3ebe165320c727d93c": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e47e914d0d5365fc492a2010": {
+      "direction": "token",
+      "norm": "sequence",
+      "raw": "token"
+    },
+    "e9c0af0f9a099b29b0c9d10b": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "e9f690ca2f929f3b27df9c26": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "sequence"
+    },
+    "f1b84886901ea1cca9cbbce8": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "f5d7c8995be3e870a4dc52a6": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "f7128d4d3df714c919a8cfdc": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    },
+    "f869c762563cd724b2d1c540": {
+      "direction": "sequence",
+      "norm": "token",
+      "raw": "token"
+    },
+    "fea01866cd0de5720ae6a479": {
+      "direction": "sequence",
+      "norm": "sequence",
+      "raw": "sequence"
+    }
+  }
+}

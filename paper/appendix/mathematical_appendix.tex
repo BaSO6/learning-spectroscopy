@@ -1,0 +1,1390 @@
+% Input-only mathematical appendix. Required environments: definition, proposition,
+% lemma, theorem, corollary, remark, example, proof. Required packages:
+% amsmath, amssymb, amsthm, booktabs, longtable, array, enumitem, hyperref.
+% Internal development labels are deliberately excluded from the manuscript.
+
+\section{Objects, observations and three distinct time scales}
+\label{sec:app-scope}
+
+We study the information about a learning process that can be recovered from
+changes in a model's responses. The object of inference is an effective update
+operator, or an explicitly specified projection of that operator. A reward,
+an optimizer, an update, and an output response are different mathematical
+objects. The derivations below retain these distinctions.
+
+Three indices must also be separated. Preparation data determine an initial
+model $W_0$; training time $t$ indexes subsequent updates; recurrence depth $r$
+indexes repeated computations within one forward pass. Increasing recurrence
+depth is not an additional training step. A preparation intervention can change
+both the update produced by a later trainer and the response to that update.
+For this reason, comparisons of observation geometry hold the parameter
+displacement fixed in a common parameter coordinate system.
+
+\begin{longtable}{@{}p{0.20\linewidth}p{0.73\linewidth}@{}}
+\caption{Notation used in the mathematical derivations.}\label{tab:app-notation}\\
+\toprule
+Symbol & Meaning and dimensions\\
+\midrule
+\endfirsthead
+\toprule Symbol & Meaning and dimensions\\\midrule
+\endhead
+$W\in\mathbb R^P$ & Model parameters in a fixed coordinate system.\\
+$S=(W,m,v,\ldots)$ & Full training state, including optimizer memory and any other state needed for a Markov transition.\\
+$f_r(W)\in\mathbb R^q$ & Fixed probe responses at recurrence depth $r$. These may be log probabilities; attention log ratios are used only in explicit constructions.\\
+$J_r=D_W f_r$ & Readout Jacobian, of size $q\times P$.\\
+$n,R,N$ & Number of training samples, recurrence depths, and controlled training episodes, respectively.\\
+$a\in\mathbb R^n$ & Effective sample credits; the sign convention is score ascent.\\
+$H\in\mathbb R^{n\times d}$ & Evaluated credit basis, including an intercept unless it is independently known to vanish.\\
+$\beta\in\mathbb R^d$ & Credit coefficients, with $a=H\beta$.\\
+$G_r\in\mathbb R^{P\times n}$ & Sample score gradients attributable to shared invocation $r$. Averages, if used, are included in its columns.\\
+$B_r=G_rH$ & Map from credit coefficients to a parameter update contribution, of size $P\times d$.\\
+$M_{sr}=J_sB_r$ & Response at readout depth $s$ to a credit-weighted write through invocation $r$; size $q\times d$.\\
+$Q\in\mathbb R^{P\times k}$ & Calibrated parameter subspace basis; columns are orthonormal when Euclidean projection or coverage is discussed.\\
+$u\in\mathbb R^b,\ \phi(u)\in\mathbb R^p$ & Controlled inputs to an unknown operator and a specified function basis.\\
+$C\in\mathbb R^{k\times p}$ & Coefficients of the effective operator $Q C\phi(u)$.\\
+$\Phi\in\mathbb R^{N\times p}$ & Excitation matrix, with row $i$ equal to $\phi(u_i)^\top$.\\
+\bottomrule
+\end{longtable}
+
+The observation protocol is part of an identifiability claim. We distinguish
+calibration on an accessible initial model, inference from a frozen collection
+of responses, and independent evaluation using actual parameter updates.
+Access to a calibrated $J_rQ$ is additional information beyond two endpoint
+API responses. Likewise, constructing a parameter counterfactual is a
+validation operation requiring access to the relevant updates. Neither
+operation should be silently attributed to an output-only estimator.
+
+\section{From a training distribution to a functional response}
+\label{sec:app-score}
+
+\subsection{The score-gradient channel}
+
+For a sequence $z$ conditioned on $x$, define the score vector
+\begin{equation}
+ \psi_W(x,z)=\nabla_W\log p_W(z\mid x)
+ =\sum_{\tau}\nabla_W\log p_W(z_\tau\mid x,z_{<\tau}).
+ \label{eq:app-score}
+\end{equation}
+For logits $\ell$ and categorical probabilities $p=\operatorname{softmax}(\ell)$,
+the log-score derivative is $e_z-p$, whereas the cross-entropy derivative is
+$p-e_z$. We use score ascent throughout; a loss-gradient implementation must
+reverse the corresponding sign.
+
+Let two teachers provide conditional distributions $T_1(z\mid x)$ and
+$T_0(z\mid x)$, with the same input distribution and the same initial student.
+For one expected cross-entropy training step,
+\begin{equation}
+ \Delta W_1-\Delta W_0
+ =\eta\,\mathbb E_x\sum_z
+ [T_1(z\mid x)-T_0(z\mid x)]\psi_W(x,z).
+ \label{eq:app-teacher-write}
+\end{equation}
+This identity is exact for an ordinary gradient step evaluated at the common
+initial $W$. An observed scalar response therefore changes, to first order, by
+\begin{equation}
+ f(W+\Delta W_1)-f(W+\Delta W_0)
+ =\eta\,\mathbb E_x\sum_z\Delta T(z\mid x)
+ \langle\nabla_W f(W),\psi_W(x,z)\rangle+O(\eta^2),
+ \label{eq:app-teacher-read}
+\end{equation}
+provided the updates are $O(\eta)$ and the Hessian is bounded nearby. The inner
+product is a gradient-response kernel, related to the neural tangent-kernel
+description of functional learning dynamics~\cite{jacot2018ntk}. It describes
+a channel from changes in the teacher's distribution through a student update
+to a probe response. This one-step derivative differs from an equilibrium
+influence-function analysis of training-data perturbations, which also
+incorporates loss-curvature information~\cite{pmlr-v70-koh17a}.
+
+A prompt-induced change in a teacher distribution and a change in the
+teacher's own parameters can produce the same $\Delta T$ on the observed
+inputs. Equation~\eqref{eq:app-teacher-write} alone cannot identify which
+mechanism produced it. Nor does a distinctive response establish the source
+or ownership of training examples. Those are separate inference problems.
+
+For fixed sampled sequences with effective credits $a_i$, the corresponding
+write is
+\begin{equation}
+ \Delta W=\eta\sum_{i=1}^n a_i g_i=\eta G a,
+ \qquad g_i=\nabla_W\log p_W(z_i\mid x_i).
+ \label{eq:app-credit-write}
+\end{equation}
+This is an exact description of a specified score-gradient update, not a
+universal formula for an adaptive optimizer. Group normalization, clipping,
+momentum and preconditioning can alter the mapping from credits to the
+actual displacement.
+
+\subsection{What a contrast removes, and what it retains}
+
+For two sample gradients $g_+,g_-$, write $a_+=\mu+\delta/2$ and
+$a_-=\mu-\delta/2$. Then
+\begin{equation}
+ \Delta W=\eta\left[\mu(g_++g_-)+\frac{\delta}{2}(g_+-g_-)\right].
+\end{equation}
+If the probe contrast is the corresponding log-probability difference, its
+local gradient is $q=g_+-g_-$. Hence
+\begin{equation}
+ \frac{\Delta f}{\eta}
+ =\mu(\|g_+\|^2-\|g_-\|^2)
+ +\frac{\delta}{2}\|g_+-g_-\|^2+O(\eta).
+ \label{eq:app-contrast}
+\end{equation}
+Equal gradient norms remove the mean-credit term. Orthogonality of the two
+gradients is unnecessary. Conversely, subtracting two output probabilities
+does not automatically subtract their mean credit: the unequal response
+geometry must be accounted for.
+
+More generally, let $y=\eta K a+e$ and seek the credit contrast $v^\top a$.
+A linear decoder $w^\top y/\eta$ is unbiased for every $a$ precisely when
+$K^\top w=v$. For example,
+\begin{equation}
+ K=\begin{pmatrix}8&2\\14&6\end{pmatrix},\qquad
+ w=\begin{pmatrix}1\\-1/2\end{pmatrix}
+ \quad\Longrightarrow\quad K^\top w=(1,-1)^\top.
+\end{equation}
+If the measurement noise has covariance $\Sigma$, the decoder variance is
+$w^\top\Sigma w/\eta^2$. Thus existence and stability are separate properties:
+an almost redundant response matrix can preserve algebraic identifiability
+while making reliable decoding impractical.
+
+
+\begin{proposition}[A target contrast needs only its own observable direction]
+Let $K\in\mathbb R^{m\times n}$ and let the admissible credit vector be unrestricted in $\mathbb R^n$.
+In the noiseless local model $y=\eta Ka$, the scalar $v^\top a$ is identifiable
+if and only if $v\in\operatorname{range}(K^\top)$.
+For positive-definite noise covariance $\Sigma$, the minimum-variance unbiased
+linear decoder is
+\begin{equation}
+ w_*=\Sigma^{-1}K(K^\top\Sigma^{-1}K)^\dagger v.
+ \label{eq:app-dual-minvar}
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $v$ has a nonzero component in $\ker K$, choose a vector $b$ in that
+kernel with $v^\top b\ne0$. Credits $a$ and $a+b$ give identical observations
+but different target values. Conversely $v=K^\top w$ implies
+$w^\top y/\eta=v^\top a$. To minimize variance, set $q=\Sigma^{1/2}w$.
+The constraint is $(\Sigma^{-1/2}K)^\top q=v$; its minimum Euclidean-norm
+solution gives Equation~\eqref{eq:app-dual-minvar}. For any other feasible $w$,
+the difference is orthogonal to $w_*$ in the $\Sigma$ inner product, so it
+cannot decrease $w^\top\Sigma w$.
+\end{proof}
+
+With finite-response residual $e$, the exact error within this measurement
+model is
+\begin{equation}
+ \hat d-v^\top a=(K^\top w-v)^\top a+w^\top e/\eta.
+\end{equation}
+Thus cancelling first-order nuisance credit does not remove readout curvature,
+calibration mismatch or rounding. Supplementary Figure~53 and Table~S3 report
+both leakage and actual error. Their real-model selected and random pair sets
+coincide; they are not independent confirmations of a selection gain.
+The same finite-difference interface can estimate the columns of $K$ by
+resetting an accessible state and applying known probe updates. This is more
+permission than endpoint-only querying. In the Qwen rule experiment, selection
+also uses white-box gradients (Supplementary Table~S4).
+
+\section{The forward and backward algebra of a Transformer block}
+\label{sec:app-transformer}
+
+\subsection{Attention routes both the forward signal and the gradient}
+
+Use row-major hidden states $X\in\mathbb R^{n_{\rm tok}\times h}$ and one head:
+\begin{align}
+ Q_h&=XW_Q,&K_h&=XW_K,&V_h&=XW_V,\\
+ Z&=Q_hK_h^\top/\sqrt{d_k}+\mathcal C,&
+ A_h&=\operatorname{softmax}_{\rm row}(Z),&
+ O&=A_hV_hW_O.
+\end{align}
+Here $\mathcal C$ is a fixed attention mask. A fully masked position is
+excluded from differentiation; derivatives are taken on the allowed support.
+For a scalar score $\ell$, put $E=D_O\ell$ and $D=EW_O^\top$.
+The reverse pass is
+\begin{align}
+ D_{V_h}\ell&=A_h^\top D,& D_{A_h}\ell&=DV_h^\top,\\
+ (D_Z\ell)_{ij}
+ &= (A_h)_{ij}\left[(D_{A_h}\ell)_{ij}
+       -\sum_l(A_h)_{il}(D_{A_h}\ell)_{il}\right],\\
+ \nabla_{W_Q}\ell&=X^\top(D_Z\ell)K_h/\sqrt{d_k},&
+ \nabla_{W_K}\ell&=X^\top(D_Z\ell)^\top Q_h/\sqrt{d_k},\\
+ \nabla_{W_V}\ell&=X^\top A_h^\top D,&
+ \nabla_{W_O}\ell&=(A_hV_h)^\top E.
+ \label{eq:app-qkv-backward}
+\end{align}
+The gradient into $X$ is the sum of the query, key and value contributions,
+plus any residual-path contributions. Position-dependent transformations,
+such as a fixed rotation of queries and keys, contribute their transposed
+linear maps in this reverse pass.
+
+For a single query, $o=\sum_j\alpha_jv_j$ and an upstream vector $d$,
+\begin{equation}
+ \frac{\partial\ell}{\partial Z_j}
+ =\alpha_jd^\top(v_j-o).
+ \label{eq:app-softmax-contrast}
+\end{equation}
+Changing attention scores changes a weighted contrast against the current
+mixture. A larger attention weight by itself does not imply a larger useful
+gradient: the centered value, upstream derivative and all other paths matter.
+
+For finite changes in attention and values, the exact identity
+\begin{equation}
+ \Delta(A_hV_h)=(\Delta A_h)V_h+A_h\Delta V_h+
+ (\Delta A_h)(\Delta V_h)
+ \label{eq:app-routing-content}
+\end{equation}
+separates routing, content and their interaction at this multiplication.
+Additional terms arise if $W_O$ changes. This equality is local to the
+specified computational node; passing its terms through a nonlinear
+downstream network does not preserve additivity without further
+counterfactual evaluations.
+
+\subsection{Feed-forward, normalization and residual paths}
+
+For $F(X)=\sigma(XW_1)W_2$ and $E=D_F\ell$,
+\begin{equation}
+ \nabla_{W_2}\ell=\sigma(XW_1)^\top E,\qquad
+ \nabla_{W_1}\ell=X^\top[(EW_2^\top)\odot\sigma'(XW_1)].
+\end{equation}
+For a gated block $F=[\sigma(XW_g)\odot(XW_v)]W_o$, let
+$D=EW_o^\top$. Its two incoming branch derivatives are
+$D\odot(XW_v)\odot\sigma'(XW_g)$ and $D\odot\sigma(XW_g)$.
+This product creates interactions even when the training credits are additive.
+
+For a column vector $x\in\mathbb R^h$, define
+$c=x-\bar x\mathbf 1$, $s^2=\|c\|^2/h+\epsilon$ and
+$\operatorname{LN}(x)=\gamma\odot c/s+\zeta$. Its input Jacobian is
+\begin{equation}
+ D_x\operatorname{LN}
+ =\frac{\operatorname{diag}(\gamma)}{s}
+ \left[I-\frac{\mathbf1\mathbf1^\top}{h}
+              -\frac{cc^\top}{hs^2}\right].
+ \label{eq:app-ln}
+\end{equation}
+For RMS normalization, replace $c$ by $x$ and omit the mean-removal term.
+The $\epsilon$ term remains in $s^2$; discarding it changes exact null-space
+claims. A residual block $x+F(x)$ contributes $I+D_xF$ to the forward
+Jacobian and its transpose to the reverse pass.
+
+These expressions show where a data intervention can alter a write: token
+representations, attention contrasts, gate products, normalization and
+downstream score gradients all participate. They also explain why inspecting
+only attention weights cannot generally determine the resulting update.
+For disjoint parameter modules, the first-order response is a sum
+$\sum_bJ_b\Delta W_b$. Its terms are signed and may cancel; their norms are
+not causal percentages of the total response.
+
+\section{Credit algebra and constructive recurrent heads}
+\label{sec:app-constructions}
+
+The following examples are exact constructions with prescribed embeddings,
+masks and readouts. They establish possible mechanisms and expose ambiguities.
+They do not assert that an arbitrary pretrained attention head implements the
+same symbolic coordinates.
+
+\subsection{A credit direction can be absent before any readout is chosen}
+
+Consider four examples with score gradients
+\begin{equation}
+ g_1=\tfrac12(-1,-1),\quad g_2=\tfrac12(1,-1),\quad
+ g_3=\tfrac12(-1,1),\quad g_4=\tfrac12(1,1).
+\end{equation}
+For credit changes $(a,b,c,d)$ satisfying $a+b+c+d=0$, the update divided by
+$\eta$ is $(U,V)=(b+d,c+d)$. If $(U,V)=(0,2)$, every vector
+\begin{equation}
+ (a,b,c,d)=(t-2,-t,2-t,t)
+\end{equation}
+produces the same parameter endpoint. The credit interaction
+$(1,-1,-1,1)$ lies in the write null space. No number of endpoint probes can
+recover it for this update mechanism. Adding a parameter whose score-gradient
+coordinate is $xy/2$ changes the write geometry and makes that interaction
+observable at the parameter level. This is an intervention on writing, distinct
+from improving the readout of a fixed displacement.
+
+\subsection{Two recurrent calls give an exact nonlinear decoder}
+
+Let an example carry $y,z\in\{-1,1\}$ and a phrase feature $m$. For shared
+parameters $(a,b,c)$, define
+\begin{align}
+ h_0&=0,&s_r&=y(a+bh_{r-1})+cm,\\
+ h_r&=z+\tanh(s_r/2),&\ell&=h_2-z.
+ \label{eq:app-two-loop}
+\end{align}
+One two-key attention head realizes this recurrence with query
+$(a+bh_{r-1},c)$, keys $(y,m)$ and $0$, and values $z+1$ and $z-1$.
+The binary target has logit $\ell$; at $(a,b,c)=0$, its log-score gradient is
+\begin{equation}
+ \nabla\log p=\tfrac14(y,yz,m).
+\end{equation}
+For examples ordered by $(y,z)=(-1,-1),(-1,1),(1,-1),(1,1)$,
+the credit transfers $(-2,0,2,0)$ and $(0,-2,0,2)$ produce the same
+$\Delta a=\eta$ but $\Delta b=-\eta$ and $+\eta$, respectively.
+If the embedding instead supplies $z=0$ throughout, the $b$ coordinate
+receives no such write. This contrast depends on the specified representation,
+not on a universal semantic property of word order.
+
+For a fixed probe $y=z=m=1$,
+\begin{equation}
+ s_1=a+c,\qquad
+ s_2=a+c+b[1+\tanh((a+c)/2)],
+\end{equation}
+and therefore
+\begin{equation}
+ b=\frac{s_2-s_1}{1+\tanh(s_1/2)}.
+ \label{eq:app-exact-two-loop}
+\end{equation}
+The decoder is exact at finite parameter values. Its denominator is positive
+for finite $s_1$, but approaches zero as $s_1\to-\infty$. Exact invertibility
+does not supply uniform numerical stability. A single probe also retains the
+ambiguity between $a$ and $c$.
+
+\subsection{A training interaction versus a readout interaction}
+
+Take rewards $(1,0,2,3)$. A control $u$ groups examples as $(1,2)$ and
+$(3,4)$; a control $v$ groups them as $(1,3)$ and $(2,4)$. Apply reward
+centering within each connected group, with singleton groups when neither
+control is active. The four credit vectors are
+\begin{align}
+ a_{00}&=0,&a_{10}&=(1/2,-1/2,-1/2,1/2),\\
+ a_{01}&=(-1/2,-3/2,1/2,3/2),&a_{11}&=a_{01}.
+\end{align}
+Their four-corner contrast is
+$a_{11}-a_{10}-a_{01}+a_{00}=-\tfrac12(1,-1,-1,1)$.
+Using the $(y,yz)/4$ score gradients above gives parameter endpoints
+$(a,b)=(0,0),(0,\eta/2),(\eta,\eta/2),(\eta,\eta/2)$.
+The four-corner difference of $s_2$ is then $-\eta/2$, and the exact decoder
+recovers the same contrast in $b$.
+
+Now construct additive credits $a(u,v)=u a_{10}+v a_{01}$. Their
+parameter four-corner contrast is zero, but the output contrast is
+\begin{equation}
+ s_2(1,1)-s_2(1,0)-s_2(0,1)+s_2(0,0)
+ =\frac\eta2\tanh(\eta/2)=\frac{\eta^2}{4}+O(\eta^4).
+\end{equation}
+Decoding $b$ first removes this false attribution: its contrast is zero.
+An interaction among example attributes, an interaction among interventions
+on the trainer, and curvature of the output map are three distinct notions.
+
+\subsection{A three-position chain exposes successive gradient factors}
+
+Let $d_1=x,d_2=y,d_3=z\in\{-1,1\}$, with $h_0^{(r)}=h_j^{(0)}=0$.
+At each position, a pair of opposite keys and values, with a mask allowing
+the preceding position, realizes
+\begin{equation}
+ h_j^{(r)}=\tanh[d_j(w_j+h_{j-1}^{(r-1)})],\qquad
+ s_j^{(r)}=2d_j(w_j+h_{j-1}^{(r-1)}).
+ \label{eq:app-position-chain}
+\end{equation}
+The position coefficients $w_j$ are shared across recurrence depth.
+At the zero parameter state, with coordinates $(w_3,w_2,w_1)$,
+\begin{equation}
+ \nabla s_3^{(1)}=2(z,0,0),\quad
+ \nabla s_3^{(2)}=2(z,zy,0),\quad
+ \nabla s_3^{(3)}=2(z,zy,zyx).
+\end{equation}
+For a binary target whose logit is $h_3^{(3)}$, the score gradient is
+$(z,zy,zyx)/2$. Summing over all eight attribute triples with credit $xyz$
+writes $\Delta(w_3,w_2,w_1)=(0,0,4\eta)$. For the all-positive probe,
+the three attention log ratios become
+$(0,0,2\tanh(\tanh(4\eta)))$.
+This construction relates depth to the arrival of factors along a specified
+masked path. It is not a theorem that the $r$th recurrent call isolates
+$r$th-order interactions in a general Transformer.
+
+Add $ux$ to the final-position key expression. The parameter order is now
+$w=(w_3,u,w_2,w_1)$ and the score gradient is
+$(z,xz,yz,xyz)/2$. Write $s_r^+$ for the all-positive probe and $s_1^-$ for
+the first-depth probe with $x=-1,y=z=1$. Direct substitution yields
+\begin{align}
+ w_3&=(s_1^++s_1^-)/4,&u&=(s_1^+-s_1^-)/4,\\
+ w_2&=\operatorname{atanh}[(s_2^+-s_1^+)/2],\\
+ w_1&=\operatorname{atanh}\left\{
+ \operatorname{atanh}[(s_3^+-s_1^+)/2]-w_2\right\}.
+ \label{eq:app-three-loop-inverse}
+\end{align}
+For finite parameters generated by the construction, the arguments are in
+$(-1,1)$. Noisy observations can violate this domain; saturation amplifies
+errors near its boundary.
+
+\section{Walsh credits, data-dependent write geometry and sparse recovery}
+\label{sec:app-walsh}
+
+\subsection{The intercept is part of the credit model}
+
+For three binary attributes, define
+\begin{equation}
+ h(x,y,z)=(1,x,y,xy,z,xz,yz,xyz)^\top,\qquad
+ a(x,y,z)=h(x,y,z)^\top\beta.
+ \label{eq:app-walsh}
+\end{equation}
+The eight Walsh functions are orthogonal on the uniformly weighted cube.
+The constant coefficient must be retained unless the protocol guarantees
+that it vanishes in the relevant weighted distribution. Centering within
+groups does not in general justify deleting the intercept from every
+subsequent calibration. With sample weights, a nonuniform subset, or a
+different gradient map, basis orthogonality at the attribute level need not
+survive in parameter or response space.
+
+\subsection{Changing position assignments can change amplitude exactly}
+
+Consider two equally sized key groups, each containing $m$ value slots, with
+keys $+t$ and $-t$. The entire bag contains $m$ values $+1$ and $m$ values
+$-1$. Place $p$ positive values in the positive-key group; the other group
+then contains $m-p$ positive values. Values within a group have identical
+attention scores. Their group means are $a=(2p-m)/m$ and $-a$, so the
+attention output is exactly
+\begin{equation}
+ h=a\tanh t.
+ \label{eq:app-permutation}
+\end{equation}
+The bag of values, key scores and group probability masses remain fixed;
+their position assignment changes the gradient amplitude. In the preceding
+four-coordinate construction this gives
+$g=a(z,xz,yz,xyz)/2$ at the origin. Choosing $m=12$ and $p=6+\rho$, with
+$\rho\in\{1,\ldots,6\}$, produces
+\begin{equation}
+ g_\rho(x,y,z)=\frac\rho{12}(z,xz,yz,xyz)^\top.
+ \label{eq:app-rho-gradient}
+\end{equation}
+This is an exact controlled rearrangement, not an assumption about natural
+language paraphrases. A real rewrite is better decomposed as
+\begin{equation}
+ g'=\widehat\rho g+r_\perp,\qquad
+ \widehat\rho=\frac{g^\top g'}{\|g\|^2},\qquad g^\top r_\perp=0.
+ \label{eq:app-rewrite}
+\end{equation}
+Its norm ratio alone cannot establish pure amplification, and the rewrite
+may also change the credit assigned by the trainer.
+
+Within this balanced two-group construction, twenty-four slots are the
+minimum for two positive amplitudes in an exact ratio of six. Indeed,
+$d=2p-m$ has the parity of $m$. If $m$ is odd, $d$ is odd but $6d$ is even,
+which is impossible. If $m$ is even, the smallest positive $d$ is two and
+$6d\le m$ requires $m\ge12$. This lower bound is conditional on the
+specified architecture and does not apply to arbitrary attention designs.
+
+\subsection{A seven-example write matrix with unique two-term recovery}
+
+Retain seven of the eight attribute triples, omitting $(+,+,-)$. Order the
+$(x,y)$ pairs as $(+,+)$, $(+,-)$, $(-,+)$ and $(-,-)$, and use amplitudes
+\begin{equation}
+ \rho_+=(1,6,5,4),\qquad \rho_-=(0,5,4,3),
+\end{equation}
+where zero denotes the omitted sample. Then
+$\rho_+-\rho_-=1$ and
+$\rho_++\rho_-=7-x-2y-3xy$.
+Write $a(x,y,z)=B(x,y)+zC(x,y)$ and
+$\varphi=(1,x,y,xy)^\top$. From
+Equation~\eqref{eq:app-rho-gradient},
+\begin{equation}
+ \Delta w=\frac\eta3\mathcal W\beta,\qquad
+ \mathcal W=[I_4\ \ T],\qquad
+ T=\begin{pmatrix}
+ 7&-1&-2&-3\\-1&7&-3&-2\\-2&-3&7&-1\\-3&-2&-1&7
+ \end{pmatrix}.
+ \label{eq:app-walsh-write}
+\end{equation}
+The coefficient order is that of Equation~\eqref{eq:app-walsh}. The factor
+$1/3$ follows from $\sum_{x,y}\varphi\varphi^\top=4I$ and the $1/12$
+gradient normalization. A mean loss adds its specified common sample factor.
+
+\begin{proposition}[Unique two-term credit recovery in the construction]
+Every four columns of $\mathcal W$ are linearly independent. Consequently,
+the map $\beta\mapsto\mathcal W\beta$ is injective on vectors with at most
+two nonzero coefficients.
+\end{proposition}
+\begin{proof}
+Every square minor of $T$ is nonzero. Its one-by-one entries are nonzero;
+the absolute two-by-two minors have minimum three. Write $T=7I-P$, where
+$P$ has nonnegative off-diagonal entries and row sums six. The Neumann
+series $T^{-1}=7^{-1}\sum_{j\ge0}(P/7)^j$ has strictly positive entries.
+As $\det T=693$, all three-by-three cofactors are nonzero. The determinant
+also handles the four-by-four minor. Expanding a four-column submatrix of
+$[I\ T]$ along its identity columns reduces its determinant, up to sign,
+to one of these minors. Thus $\operatorname{spark}(\mathcal W)=5$.
+The difference of two two-sparse coefficient vectors is at most four-sparse,
+and therefore cannot lie in the kernel unless it is zero.
+\end{proof}
+
+\begin{proposition}[Two conditional lower bounds]
+Uniform recovery of arbitrary two-sparse vectors among eight coefficients
+requires at least four scalar write coordinates. If the only available
+credit evaluations are on distinct vertices of the three-dimensional binary
+cube, at least seven distinct vertices are necessary before any subsequent
+linear write and readout can achieve such recovery.
+\end{proposition}
+\begin{proof}
+A matrix with fewer than four rows has dependent sets of at most four
+columns, giving an ambiguity between two two-sparse vectors. For the second
+claim, suppose vertices $a,b$ are both unobserved. Walsh coefficients of
+$\mathbf1_a\pm\mathbf1_b$ are proportional to
+$\chi_S(a)\pm\chi_S(b)$. Since $a\ne b$, exactly four of the eight characters
+have either sign relation. One of these functions therefore has exactly
+four nonzero Walsh coefficients and vanishes on all observed vertices.
+Partition those four coefficients into two pairs to obtain distinct
+two-sparse credit functions agreeing on every observed sample. Any later
+mapping of those sample credits preserves the ambiguity.
+\end{proof}
+
+These are sparse-model statements. Four write coordinates cannot recover
+an arbitrary eight-dimensional credit vector. Nor does injectivity imply a
+large noise margin: recovery stability is controlled by the smallest singular
+value over the relevant four-column submatrices.
+
+\section{Optimizer transformations and the information they preserve}
+\label{sec:app-optimizer}
+
+\subsection{An unknown fixed diagonal preconditioner}
+
+Let $a_x=z+x/2$ and $a_y=z+y/2$. Their unpreconditioned write coordinates
+in Equation~\eqref{eq:app-walsh-write} are
+\begin{equation}
+ \mathcal W\beta_x=(7,-1/2,-2,-3)^\top,\qquad
+ \mathcal W\beta_y=(7,-1,-3/2,-3)^\top.
+\end{equation}
+The first vector after multiplication by
+$P_x=\operatorname{diag}(1,2,3/4,1)$ equals the second vector with $P_y=I$.
+Thus a single observed update cannot distinguish the credit function from
+the unknown preconditioner. Scaling the entire batch does not remove this
+ambiguity for a linear homogeneous update rule.
+
+Suppose the same positive diagonal $P$ applies to two controlled episodes
+from the same initial state. Change only the amplitude of the $(+,+,+)$
+sample from one to two. Normalize the parameter displacement as
+$q=\Delta w/(\eta/3)$. Then
+\begin{equation}
+ q_1-q_0=\frac{a(+,+,+)}4\,(P_{11},P_{22},P_{33},P_{44})^\top.
+ \label{eq:app-preconditioner-contrast}
+\end{equation}
+If this credit is nonzero, coordinate ratios identify
+$P_{jj}/P_{11}$. Dividing $q_0$ by this relative diagonal leaves
+$\mathcal W(P_{11}\beta)$, which can be sparsely inverted. The remaining
+positive scale gauge is
+\begin{equation}
+ (P,\beta)\sim(cP,\beta/c),\qquad c>0.
+\end{equation}
+If the selected sample has zero credit, another informative sample is needed.
+If $P$ itself changes with the episode gradient, the cancellation in
+Equation~\eqref{eq:app-preconditioner-contrast} no longer applies.
+
+\subsection{Amplitude response is a property of the update mechanism}
+
+For a fixed nonzero score-gradient vector $q$ and multiplier $\rho>0$,
+several idealized first-step update maps are
+\begin{align}
+ \mathcal U_{\rm SGD}(\rho q)&=\eta\rho q,\\
+ \mathcal U_{P}(\rho q)&=\eta\rho Pq,\\
+ \mathcal U_{\rm norm}(\rho q)&=\eta q/\|q\|,\\
+ [\mathcal U_{\rm Adam}(\rho q)]_j
+ &=\eta\frac{\rho q_j}{\rho|q_j|+\epsilon},\\
+ \mathcal U_{\rm clip}(\rho q)&=
+ \eta\rho q\min\{1,C/(\rho\|q\|)\}.
+ \label{eq:app-amplitude-rules}
+\end{align}
+The Adam formula assumes zero initial moments and the usual first-step bias
+corrections. A common decoupled decay term cancels in a contrast between
+episodes starting at the same weights and using the same decay settings.
+With existing momentum, the sign depends on
+$\beta_1m_{\rm old}+(1-\beta_1)q$, not solely on the current gradient.
+
+An amplitude-response exponent and direction cosine can characterize these
+responses over the tested range. They do not uniquely name an optimizer:
+different mechanisms can agree on the observed inputs. For a differentiable
+general update map, a change to one sample instead gives
+\begin{equation}
+ \left.\frac{d}{d\delta}\mathcal U(q+\delta a_i g_i)\right|_{\delta=0}
+ =a_iD\mathcal U(q)g_i.
+\end{equation}
+The trainer's local Jacobian becomes part of the measurement geometry.
+
+\subsection{A sign-saturated update can retain threshold information}
+
+In the nearly sign-saturated first Adam step, an amplitude intervention can
+still move one coordinate across zero. With a fixed baseline $q_j$, a
+continuous sample intervention has threshold
+\begin{equation}
+ q_j+\delta_i^*a_i g_{ij}=0.
+\end{equation}
+For two samples with nonzero denominators and the same baseline,
+\begin{equation}
+ \frac{a_i}{a_k}
+ =\frac{\delta_k^*g_{kj}}{\delta_i^*g_{ij}}.
+ \label{eq:app-credit-threshold}
+\end{equation}
+Discrete available amplitudes give threshold intervals, not exact real-valued
+ratios. Finite sign observations constrain coefficients to half-spaces,
+$b_{\pi j}(M_\pi\beta)_j>0$, and are invariant under positive scaling of
+$\beta$. A finite sign pattern generally identifies a cone or restricted
+candidate set rather than a unique unconstrained continuous function.
+
+For the two credit functions above, multiply the baseline gradients by a
+common factor so that they are $(56,-4,-16,-24)$ and $(56,-8,-12,-24)$.
+Changing only the all-positive sample from amplitude one to $\rho$ adds
+$3(\rho-1)(1,1,1,1)$ to both. The second coordinate has opposite signs
+precisely when
+\begin{equation}
+ 7/3<\rho<11/3.
+ \label{eq:app-sign-window}
+\end{equation}
+At $\rho=3$, the two gradients are $(62,2,-10,-18)$ and
+$(62,-2,-6,-18)$. This is a quantitative intervention window. In a real
+rewrite, the relevant quantity is the measured change in this same
+coordinate, including the residual in Equation~\eqref{eq:app-rewrite}; a
+global gradient norm ratio cannot certify the crossing.
+
+\section{Joint writing and reading margins}
+\label{sec:app-margins}
+
+\subsection{A successful write can be cancelled at the output}
+
+Use the four-parameter recurrent head above. Read half of the final-position
+attention log ratio at depths one, two and three for the all-positive probe,
+and at depth four for $(-,+,+)$. The three-position chain has already
+saturated its path length by depth three; the fourth read introduces a
+different probe, not another independent path length. At the origin,
+\begin{equation}
+ J=\begin{pmatrix}
+ 1&1&0&0\\1&1&1&0\\1&1&1&1\\1&-1&1&-1
+ \end{pmatrix},\qquad
+ v=(0,1,-1/2,-1/2)^\top,\qquad J^\top v=e_2.
+ \label{eq:app-four-readout}
+\end{equation}
+For an update difference $\delta w=2\eta(e_2-e_3)$, the second and third
+readings vanish to first order, although the target coordinate changes by
+$2\eta$. Their calibrated combination gives
+$v^\top\Delta f=2\eta+O(\eta^2)$. If every probe instead uses the
+all-positive attributes, $w_3$ and $u$ always enter as their sum and cannot
+be separated. Depth and input diversity jointly determine the available
+constraints.
+
+\begin{proposition}[A target direction in the presence of nuisance writes]
+Consider the linear observation model
+$d=c\,\delta u+B\xi+e$. A linear decoder that recovers $\delta u$ for every
+$\xi$ exists if and only if $c_\perp=(I-BB^\dagger)c\ne0$. Under isotropic
+noise, the minimum-norm decoder is
+\begin{equation}
+ v=\frac{c_\perp}{\|c_\perp\|^2},\qquad
+ \|v\|=\frac1{\|c_\perp\|}.
+ \label{eq:app-nuisance-decoder}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The decoder constraints are $v^\top c=1$ and $B^\top v=0$. If $c$ is in
+the column space of $B$, these are inconsistent. Otherwise their projection
+onto its orthogonal complement is $v^\top c_\perp=1$; Cauchy--Schwarz gives
+the minimum norm and the stated solution.
+\end{proof}
+
+The distance $\|c_\perp\|$ is a reading margin. The distance of the relevant
+gradient coordinate from the optimizer's sign threshold is a writing
+margin. Both must be positive at useful scales. In a high-dimensional
+model, a few readings need not separate one coordinate from arbitrary
+updates in all other coordinates. Nuisance rejection applies only to the
+space actually included in $B$.
+
+For coordinate nuisance, let $\mathcal B$ be its index set and
+$B=J_{:,\mathcal B}$. A positive target difference $d_j$ then gives
+\begin{equation}
+ \widehat d_j=d_j+\sum_{k\notin(\{j\}\cup\mathcal B)}
+ (v^\top J_{:,k})d_k+v^\top e.
+ \label{eq:app-leakage}
+\end{equation}
+The signed sum matters. For example, $d_j=2\eta$ and three unmodelled
+coordinates with $v^\top J_{:,k}=0.4$ and $d_k=-2\eta$ produce
+$\widehat d_j=-0.4\eta$. A correct coordinate-level sign prediction can
+therefore coexist with a wrong output attribution. Once $v$ is frozen,
+one reverse pass of $v^\top f$ gives $J^\top v$, the leakage coefficients
+for the whole parameter block; the complete Jacobian need not be stored.
+
+\subsection{Calibration error and the cost of stronger guarantees}
+
+Suppose each calibrated response column has Euclidean error at most
+$\epsilon_J$, and endpoint noise plus nonlinear remainder has norm at most
+$\epsilon_d$. For Equation~\eqref{eq:app-four-readout} and
+$\delta w=2\eta(e_2-e_3)$,
+\begin{equation}
+ |\widehat{\delta u}-2\eta|
+ \le\sqrt{3/2}(4\eta\epsilon_J+\epsilon_d).
+ \label{eq:app-margin-bound}
+\end{equation}
+A sufficient condition for a correct positive sign is that this bound be
+less than $2\eta$. With exact endpoint readings this requires
+$\epsilon_J<1/\sqrt6$; with exact calibration it requires
+$\epsilon_d<\sqrt{8/3}\,\eta$. These are absolute errors in the stated
+normalization, not percentages.
+
+Four linearly independent calibration displacements determine an otherwise
+unrestricted four-column response map. Fewer cannot guarantee rejection of
+arbitrary variation in all three nuisance coordinates. If only coordinate
+three can vary as nuisance, the minimum-norm decoder instead is
+$v_{\rm pair}=(3,2,2,-4)^\top/11$, with norm $\sqrt{3/11}$, and two
+coordinate calibrations suffice. This stronger noise margin depends on the
+additional restriction on admissible updates.
+
+For a one-sided calibration displacement $he_j$, if each complete response
+vector has Euclidean error at most $\nu$ and the directional second derivative has norm at
+most $L$, then
+\begin{equation}
+ \left\|\frac{f(W+he_j)-f(W)}h-J_{:,j}\right\|
+ \le\frac{2\nu}{|h|}+\frac{L|h|}{2}.
+ \label{eq:app-calibration-step}
+\end{equation}
+Reducing $h$ suppresses curvature but amplifies measurement error. A
+calibration step must be chosen for this trade-off and frozen before the
+held-out update is evaluated.
+
+\section{Shared recurrence, independent layers and the block response map}
+\label{sec:app-blocks}
+
+\subsection{The same parameter participates in multiple computations}
+
+For shared recurrence $h_r=F_W(h_{r-1})$, let
+$A_r^h=D_hF_W(h_{r-1})$ and $L_r=D_WF_W(h_{r-1})$. If the initial state is
+independent of $W$, then
+\begin{equation}
+ D_Wh_s=\sum_{r=1}^s
+ A_s^hA_{s-1}^h\cdots A_{r+1}^hL_r,
+ \label{eq:app-recurrent-forward-jacobian}
+\end{equation}
+with an empty product equal to the identity. A readout derivative multiplies
+this sum by its state derivative and adds any direct parameter dependence.
+The terms can reinforce or cancel. Sharing creates additional possible
+paths; it does not guarantee that they are independent or well conditioned.
+
+To distinguish training paths, temporarily untie the parameters of each
+invocation, evaluate all copies at $W$, and differentiate a fixed terminal
+score $\ell_i$. Define $g_{i,r}=\partial_{W_r}\ell_i$. The shared gradient is
+\begin{equation}
+ \nabla_W\ell_i=\sum_{r=1}^R g_{i,r}.
+ \label{eq:app-shared-gradient}
+\end{equation}
+Every $g_{i,r}$ is a vector in the same $P$-dimensional parameter space.
+Its path label records the source of a contribution during backpropagation;
+it is not a separate set of parameters after the update.
+
+For a fixed forward pass and terminal loss, detaching the hidden state just
+before invocation $r$ gives the suffix gradient
+$g_i^{[r]}=\sum_{l=r}^R g_{i,l}$. Thus
+\begin{equation}
+ g_{i,r}=g_i^{[r]}-g_i^{[r+1]},\qquad g_i^{[R+1]}=0.
+ \label{eq:app-suffix-difference}
+\end{equation}
+This relation requires identical forward values, randomness and terminal
+objective. Changing the loss depth, adding auxiliary losses, or introducing
+noncontiguous state detachments can change the retained derivatives and
+cannot automatically be represented by the same suffix mask.
+
+\subsection{What every matrix block represents}
+
+For a mean-gradient update, set
+$G_r=[g_{1,r},\ldots,g_{n,r}]/n$, $a=H\beta$, and $B_r=G_rH$.
+Let $m\in\mathbb R^R$ specify allowed invocation contributions; binary suffix
+masks are one admissible family. Then
+\begin{equation}
+ \Delta W=\eta\sum_{r=1}^R m_rB_r\beta,
+ \qquad
+ y_s=\eta\sum_{r=1}^R J_sB_r\beta m_r+e_s.
+ \label{eq:app-write-read-blocks}
+\end{equation}
+Here $e_s$ includes response curvature and measurement error. Stacking all
+readouts gives
+\begin{equation}
+ \frac y\eta\simeq
+ \underbrace{\begin{pmatrix}
+ J_1B_1&\cdots&J_1B_R\\
+ \vdots&\ddots&\vdots\\
+ J_RB_1&\cdots&J_RB_R
+ \end{pmatrix}}_{M\in\mathbb R^{Rq\times Rd}}
+ \underbrace{\operatorname{vec}(\beta m^\top)}_{m\otimes\beta\in\mathbb R^{Rd}}.
+ \label{eq:app-block-matrix}
+\end{equation}
+Each block row fixes a readout depth; each block column fixes the invocation
+that contributed a training gradient; each of its $d$ columns is one credit
+basis direction. For example, $R=4$, $q=16$ and $d=7$ give a
+$64\times28$ map made of sixteen $16\times7$ blocks. These dimensions
+describe a measurement design, not an assertion that a measured matrix has
+full rank.
+
+If both $m$ and $\beta$ are unknown, the latent coefficient matrix has rank
+at most one. Unrestricted factorization has the gauge
+$(\beta,m)\sim(c\beta,m/c)$ for $c\ne0$. A normalized finite mask family can remove
+this scale ambiguity, but two candidate pairs can still produce the same
+response. Pairwise distinction requires
+$M\operatorname{vec}(\beta m^\top-\widetilde\beta\widetilde m^\top)\ne0$
+for the candidate pairs under consideration. An alternating least-squares
+fit alone is not a proof of uniqueness.
+
+For an independently parameterized stack, an early readout cannot depend
+on a later layer's core parameters: $\partial_{W_r}f_s=0$ for $r>s$, assuming
+the usual forward-only architecture. These layer-specific blocks are
+structurally triangular; shared embeddings or output-head parameters require
+separate columns and do not obey that layer-specific zero pattern.
+For a shared block, even a gradient contribution
+originating at a late training invocation changes the weights subsequently
+used by the first inference invocation. Therefore $J_sB_r$ may be nonzero
+for $r>s$. It need not be nonzero, and shared coordinates can also merge
+contributions that independent parameter copies would preserve separately.
+
+For a Walsh-to-Walsh response map with $n=8$, let $G_{\rm raw}$ contain
+unnormalized score-gradient columns and $K_{\rm raw}=JG_{\rm raw}$.
+If the training update uses a sample mean and the output coefficients also
+use a uniform Walsh mean, the transfer map is
+\begin{equation}
+ \widehat b\simeq\eta T_{\rm W}\beta,\qquad
+ T_{\rm W}=\frac1{n^2}H_{\rm full}^\top K_{\rm raw}H_{\rm credit}.
+ \label{eq:app-walsh-transfer}
+\end{equation}
+The two factors of $1/n$ have different origins. Using a gradient matrix
+that already contains $1/n$ requires only the remaining factor. Off-diagonal
+entries describe basis mixing, not necessarily loss of information; a
+full-column-rank mixing matrix has a left inverse. An off-diagonal Frobenius
+norm ratio is not its squared-energy fraction.
+
+\subsection{What additional depths can and cannot guarantee}
+
+For a fixed parameter basis $Q$, append another readout without changing the
+existing rows. With $A_R=[J_1Q;\ldots;J_RQ]$,
+\begin{equation}
+ A_{R+1}^\top A_{R+1}=A_R^\top A_R+
+ (J_{R+1}Q)^\top(J_{R+1}Q).
+ \label{eq:app-depth-gram}
+\end{equation}
+The information Gram matrix increases in the positive-semidefinite order.
+Its rank and its smallest eigenvalue cannot decrease. This statement uses
+all $k$ eigenvalues, including zeros; the smallest returned nonzero singular
+value of a compact decomposition is not an interchangeable statistic in an
+underdetermined problem. Strict improvement requires additional sensitivity
+in a relevant weak direction. Entropy-based effective rank can decrease.
+
+Equation~\eqref{eq:app-depth-gram} compares nested observations with fixed
+scales and noise assumptions. Under a fixed budget, replacing terminal
+queries by intermediate queries produces different, generally nonnested
+matrices. There is then no unconditional ordering. Scalar responses,
+tokens, block evaluations, latency and memory are distinct costs. Reusing
+intermediate states can make additional readings economical, but their
+information content and computational cost must both be measured.
+
+\section{Continuous effective operators and their identifiable coefficients}
+\label{sec:app-function-inverse}
+
+\subsection{The two matrices required for an inverse problem}
+
+Finite-basis discovery of dynamical laws and direct inference of plasticity
+functions provide related methodological precedents~\cite{brunton2016sindy,NEURIPS2024_571082ea}.
+Here a latent update must first be constrained through a calibrated response
+map; the observation model is therefore an explicit part of identifiability.
+
+Suppose a specified operator model is
+\begin{equation}
+ \mathcal U(u)=Q C\phi(u),\qquad
+ f(W+\mathcal U(u))-f(W)\simeq A C\phi(u),\qquad A=JQ.
+ \label{eq:app-operator-model}
+\end{equation}
+For $N$ controlled episodes, place the response vectors in columns of
+$Y\in\mathbb R^{Rq\times N}$. Then
+\begin{equation}
+ Y=AC\Phi^\top+E,\qquad
+ \operatorname{vec}(Y)=(\Phi\otimes A)\operatorname{vec}(C)
+                         +\operatorname{vec}(E).
+ \label{eq:app-kronecker}
+\end{equation}
+$A$ determines which update directions can be seen; $\Phi$ determines which
+dependencies on controlled inputs have been excited. Better readouts cannot
+recover an unexcited function coefficient, and varied inputs cannot recover
+an update direction in the observation null space.
+
+\begin{theorem}[Identifiability in the specified linear observation model]
+For known $A\in\mathbb R^{Rq\times k}$ and
+$\Phi\in\mathbb R^{N\times p}$, every unrestricted
+$C\in\mathbb R^{k\times p}$ is uniquely determined by the noiseless
+$Y=AC\Phi^\top$ if and only if $\operatorname{rank}A=k$ and
+$\operatorname{rank}\Phi=p$.
+\end{theorem}
+\begin{proof}
+Vectorization gives Equation~\eqref{eq:app-kronecker}, and
+$\operatorname{rank}(\Phi\otimes A)=\operatorname{rank}(\Phi)
+\operatorname{rank}(A)$. The linear map is injective precisely when its
+rank is $kp$. Equivalently, a nonzero vector in either factor's kernel
+constructs a nonzero rank-one coefficient perturbation that leaves $Y$
+unchanged.
+\end{proof}
+
+The theorem is exact for the stated finite function class and linear
+observation model. It does not make a Taylor approximation exact, exclude
+operator components outside $Q$, or establish identification of an arbitrary
+unknown function from finitely many episodes.
+
+When both factors have full column rank, a least-squares reconstruction is
+\begin{equation}
+ \widehat C=A^\dagger Y(\Phi^\dagger)^\top,
+ \qquad
+ \|\widehat C-C\|_F\le
+ \frac{\|E\|_F}{\sigma_{\min}(A)\sigma_{\min}(\Phi)}.
+ \label{eq:app-coefficient-bound}
+\end{equation}
+The bound includes measurement noise, linearization error and function-class
+mismatch if they are all assigned to $E$. Regularization can improve risk
+under noise but changes bias; it does not remove a genuine null space.
+Sparse or structured coefficient classes can be identifiable without full
+column rank, provided the kernel intersects no difference of two admissible
+coefficient vectors, as in the preceding Walsh construction.
+
+If $Q$ has orthonormal columns, the evaluator can report coverage
+\begin{equation}
+ c(u)=\frac{\|QQ^\top\mathcal U(u)\|^2}{\|\mathcal U(u)\|^2}.
+ \label{eq:app-coverage}
+\end{equation}
+For a nonzero true update, every estimate in $\operatorname{col}(Q)$ has
+relative Euclidean error at least $\sqrt{1-c(u)}$. Accurate recovery of the
+projection and adequate coverage are separate requirements. Evaluating
+coverage requires the actual update and belongs to the independent
+evaluation stage when that update is hidden from the estimator.
+
+
+\subsection{Preparation changes the inverse problem}
+For a preparation distribution $Q$, write $W_Q=\operatorname{Train}(W_0,Q)$
+and let $\mathcal R_{i,Q}$ be expected error for a fixed source update family
+$i$ applied to that receiver. A design objective is
+\begin{equation}
+ \min_{Q,\mathcal P,\mathcal D}\max_{i\in\mathcal I}
+ \mathbb E\|\mathcal D(y_{i,Q})-z_i\|^2,
+ \quad\text{subject to capability and measurement-budget constraints},
+\end{equation}
+where $\mathcal P$ selects probes and depths, and $\mathcal D$ denotes the
+calibrated decoder. Holding $z_i$ and its parameter coordinate system fixed
+separates receiver conditioning from simplification of the target. This is
+a formulation of the design problem, not a claim that every preparation in
+this work is the optimizer of that objective. The same-update receiver test
+and the common-target controls implement the relevant comparisons
+(Supplementary Tables~S1 and S10). A low own-target error by itself need not
+mean that more information about the training rule has been retained.
+
+\subsection{Noise-aware observation design}
+
+For $y=Az+\varepsilon$ with Gaussian prior
+$z\sim\mathcal N(0,\Sigma_z)$ and independent Gaussian measurement noise
+$\varepsilon\sim\mathcal N(0,\Sigma_\varepsilon)$, both covariances positive
+definite, the posterior covariance is
+\begin{equation}
+ \Sigma_{\rm post}=
+ (\Sigma_z^{-1}+A^\top\Sigma_\varepsilon^{-1}A)^{-1}.
+ \label{eq:app-posterior}
+\end{equation}
+Under quadratic loss $\|\widehat z-z\|_L^2$ with $L\succeq0$, posterior
+mean risk is $\operatorname{tr}(L\Sigma_{\rm post})$. This supplies one
+explicit design criterion under an observation budget. The unregularized
+frequentist generalized least-squares covariance, when it exists, is instead
+$(A^\top\Sigma_\varepsilon^{-1}A)^{-1}$. A trace weighted by a prior
+covariance is not a general mean-squared-error identity unless the
+corresponding loss and estimator assumptions are specified.
+
+Repeated depths can have correlated noise. Whitening, or a joint covariance
+model, is required before treating their information as independent.
+Preparation can optimize a chosen risk or improve singular values in a
+calibrated target space; it cannot guarantee improvement for all future
+updates and all noise models.
+
+\section{Inverse Taylor coefficients and an exact nonlinear contrast}
+\label{sec:app-taylor}
+
+\subsection{The derivatives of an update differ from those of its readout}
+
+Let $R(u)=f(W+\mathcal U(u))-f(W)$ for a twice differentiable update map
+and readout. At any input where these derivatives exist,
+\begin{equation}
+ \partial_{xy}R
+ =J_f(W+\mathcal U)\,\partial_{xy}\mathcal U
+ +D^2f(W+\mathcal U)
+       [\partial_x\mathcal U,\partial_y\mathcal U].
+ \label{eq:app-chain-second}
+\end{equation}
+Both derivatives of $f$ are evaluated at the updated state. The first term
+transmits an interaction in the training update; the second arises from
+readout curvature even for an additive update. Higher derivatives contain
+further compositions and cannot be assigned to the trainer solely by their
+order in an output polynomial.
+
+A local expansion of the unknown update can be written
+\begin{equation}
+ \mathcal U(u_0+\delta)=\mathcal U(u_0)
+ +\sum_i\mathcal U_i\delta_i
+ +\frac12\sum_{i,j}\mathcal U_{ij}\delta_i\delta_j+\cdots.
+ \label{eq:app-update-taylor}
+\end{equation}
+If a fitted dictionary uses monomials $1,x,y,x^2,xy,y^2$, its pure-square
+coefficients equal one half of the corresponding second derivatives at the
+expansion point, whereas the $xy$ coefficient equals the mixed derivative.
+Coordinates, factorials and control scales must therefore be specified when
+reporting derivative magnitudes. A polynomial fit over a finite domain is
+not automatically the Taylor jet at its center.
+
+Inverting responses into a shared latent update and then differentiating that
+update targets the first term of Equation~\eqref{eq:app-chain-second}.
+For example,
+\begin{equation}
+ \partial_{xy}\mathcal U(0,0)
+ =\frac{\mathcal U(h,h)-\mathcal U(h,-h)-\mathcal U(-h,h)
+                +\mathcal U(-h,-h)}{4h^2}+O(h^2)
+\end{equation}
+under sufficient smoothness. An error of size $\epsilon$ at each recovered
+corner can contribute as much as $\epsilon/h^2$ to this estimate. Derivative
+direction, magnitude and uncertainty must all be assessed; a high cosine
+alone permits arbitrarily wrong amplitude. At nonsmooth boundaries, finite
+contrasts or one-sided limits should replace an unsupported Hessian claim.
+
+\subsection{Exact four-corner decomposition at finite updates}
+
+Let four controlled training conditions, all starting from the same model,
+produce actual parameter displacements
+$U_{++},U_{+-},U_{-+},U_{--}$. Define
+\begin{equation}
+ I_{\mathcal U}=U_{++}-U_{+-}-U_{-+}+U_{--},\qquad
+ U_{\rm add}=U_{+-}+U_{-+}-U_{--}.
+ \label{eq:app-four-corners}
+\end{equation}
+The usual output contrast is
+\begin{equation}
+ I_f=f(W+U_{++})-f(W+U_{+-})-f(W+U_{-+})+f(W+U_{--}).
+\end{equation}
+
+\begin{proposition}[Exact additive-counterfactual decomposition]
+For any function $f$ defined at the five relevant parameter states,
+\begin{align}
+ I_f&=I_{\rm learn}+I_{\rm read},\\
+ I_{\rm learn}&=f(W+U_{++})-f(W+U_{\rm add}),\\
+ I_{\rm read}&=f(W+U_{\rm add})-f(W+U_{+-})
+              -f(W+U_{-+})+f(W+U_{--}).
+ \label{eq:app-exact-four-corner}
+\end{align}
+In particular, $I_{\mathcal U}=0$ implies $I_{\rm learn}=0$ independently
+of all nonlinearities in $f$.
+\end{proposition}
+\begin{proof}
+Add and subtract $f(W+U_{\rm add})$. If $I_{\mathcal U}=0$, then
+$U_{++}=U_{\rm add}$ and the learning term vanishes.
+\end{proof}
+
+The converse is false: distinct parameter displacements can have identical
+probe responses. The equality is algebraic and does not use a Taylor
+approximation. Interpreting $I_{\mathcal U}$ as an interaction caused by the
+two controlled factors additionally requires a common full optimizer state
+and an appropriate design for stochasticity. The additive parameter
+counterfactual need not itself be reachable by a real trainer.
+
+\begin{proposition}[Exact integral representations]
+If $f$ is continuously differentiable along the learning segment,
+\begin{equation}
+ I_{\rm learn}=\int_0^1
+ J_f(W+U_{\rm add}+tI_{\mathcal U})I_{\mathcal U}\,dt.
+ \label{eq:app-learning-integral}
+\end{equation}
+Let $X=W+U_{--}$, $a=U_{+-}-U_{--}$ and $b=U_{-+}-U_{--}$.
+If $f$ is twice continuously differentiable on the resulting parallelogram,
+\begin{equation}
+ I_{\rm read}=\int_0^1\int_0^1
+ D^2f(X+sa+tb)[a,b]\,ds\,dt.
+ \label{eq:app-readout-double-integral}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first identity is the fundamental theorem of calculus along a segment.
+Apply it twice to
+$f(X+a+b)-f(X+a)-f(X+b)+f(X)$ to obtain the second.
+\end{proof}
+
+The leading mixed-curvature term is $D^2f(X)[a,b]$, with coefficient one,
+not one half. If the Hessian varies slowly, Equation~\eqref{eq:app-readout-double-integral}
+recovers the usual local approximation while retaining an exact finite
+definition. The two components are not orthogonal, so their squared norms
+need not sum to $\|I_f\|^2$.
+
+The convention anchors the counterfactual at the $++$ corner. A different
+corner can be repaired to remove the same parameter contrast, yielding a
+different finite nonlinear allocation. For corner sign $s_\epsilon\in\{+1,-1\}$,
+one can define
+\begin{equation}
+ I_{{\rm learn},\epsilon}
+ =s_\epsilon\{f(W+U_\epsilon)
+               -f(W+U_\epsilon-s_\epsilon I_{\mathcal U})\}.
+\end{equation}
+For affine $f$, every convention equals $J_fI_{\mathcal U}$ and the readout
+term vanishes. Otherwise the convention must be reported; the identity is
+not a unique attribution theorem. A zero contrast at one rectangle also
+does not establish global additivity of the trainer.
+
+\section{From fixed gradients to evolving training dynamics}
+\label{sec:app-dynamics}
+
+\subsection{A function fitted on one trajectory need not be the correct law}
+
+The scalar laws $\mathcal U_1(x,y)=x+y$ and
+$\mathcal U_2(x,y)=x+y+c(x-y)^2$ agree on the entire line $y=x$.
+Their mixed derivatives are zero and $-2c$, respectively, and they differ
+on $y=-x$. Even perfect reproduction of one trajectory is insufficient to
+identify a law on a larger control domain. Conversely, a useful local law
+estimate can still accumulate trajectory error under repeated composition.
+
+An evolving-gradient model has the form
+\begin{equation}
+ q_t=G(W_t,D_t)\,a(W_t,D_t,H_t),\qquad
+ S_{t+1}=\mathcal T(S_t,D_t),
+ \label{eq:app-live-gradient}
+\end{equation}
+where $H_t$ denotes allowed history features, not the credit basis matrix.
+The notation $G(W_t,D_t)$ emphasizes that the gradient geometry must be
+recomputed at the evolving model. In an autonomous prediction,
+\begin{equation}
+ \widehat S_{t+1}=\widehat{\mathcal T}(\widehat S_t,D_t),
+ \label{eq:app-autonomous}
+\end{equation}
+every predicted gradient, moment and state feature is computed from
+$\widehat S_t$. Reusing the true future weights, moment buffers or gradients
+gives a different, teacher-forced test. Reusing the initial gradient basis
+gives a fixed-geometry test. These tests can be informative but establish
+different claims.
+
+For example, in the score-ascent convention an AdamW state transition is
+\begin{align}
+ m_{t+1}&=\beta_1m_t+(1-\beta_1)q_t,\\
+ v_{t+1}&=\beta_2v_t+(1-\beta_2)q_t\odot q_t,\\
+ \widehat m_{t+1}&=m_{t+1}/(1-\beta_1^{t+1}),\qquad
+ \widehat v_{t+1}=v_{t+1}/(1-\beta_2^{t+1}),\\
+ W_{t+1}&=(1-\eta_t\lambda)W_t+
+ \eta_t\,\widehat m_{t+1}\oslash(\sqrt{\widehat v_{t+1}}+\epsilon).
+ \label{eq:app-adamw-state}
+\end{align}
+Products, square roots and division here are elementwise. The step count
+and any scheduler state must be included or supplied when they affect the
+transition. These bias corrections assume moments initialized at step zero;
+continuing a saved optimizer requires its actual counters and buffers.
+The prediction branch evolves its own $m$, $v$ and $W$. Copying future
+buffers from the true branch would bypass part of the unknown dynamics.
+
+For constant-step momentum without decay,
+\begin{equation}
+ m_{t+1}=\beta m_t+(1-\beta)a_t g_t,\qquad
+ W_{t+1}=W_t+\eta m_{t+1},
+\end{equation}
+and hence, after the first step,
+\begin{equation}
+ \Delta W_t=\beta\Delta W_{t-1}+s_tg_t,
+ \qquad s_t=\eta(1-\beta)a_t.
+ \label{eq:app-effective-scale}
+\end{equation}
+Without independently known optimizer and step-size quantities, the
+recoverable coefficient is this effective scale. It should not be labelled
+the original reward magnitude. Unknown recurrence parameters may also be
+confounded when the observed trajectory does not sufficiently excite the
+recurrence.
+
+\subsection{Finite-horizon predictive error}
+
+Suppose $\mathcal T$ is $L_t$-Lipschitz on a domain containing both branches,
+and the approximate transition satisfies
+$\|\widehat{\mathcal T}(s,D_t)-\mathcal T(s,D_t)\|\le\epsilon_t$ there.
+For $e_t=\|\widehat S_t-S_t\|$,
+\begin{equation}
+ e_{t+1}\le L_te_t+\epsilon_t,\qquad
+ e_T\le\left(\prod_{t=0}^{T-1}L_t\right)e_0+
+ \sum_{j=0}^{T-1}\left(\prod_{t=j+1}^{T-1}L_t\right)\epsilon_j.
+ \label{eq:app-rollout-error}
+\end{equation}
+This follows by adding and subtracting
+$\mathcal T(\widehat S_t,D_t)$ at each step. Small one-step errors therefore
+do not guarantee stable long-horizon prediction. Evaluations should separate
+one-step projection error, withheld response prediction, autonomous state
+error and useful comparison with a state-preserving baseline.
+
+For stochastic trainers, let $\mathcal F$ denote the information available
+to the predictor and set $\overline{\mathcal U}=\mathbb E[\mathcal U\mid\mathcal F]$.
+If the complete state and batch are available, one may take
+$\mathcal F=\sigma(S,D)$. This conditional mean is a different target from
+one realized update. Under squared error and finite second moments,
+\begin{equation}
+ \mathbb E\|\widehat U-\mathcal U\|^2
+ =\mathbb E\|\widehat U-\overline{\mathcal U}\|^2+
+   \mathbb E\|\mathcal U-\overline{\mathcal U}\|^2
+\end{equation}
+when $\widehat U$ is measurable with respect to the same $\mathcal F$.
+The second term is irreducible without additional information about the
+randomness. Mean-law recovery, realized-update prediction and calibrated
+predictive distributions should therefore be reported separately.
+
+\section{Writing, propagation and reading through a full training state}
+\label{sec:app-history}
+
+\subsection{A local information-transfer factorization}
+
+Let $\tau$ encode an early training factor and
+$S_{t+1}=\mathcal T_t(S_t,\tau)$ be differentiable along a reference
+trajectory. Put $A_t^S=D_S\mathcal T_t$ and
+$B_t^S=D_\tau\mathcal T_t$. The sensitivity recursion is
+\begin{equation}
+ Z_{t+1}=A_t^SZ_t+B_t^S,\qquad Z_t=D_\tau S_t.
+\end{equation}
+If the factor acts only once, through a write $B$ at time $t_0$, then a
+later readout has the first-order response
+\begin{equation}
+ \delta y_T=J_T^S\,
+ \underbrace{A_{T-1}^S\cdots A_{t_0+1}^S}_{P_{T\leftarrow t_0+1}}
+ B\,\delta\tau+o(\|\delta\tau\|).
+ \label{eq:app-write-propagate-read}
+\end{equation}
+Here $J_T^S=[D_Wf(W_T),0,0,\ldots]$ for a response that depends directly
+only on model weights. Optimizer-state directions may be initially invisible
+but later affect weights through $P$. Preparation data can change all three
+factors: writing, subsequent propagation and final reading.
+
+If the unknown factor affects every subsequent transition, the correct
+sensitivity includes an accumulated sum,
+\begin{equation}
+ Z_T=P_{T\leftarrow0}Z_0+
+ \sum_{j=0}^{T-1}P_{T\leftarrow j+1}B_j^S.
+ \label{eq:app-repeated-writes}
+\end{equation}
+A single $JPB$ factor should not be used to represent repeated writes
+without specifying that $B$ has been augmented to contain them.
+
+\subsection{An exact two-trajectory identity does not supply future states}
+
+For two ordinary gradient-descent trajectories using the same loss at step
+$t$, let $\delta W_t=W_t^{(1)}-W_t^{(0)}$. If the loss is twice
+continuously differentiable along their connecting segment, then
+\begin{equation}
+ \delta W_{t+1}
+ =\left[I-\eta_t\int_0^1
+ \nabla^2L_t(W_t^{(0)}+s\delta W_t)\,ds\right]\delta W_t.
+ \label{eq:app-exact-history}
+\end{equation}
+This is an exact finite-difference identity from the fundamental theorem of
+calculus. Replacing the integral by the Hessian on one reference trajectory
+is a local approximation. The exact formula itself uses both actual
+trajectories; it is not an autonomous predictor supplied with only an
+initial state. Adaptive optimizers require the analogous full-state
+transition rather than a weight-only Hessian product.
+
+Parameter-direction alignment and decodability need not move together. A
+propagator can rotate a write away from its original direction while the
+final readout still identifies its coefficient. Conversely, preserved weight
+alignment does not ensure a sensitive readout. Higher endpoint decoding
+accuracy from a better initial representation does not by itself establish a
+slower rate of forgetting.
+
+\subsection{Removing continuation drift in the observable quotient}
+
+In a calibrated linear model for endpoint measurements,
+\begin{equation}
+ y=M\beta+N\gamma+e,
+\end{equation}
+let $N\gamma$ describe allowed continuation drift. Projecting gives
+$y_\perp=P_N^\perp y$, where $P_N^\perp=I-NN^\dagger$.
+
+\begin{proposition}[Identifiability after nuisance removal]
+For unrestricted $\beta\in\mathbb R^d$ and nuisance coefficients $\gamma$,
+the noiseless endpoint identifies $\beta$ uniquely if and only if
+\begin{equation}
+ \operatorname{rank}(P_N^\perp M)=d.
+ \label{eq:app-quotient-rank}
+\end{equation}
+\end{proposition}
+\begin{proof}
+If the projected map is injective, projection followed by inversion
+recovers $\beta$ independently of $\gamma$. Otherwise there is a nonzero
+$b$ with $Mb\in\operatorname{col}(N)$, so a change in $\beta$ can be
+cancelled by a nuisance change while keeping $y$ fixed.
+\end{proof}
+
+Small positive singular values mean instability, not exact loss of rank.
+The drift subspace must be calibrated independently of the held-out hidden
+factor and then frozen. A decoder of the form
+\begin{equation}
+ \widehat\beta=(P_N^\perp M)^\dagger P_N^\perp
+                 [f(W_T)-f(W_0)]
+\end{equation}
+uses a stored initial reference. It may avoid a test-time control trajectory,
+but it is not a reference-free audit of an unknown final model.
+
+\section{Exact ambiguities and a reproducible inference protocol}
+\label{sec:app-boundaries}
+
+\subsection{Endpoint equivalence is an information limit}
+
+If two histories yield the same final weights, every deterministic
+weight-based endpoint readout is identical. If they yield the same full
+training state, the distributions of all future observations under a shared
+continuation protocol are identical as well, provided the transition law and
+future randomization agree. Different optimizer states with identical
+weights can be distinguished by continuation, although they are invisible
+to a current weight-only readout. More generally, equality of the allowed
+observation distributions defines the observational equivalence class.
+
+A Jacobian null vector is only invisible to first order. Curvature may
+separate two finite displacements along it. This local statement must not
+be substituted for exact endpoint equivalence. Conversely, no nonlinear
+decoder can separate histories whose allowed observation distributions are
+exactly identical.
+
+Reward ambiguities can arise before the parameter update; invariance-based
+analysis makes this distinction explicit~\cite{pmlr-v202-skalse23a}. For example, a
+trainer that uses ideally standardized advantages is invariant to positive
+affine reward transformations, subject to its stated normalization and
+degenerate-variance conventions. If these transformations produce the same
+effective credits, no subsequent readout can recover the removed reward
+offset or positive scale. Finite numerical stabilizers can break exact scale
+invariance, so the actual implementation must determine the equivalence.
+
+An inferred update field can be integrated into a scalar loss only under
+additional assumptions. If a known update mechanism is
+$\mathcal U(W)=-\eta\nabla L(W)$ on a simply connected open domain, with
+a continuously differentiable curl-free field, then
+\begin{equation}
+ L(W)-L(W_0)=-\frac1\eta\int_{W_0}^{W}\mathcal U(\xi)^\top d\xi
+\end{equation}
+is path independent. Unknown preconditioning, momentum, clipping, missing
+state variables or restriction to a projected field invalidate this direct
+interpretation as the original training reward.
+
+\subsection{A frozen protocol for function identification and validation}
+
+The following order keeps the inference problem distinct from its
+white-box evaluation. It applies to a controlled research environment and
+does not assume that all of these operations are available through an
+arbitrary deployed-model API.
+
+\begin{enumerate}[leftmargin=*,itemsep=0.35em]
+ \item \textbf{Specify the target and permissions.} Declare the projected
+ update or conditional mean to be recovered, allowed state features,
+ calibration operations, observation budget, and which information remains
+ exclusive to the evaluator.
+ \item \textbf{Prepare and calibrate.} Fix parameter coordinates, the basis
+ $Q$, probe responses and depths, function dictionary, decoder and nuisance
+ space using the permitted development data. Record normalization and
+ optimizer-state reset rules. A preparation comparison uses the same
+ calibrated target displacement when measuring readout geometry.
+ \item \textbf{Freeze the protocol.} Fix model selection and regularization
+ rules before opening held-out episodes. Vary excitation inputs sufficiently
+ to test dependencies outside the training trajectories.
+ \item \textbf{Infer from allowed responses.} Estimate a common latent
+ operator from all readouts, as in Equation~\eqref{eq:app-kronecker}, or use
+ the specified nonlinear forward model. Keep endpoint updates and sealed
+ trainer coefficients out of this stage.
+ \item \textbf{Predict before evaluation.} Submit held-out updates or
+ projections, derivative directions and magnitudes, new-probe responses,
+ and, where claimed, autonomous trajectories with separately evolving
+ model and optimizer states.
+ \item \textbf{Evaluate with independent state access.} Measure coverage
+ and parameter error; construct the exact additive counterfactual from
+ actual updates; test zero-interaction controls and uncertainty calibration.
+ Preserve the separation between inference-time information and evaluation
+ truth.
+ \item \textbf{Report the identifiable scope.} Include negative controls,
+ scale gauges, failed directions, computational budgets and the ordinary
+ task performance of prepared models. Do not join successful metrics from
+ different observation protocols into a claim that one unknown history was
+ fully recovered.
+\end{enumerate}
+
+This protocol supports a precise scientific claim: preparation and
+observation design can alter which effective learning properties are
+recoverable under specified conditions. Whether an intervention improves
+writing, propagation, reading, or their alignment is then a question for
+controlled comparisons, rather than a consequence of terminology or a high
+response-prediction score.

@@ -1,0 +1,422 @@
+% !TeX program = xelatex
+% Research working draft. Authors and affiliations are not yet supplied.
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,pdfpages,etoolbox}
+\AtBeginDocument{\apptocmd{\thebibliography}{\raggedright}{}{}}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\setCJKsansfont{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.12}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\raggedbottom
+\begin{document}
+\title{Teaching models to reveal how they learn}
+\abstract{Can we design training data that reveal how a language model subsequently learns from feedback? We recover the function that weights each sampled answer's gradient and the fraction of the previous update carried forward by momentum. We measure their effects on the model's answer probabilities for questions outside the training batch. In Ouro-1.4B, applying identical updates to differently prepared models showed that structured preparation reduced mean update estimation error by 24\% across three update sources relative to task-only preparation. In a blinded online reinforcement learning experiment with a known update structure, we used the starting model, recorded answers and calibrated probability shifts over one and two steps to infer the weighting function and momentum. After structured preparation, the function predicted gradient weights for held-out answers ($R^2=0.995$). We froze both estimates and trained a second model on three new tasks. Each model sampled from its own policy using matched random numbers. After 16 updates, the relative error in the second model's cumulative displacement of 79.7 million active parameters was 14.5\%.}
+\maketitle
+
+\section*{Introduction}
+
+Can we design training data that make a model's subsequent learning rule easier to infer? In reinforcement learning, a model generates the answers from which it learns. Post-training methods differ in how they use those answers to update the policy \cite{shao2024deepseekmath,guo2025deepseekr1,khatri2026scalerl,yu2025dapo,zheng2025gspo,kimi2026parl}. We ask whether changes in a model's predictions reveal how a trainer weights each answer's gradient and carries past updates forward. We test the inferred rule by using it to train a second model on new tasks.
+
+Changes in predictions and the reproduction of particular examples can reveal information about the training data \cite{shokri2017membership,carlini2019secret,carlini2021extracting,salem2020updates,zanella2020updates}. Designed data can leave detectable marks, and models can reveal properties of their data or training configuration \cite{sablayrolles2020radioactive,sander2024radioactive,tian2023manipulatingtransferlearningproperty,eilertsen2020classifyingclassifierdissectingweight,oh2018reverse}. Audits can reveal an acquired behaviour \cite{marks2025auditinglanguagemodelshidden,shenoy2026introspection}, and observed choices can constrain rewards compatible with that behaviour \cite{ng2000irl,pmlr-v202-skalse23a,joselowitz2025insightsinversereconstructingllm}. We study how preparatory training changes the observability of later updates. By observability we mean which weight changes an observer can distinguish, and how accurately the observer can estimate them, using a specified set of questions and a calibration.
+
+A policy gradient sums answer gradients whose weights can depend nonlinearly on answer quality and task context. Updates to shared attention and feed-forward weights change predictions on other questions \cite{vaswani2017attention}. Recurrent Transformers \cite{dehghani2019universal} such as Ouro \cite{zhu2025ouro} and Huginn \cite{geiping2025huginn} expose these changes at several depths. We design preparatory data to reduce distortion from nonlinear readout so that calibrated inversion can reveal interactions in the weighting function. In sparse rules we recover three- and four-way interactions. In online learning we infer the weighting function and momentum from successive updates and use them to train a second model.
+
+\section*{Choosing the examples and the readout}
+
+A useful diagnostic responds to weight changes that training can actually produce. To align the task and diagnostic gradients in Ouro-1.4B, we gave ``Correct?'' and ``Credit high?'' the same correctness label on each worked addition. To limit drift, we gave yes and no equal weight on ``Neutral style?'' We chose diagnostic questions by how accurately their responses recovered known weight changes. After structured preparation, six calibration-selected questions recovered 48 unseen displacements with $R^2=0.991$, versus $0.756$ for six randomly chosen questions at the same eight depths (Methods).
+
+In the online experiment, the observer knew the starting model, the learning rate and the form of the policy-gradient update with momentum. It received the sampled answers and their sampling probabilities. The function that weighted each answer's gradient and the momentum coefficient were hidden. At each observed endpoint, six diagnostic questions read at four recurrent depths gave 24 changes in log odds relative to the start of the episode (Methods).
+
+\section*{How training changes predictions on other questions}
+
+On an addition prompt $x_i$, the online trainer samples a two-digit answer $d_i$, drawing the second digit conditional on the first. The trainer uses answer quality and task context to assign a signed weight $a_i$ to each answer's log-probability gradient $g_i=\nabla_W\log\pi_W(d_i\mid x_i)$. We denote this weighting function by $a$. In the figures, credit denotes the signed weight. Backpropagation computes the gradients in the active query, attention-output and feed-forward output weights. For the first update from rest, four answers contribute to the same displacement. Writing $f_{s,q}$ for the diagnostic readout at depth $s$ on question $q$ and $y_{s,q,1}$ for its first-step change, the update and its local readout are
+\[
+ \Delta W_1=\frac{\eta(1-\lambda)}{4}\sum_{i=1}^{4}a_i g_i,
+ \qquad
+ y_{s,q,1}\simeq\frac{\eta(1-\lambda)}{4}
+       \sum_{i=1}^{4}a_i\,\langle\nabla_W f_{s,q},g_i\rangle .
+\]
+On the next forward pass those same weights mix information across prompt tokens and transform the hidden state that the vocabulary head reads. Here $\eta$ is the learning rate and $\lambda$ is momentum. The inner product gives the signed sensitivity of one diagnostic to one answer's gradient. Each question and depth measures a projection of the weighted gradients. Additional readings help when they separate contributions that overlap in one projection. From the second update onwards the trainer also carries forward a fraction $\lambda$ of its preceding displacement.
+
+We applied identical weight displacements to three Ouro-1.4B copies prepared with task questions alone, the paired questions and neutral style control, or an unstructured mixture of task and credit questions (Fig.~\ref{fig:main1}). In this experiment, six multiplication probes at eight depths gave 48 readings per displacement. In a separate small-model experiment, restoring individual modules traced diagnostic shifts to shared attention and feed-forward weights (Fig.~\ref{fig:main1}c). Pairing task and credit questions strengthened gradient alignment, and balancing the style answers reduced later diagnostic drift (Extended Data Fig.~1 and Supplementary Figs.~28,43).
+
+\begin{figure}[!htb]
+\centering
+\makebox[\linewidth][c]{\includegraphics[width=5.6in]{fig01_detail.pdf}}
+\caption{\textbf{Preparatory training changes which parameter updates are easiest to measure.} \textbf{d}, Each row shows the same Ouro-1.4B displacements applied to all three receivers. Cells give held-out $R^2$ and, in parentheses, relative vector error. The receiver with the smallest error depends on the update source. \textbf{a,b}, Shared weights carry a task update to untrained diagnostic outputs. Calibration links the measured shifts to parameter changes and constrains the rule that produced them. \textbf{c}, Module-level contributions in a separate small-model experiment. Extended Data Table~\ref{tab:meth_3x3} gives the nine comparisons.}
+\label{fig:main1}
+\end{figure}
+
+
+\section*{Recovering the update and the rule that produced it}
+
+The observer starts with the vector $y$ of measured log-odds shifts. Calibrating one weight direction gives a column of sensitivities across questions and depths. For displacements $Vz$ in a chosen basis $V$, these columns form $A=JV$, where $J$ stacks the diagnostic gradients. Locally, $y\simeq Az$. Two candidate updates are distinguishable to first order precisely when their difference produces a nonzero shift. Independent columns therefore identify the coordinates in this span, and their conditioning determines how strongly measurement errors affect the estimate.
+
+Holding each displacement fixed across receivers isolates the effect of preparation on measurement. For updates from the task-only source, structured preparation weakened the least sensitive local response. Across three preparation runs, however, it reduced the discrepancy between the measured shifts and their linear prediction for finite updates by a factor of 20 to 34 (Extended Data Table~\ref{tab:meth_controls}). For changes generated by the task-only copy, mean relative estimation error fell from 39.5\% on the task-only receiver to 11.6\% on the structured receiver. For changes generated by the structured copy, the ordering reversed. The task-only receiver had 6.2\% error and the structured receiver 20.8\%. Across the three sources, mean relative error was 25.0\% with task-only preparation, 19.0\% with structured preparation and 41.4\% with the mixed preparation (Extended Data Table~\ref{tab:meth_3x3}).
+
+For a smooth update $U(x,y)$, the diagnostic shift is $R(x,y)=f(W+U(x,y))-f(W)$. Its mixed derivative $\partial_{xy}R$ is the sum of the projected learning interaction $J_f\,\partial_{xy}U$ and the readout curvature $D^2f[\partial_xU,\partial_yU]$, both derivatives of $f$ evaluated at $W+U(x,y)$. The curvature term can produce an apparent interaction even for additive updates. At finite steps, comparing $f(W_{11})$ with $f(W_{10}+W_{01}-W_{00})$ isolates the output effect of a learning interaction (Fig.~\ref{fig:main2}a,b).
+
+For a cubic rule after structured preparation, the target was the magnitude of the mixed $xy$ response divided by that of the first-order $x$ response. Estimating this ratio directly from outputs gave 43.8\% relative error. Inverting the calibrated shifts first reduced the error to 10.9\% (Supplementary Table S2). For a separate sealed trainer in Ouro-1.4B, we estimated twelve update coordinates by ridge regression, then fitted a Gaussian process on 72 four-variable controls and tested it on 24 held out. Structured preparation improved the mixed-interaction direction cosine from 0.459 to 0.936 and reduced its magnitude error from 68.3\% to 9.6\% relative to task-only preparation (Fig.~\ref{fig:main2}c). In a separate additive control, the spurious mixed-to-first-order ratio fell from 0.717 to 0.085 with structured preparation (Fig.~\ref{fig:main2}d).
+
+With the online trainer's update form known and momentum initially zero, the first step constrains only $b=(1-\lambda)a$. For answer quality $x$ and task context $y$, we fitted $b_\theta(x,y)=\phi(x,y)^\top\theta$ in the cubic polynomial basis
+\[
+ \phi(x,y)^\top=(1,x,y,x^2,xy,y^2,x^3,x^2y,xy^2,y^3).
+\]
+Squares and cubes allow curvature in each variable. The mixed terms let the effect of quality vary with context. Central differences along each answer's gradient, scaled by $\eta/4$, gave the calibration matrix $K$. With the four answers' basis values in $\Phi$, we fitted $K\Phi\theta$ to 576 diagnostic shifts from 24 one-step batches per preparation. All ten coefficient columns were independent.
+
+\begin{samepage}
+With $b$ and the recorded answers fixed, the first endpoint $W_1$ is fixed. For four answers in the second batch, with effective weights $b_{2,i}$ and gradients $g_{2,i}(W_1)$, the second endpoint is
+\[
+ W_2 = W_1 + \frac{\eta}{4}\sum_{i=1}^{4} b_{2,i}\,g_{2,i}(W_1)
+       + \lambda(W_1-W_0).
+\]
+\end{samepage}
+Changing $\lambda$ moves this endpoint along the first displacement, $W_1-W_0$. Diagnostic questions sensitive to that direction reveal how much of the first update persists. Holding $\hat b$ fixed, we selected the momentum coefficient that best reproduced the log-odds changes from the starting model to the ends of eight two-step episodes. This gave the weighting function $\hat a=\hat b/(1-\hat\lambda)$.
+
+We tested process supervision \cite{lightman2024verify} separately on Qwen2.5-1.5B. We selected 16 of 32 worked solutions with complementary gradient directions. Holding the final outcome fixed, correcting an intermediate step increased the estimated gradient weight by 0.296 under a trainer that rewarded the process. Under an outcome-only trainer, the fitted rule depended on the final answer alone. A separate rule rewarded a combination of outcome and conciseness (Fig.~\ref{fig:main2}e and Extended Data Table~\ref{tab:meth_symbolic}). Sometimes only a credit difference is needed. It is measurable if all allocations consistent with the diagnostics give the same difference, even when several allocations remain possible. Selecting measurements for one such contrast reduced its error by 57\% across eight small-model initializations (Supplementary Table S3).
+
+The training examples also determine which differences reach the weights. Averaging by answer or by token gives two equal-length answers identical weights. Unequal lengths change the weighting, and the difference in the answers' gradients then predicts a difference in the diagnostic shifts. For a single gradient step this prediction had median relative vector error below 0.4\% in all three preparation groups (Methods). For rules involving three or four binary attributes, sparse recovery \cite{candes2006cs} in a Walsh--Fourier basis \cite{kushilevitz1993fourier,odonnell2014boolean} recovered higher-order terms from twenty selected examples (Supplementary Fig.~42).
+
+\begin{figure}[!htb]
+\centering
+\makebox[\linewidth][c]{\includegraphics[width=5.6in]{fig02_detail.pdf}}
+\caption{\textbf{Separating an interaction in learning from curvature in its readout.} \textbf{a,b}, Analytic constructions. After inversion, the additive rule has parallel contours, while the coupled rule retains a saddle. The additive counterfactual isolates the part of the output interaction attributable to the update. In a two-call attention head, the first readout allows the nonlinear effect of the second call to be inverted exactly. \textbf{c}, Recovery of mixed responses of a sealed nonlinear rule in Ouro-1.4B. \textbf{d}, An additive training rule supplies a zero-interaction control. \textbf{e}, A separate Qwen2.5-1.5B experiment. Estimated credits are scored against true credits, and the fitted symbolic expression is scored against estimated credits on the sixteen selected sequences.}
+\label{fig:main2}
+\end{figure}
+
+
+\section*{Reading one update at several depths}
+
+A recurrent Transformer applies the same block of weights several times to a question. Each pass reads the weights in the context created by the preceding passes. Even a gradient contributed by the last call can therefore affect the first readout the next time the model runs. With distinct weights at each layer, a change confined to a late layer leaves earlier layers untouched. Each block in Fig.~\ref{fig:main3}b pairs a call that contributed a gradient with a depth at which we measured its effect. Its norm shows the strength of that coupling. We used the signed responses within each block to infer the gradient weights and the backward path jointly.
+
+In Ouro-1.4B we varied the credit assigned to answers and independently varied how far the gradients propagated back through the recurrent calls. Combining four readout depths recovered the correct path in all 27 combinations of nine credit vectors and three paths. The mean cosine between recovered and true credit was 0.996. A new batch tested the joint estimate on gradients it had not seen (median response \(R^2=0.999\)). In a separate comparison at the same cost of 48 core evaluations, six questions read at eight depths gave \(R^2=0.949\) for twelve-dimensional smooth updates, versus 0.782 for twelve questions read only at the fourth depth (Fig.~\ref{fig:main3}c,d). Paired path interventions in Huginn \cite{geiping2025huginn} and a late-layer control with unshared weights in Qwen tested the role of the shared core (Extended Data Fig.~3 and Extended Data Table~\ref{tab:cross_controls}).
+
+\begin{figure}[!htb]
+\centering
+\makebox[\linewidth][c]{\includegraphics[width=5.7in]{fig03_detail.pdf}}
+\caption{\textbf{Repeated use of a weight gives multiple views of its update.} \textbf{a}, Readouts occur during a new forward pass after an update. \textbf{b}, Rows index readout depth and columns index the call that contributed a gradient. The outlined cell shows how a gradient from call four affects the next forward pass at depth one. Colours show block norms across six small-model seeds. The joint inverse uses all signed entries of each block. In the untied control only the shared output head can contribute above the diagonal. \textbf{c}, Nine credit vectors crossed with three gradient paths in Ouro-1.4B. \textbf{d}, Recovery with the same number of core evaluations, for discrete and smooth updates.}
+\label{fig:main3}
+\end{figure}
+
+
+\section*{Testing the recovered rule on new tasks}
+
+As a model learns, its gradients change. In a fixed-answer experiment, we projected each update from three 16-step trajectories onto the span of four initial prompt gradients. At the update with the lowest coverage, the projection captured 67.55\% of the squared update norm. Even the closest vector in that initial span had about 57\% relative error on that step (Supplementary Figs.~47a,60a).
+
+\begin{samepage}
+In a separate fixed-answer experiment, the hidden weighting function was non-polynomial. We compared two fits at the same estimated momentum. At step 16 the linear fit predicted held-out output changes with $R^2=0.9074$ and had 61.3\% relative error in the cumulative displacement of all active parameters. A nonparametric Gaussian process gave $R^2=0.9960$ and reduced the displacement error to 6.0\% (Extended Data Fig.~5c,d and Extended Data Table~\ref{tab:cross_controls}).\par
+\end{samepage}
+
+In online reinforcement learning, we tested whether the recovered function could weight gradients recomputed as a second model learned from its own sampled answers. We inferred the weighting function and momentum on addition problems and froze both before testing on three new tasks.
+
+After structured preparation in Ouro-1.4B, the fitted function predicted gradient weights for 192 newly sampled answers (\(R^2=0.995\)). The estimated momentum was 0.700, against a sealed value of 0.713. The three new tasks were products, differences and complements of sums. Both trainers received the same questions and random numbers for sampling. Each drew answers from its own current policy and computed gradients at its own weights.
+
+After sixteen updates, the recovered rule predicted the change in held-out diagnostic log odds across the three new tasks with \(R^2=0.992\). The relative error in the cumulative displacement of all 79.7 million active weights was 14.5\% (Fig.~\ref{fig:main4}). For task-only and unprepared models the corresponding errors were 29.7\% and 31.7\%. With a second sampling stream, the structured model again tracked its matched trainer (4.2\% displacement error). Changing the sampling stream also changed the trajectory of the sealed trainer itself (Supplementary Tables S14--S17).
+
+\begin{figure}[!htb]
+\centering
+\makebox[\linewidth][c]{\includegraphics[width=5.5in]{fig04_detail.pdf}}
+\caption{\textbf{The recovered weighting function and momentum guide learning on new tasks.} \textbf{a,b}, Held-out diagnostic shifts (a) and the norm of the cumulative weight displacement (b) over sixteen online updates after structured preparation. Lines follow the sealed trainer and circles the recovered trainer, each sampling from its own policy with matched random numbers. \textbf{c}, Sealed and fitted credit, the signed weight applied to each answer's gradient, at the same task context ($u=0$). \textbf{d}, Relative error in the full displacement vector for each task and preparation on sampling stream A. For true and recovered step-16 displacements $d_j$ and $\hat d_j$ on task $j$, the pooled error is $\bigl(\sum_j\|\hat d_j-d_j\|_2^2/\sum_j\|d_j\|_2^2\bigr)^{1/2}$. It was 14.5\% on stream A and 4.2\% on matched stream B after structured preparation. Complement contributed 87.4\% of the stream-A denominator. Supplementary Tables S14--S17 give both streams and independently sampled comparisons.}
+\label{fig:main4}
+\end{figure}
+
+
+\section*{What remains after further training?}
+
+We gave one copy of Ouro-1.4B an early credit-weighted update, then trained it and a control copy on the same later examples. After 1,024 further updates, the difference between the two copies still revealed part of the early credit direction (mean cosine 0.430). Reading the final model against its original reference gave near-zero alignment (Fig.~\ref{fig:main5}b). The paired comparison measures what the early update still changes at the endpoint. The fixed reference also includes everything that happened afterwards.
+
+In six small-model runs, projecting away eight directions of subsequent drift improved detection of the early credit, with mean direction cosine 0.410. Removing more directions eventually removed part of the credit signal too (Fig.~\ref{fig:main5}c). A later update can therefore obscure information that is still measurable with a matched control.
+
+\begin{figure}[!htb]
+\centering
+\makebox[\linewidth][c]{\includegraphics[width=5.6in]{fig05_detail.pdf}}
+\caption{\textbf{A paired control reveals an early update that a single endpoint obscures.} \textbf{a}, Paired subtraction and drift projection. \textbf{b}, Paired early-credit alignment in Ouro-1.4B was 0.430 after 1,024 steps. \textbf{c}, Removing eight drift directions improved small-model recovery (shading, 95\% $t$ interval across six seeds). Sixteen probes at four depths give 64 readouts. With 24 calibration shifts, requests for 24 and 32 directions yield identical projections.}
+\label{fig:main5}
+\end{figure}
+
+
+\section*{Related work}
+
+\textbf{Inverse reinforcement learning (IRL).} IRL infers reward functions from observed behaviour \cite{ng2000irl,joselowitz2025insightsinversereconstructingllm}, although many distinct rewards produce the same policy \cite{pmlr-v202-skalse23a}. By shaping the weight-to-output map before post-training, we identify the effective update rule and optimizer momentum directly from calibrated output shifts.
+
+\textbf{Training-data attribution (TDA) and neural tangent kernels (NTK).} Influence functions \cite{pmlr-v70-koh17a,grosse2023influence}, TracIn \cite{pruthi2020tracin}, TRAK \cite{park2023trak}, and kernel analyses of fine-tuning \cite{jacot2018ntk,malladi2023kernel,ren2025dynamics} predict how known training examples shift model outputs under a fixed sensitivity geometry. We calibrate the response after preparation and estimate the unknown answer weights from the shifts they produce.
+
+\textbf{Property inference, membership inference and radioactive data.} Membership inference \cite{shokri2017membership}, training-data extraction \cite{carlini2019secret,carlini2021extracting}, update-leakage attacks \cite{salem2020updates,zanella2020updates}, model reverse engineering \cite{oh2018reverse,eilertsen2020classifyingclassifierdissectingweight}, radioactive data \cite{sablayrolles2020radioactive,sander2024radioactive}, and transfer-learning property inference \cite{tian2023manipulatingtransferlearningproperty} test whether specific examples or dataset properties entered training, with long-tail memorization theory explaining why rare patterns leave distinct traces \cite{feldman2020longtail}. We extend active data preparation from binary membership detection to continuous learning-rule identification and autonomous trajectory prediction.
+
+\textbf{System identification and learning-rule inference.} Classical system identification \cite{ljung1999sysid}, active excitation \cite{wagenmaker2020active,mania2022active}, sparse identification of nonlinear dynamics (SINDy) \cite{brunton2016sindy}, compressed sensing \cite{candes2006cs}, and synaptic plasticity inference \cite{nayebi2020identifyinglearningrulesneural,NEURIPS2024_571082ea,liu2025learningrules} provide ways to choose informative inputs and infer governing equations from trajectories, while machine teaching and dataset distillation optimize training inputs \cite{liu2017teaching,cazenavette2022trajectories}. We bring these principles to pretrained language models by separating readout curvature from true learning-rule interactions through calibrated latent inversion \cite{hoerl1970ridge,rasmussen2006gp}.
+
+\textbf{Traces of learned behaviour.} Traits can transfer through unrelated examples and surface in behavioural audits or trained self-reports.\textsuperscript{\citealp{cloud2026subliminal,marks2025auditinglanguagemodelshidden,shenoy2026introspection}} Individual neurons can carry interpretable features.\textsuperscript{\citealp{shone2026neuronbasis,cammarata2026alreadyclean}} Changes in neuron weights, activations on unrelated text or completion perplexity can reveal what fine-tuning encouraged.\textsuperscript{\citealp{shone2026neuronaudits,minder2026traces,abubaker2026perplexity}} We use preparatory data to make later updates measurable, then infer a gradient-weighting function and a momentum coefficient that can be used to train another model.
+
+\textbf{Recurrent-depth Transformers.} Universal Transformers \cite{dehghani2019universal}, Huginn \cite{geiping2025huginn}, and Ouro \cite{zhu2025ouro} reuse shared parameters across iterative reasoning steps. We show that this parameter sharing also acts as a built-in multi-depth measurement instrument that improves update identifiability under fixed compute budgets.
+
+\section*{Discussion}
+
+One-step measurements revealed how the effective gradient weight $b$ varied with answer quality and task context. Two-step measurements separated the weighting function from momentum. A second model used these estimates to compute its own updates as its predictions and gradients evolved. The observer used the starting model and sampled answers, a known learning rate and a specified form of the update.
+
+What an observer can learn depends on the updates and the questions used to read them. A preparation that gave the smallest mean error across sources lost its advantage on one source. At the other extreme, rescaling the value and output weights and compensating in the optimizer can preserve an entire output trajectory (Methods). Such configurations share an observable learning effect. The choice of preparatory examples should therefore reflect the range of updates one expects to measure. Earlier training changed which later updates the model's predictions revealed, even when we held the updates themselves fixed.
+
+\begingroup
+\raggedright
+\bibliography{references}
+\endgroup
+
+\clearpage
+\section*{Methods}
+
+\subsection*{Experimental protocols and information access}
+
+Every experiment follows four stages: (1) \emph{prepare} a receiver checkpoint \(W_Q\) from base weights \(W_0\) using ordinary cross-entropy training on preparatory data \(Q\); (2) \emph{measure and calibrate} diagnostic log-odds readouts \(f_r(W;q)\) across prompts \(q\) and depths \(r\), building a response matrix \(A = JV\) (or finite-difference kernel \(K^{\mathrm{BB}}\)) on a calibrated update subspace; (3) \emph{estimate and identify} latent update coordinates \(\widehat{z}\), credit vectors \(\widehat{\beta}\), propagation masks \(\widehat{m}\), nonlinear control functions \(\widehat{\mathcal{F}}(u)\), or momentum \(\widehat{\lambda}\) strictly from observed output shifts; and (4) \emph{validate} on held-out controls, unseen prompts, fresh batches, or independently evolving trajectories.
+
+Information access is strictly separated across stages (Appendix A1 and A13.2; Supplementary Tables S4 and S11). During \emph{calibration}, the observer accesses \(W_Q\), diagnostic prompts, and either white-box gradients along allowed basis directions (the cross-receiver transfer test, sealed-rule test, depth-budget comparison, joint credit--path test, and autonomous rollout) or a resettable known-update interface for finite-difference kernel estimation (the Qwen2.5-1.5B XOR test and sparse Walsh--Fourier identification). During \emph{inference}, the observer receives diagnostic output shifts \(\Delta f\) and the public inputs for that protocol. In online reinforcement learning these include the sampled answers and task context. The trainer keeps the gradient weights and momentum sealed until scoring. All bases, ridge penalties, Gaussian-process hyperparameters, drift subspaces, and momentum values are frozen before \emph{evaluation}; held-out update labels and ground-truth trajectories never enter fitting or model selection.
+
+\subsection*{Models and preparatory training}
+
+The primary pretrained model was \texttt{Ouro-1.4B} \cite{zhu2025ouro}, loaded in \texttt{float32} with TF32 disabled (\texttt{allow\_tf32=False}) and set to \texttt{eval()} mode during measurement. Unless otherwise stated, trainable parameters were restricted to \texttt{self\_attn.q\_proj.weight}, \texttt{self\_attn.o\_proj.weight}, and \texttt{mlp.down\_proj.weight} in layers 20--23 (12 tensors, 79,691,776 parameters in total). Cross-architecture and black-box extensions used \texttt{Qwen2.5-1.5B} (layers 24 onward active), \texttt{Qwen2.5-7B}, and \texttt{Huginn-0125} (3.5B) \cite{geiping2025huginn}. Small-model confirmations used 4-block recurrent Transformers (\(d_{\mathrm{model}}=64\)) and paired untied 4-layer controls (Supplementary Table S6).
+
+Preparatory training on Ouro-1.4B ran 16 AdamW steps \cite{loshchilov2019adamw} (\(\mathrm{lr}=3\times10^{-5}\), weight decay \(10^{-4}\), gradient clipping \(1.0\), batch size 1, \(R=4\) recurrent passes, supervision on the final pass and final token only) starting from identical base weights. The preparatory loss was two-way cross-entropy normalized strictly over the two logits \([\ell_{\mathrm{Yes}}, \ell_{\mathrm{No}}]\) for leading-space tokens \texttt{" Yes"} and \texttt{" No"}. Balanced neutral supervision used the symmetric loss \(\mathcal{L}_{\mathrm{bal}} = \tfrac{1}{2}[\mathrm{CE}(\ell, 0) + \mathrm{CE}(\ell, 1)]\). Three preparatory recipes were built from 12 ordinary arithmetic items (\texttt{"Check arithmetic: \{a\} + \{b\} = \{ans\}. Is this equation true?"}) and 8 bridge items sharing the prefix \texttt{"Problem: \{a\} + \{b\} = ?\textbackslash nSolution: \{a\}+\{b\}=\{ans\}. Answer: \{ans\}.\textbackslash n"} with suffixes \texttt{"Correct?"} (task), \texttt{"Credit high?"} (relational credit), or \texttt{"Neutral style?"} (neutral):
+\begin{itemize}
+\item \textbf{Task-only baseline:} \(\mathcal{L}_{\mathrm{ord}}(t) + \mathcal{L}_{\mathrm{ord}}(t+5)\).
+\item \textbf{Structured bridge-and-balance preparation:} \(\mathcal{L}_{\mathrm{ord}}(t) + 0.5[\mathcal{L}_{\mathrm{task}} + \mathcal{L}_{\mathrm{hist}}] + 0.3\mathcal{L}_{\mathrm{bal}}(\text{neutral})\), sharing the task correctness label on the relational-credit suffix.
+\item \textbf{Unstructured mixed-pool baseline:} \(\mathcal{L}_{\mathrm{ord}}(t)\) plus one term sampled uniformly per step from \(\{\mathcal{L}_{\mathrm{bal}}(\text{hist}),\; 0.5(\mathcal{L}_{\mathrm{task}}+\mathcal{L}_{\mathrm{hist}}),\; \mathcal{L}_{\mathrm{ord}}(t+3)\}\), with no neutral-suffix term.
+\end{itemize}
+Forward-pass counts and loss weights therefore differed across recipes as part of the preparation intervention (Supplementary Table S1).
+
+\subsection*{Diagnostic measurements and response calibration}
+
+For the Ouro-1.4B diagnostic questions we read two next-token scores at the last prompt position, using the normalized hidden state at recurrent depth $s$ and the corresponding rows of the vocabulary head. Their difference equals a log probability ratio under the full vocabulary distribution because the softmax normalizer cancels.
+\[
+ f_{s,q}(W)=\ell_{\mathrm{Yes},s}(q)-\ell_{\mathrm{No},s}(q)
+      =\log\frac{p_{W,s}(\mathrm{Yes}\mid q)}{p_{W,s}(\mathrm{No}\mid q)},
+ \qquad y_{s,q,t}=f_{s,q}(W_t)-f_{s,q}(W_0).
+\]
+Here $W_0$ is the starting checkpoint of the episode. The Qwen credit experiment below uses sequence log probabilities as its readouts. In the cross-receiver transfer test, sealed-rule test and fixed-answer rollout calibration, six prompts (\texttt{"Problem: a * b = ?\textbackslash nSolution: ...\textbackslash nCredit high?"}) read across \(R = 8\) depths yielded 48 scalar readings per update. Native-generation checks scored full-vocabulary outputs across 40 paired small-model initializations.
+
+To calibrate the white-box response matrix \(A = JV\), an orthonormal parameter basis \(Q_{\mathrm{basis}}\) was constructed by QR decomposition of full-vocabulary \(\log p(\text{" Yes"})\) gradients at \(R = 4\) on fixed task prompts (4 prompts in the cross-receiver transfer test and four-corner control; 4 task plus 8 neutral prompts for a 12-dimensional basis \(Q_{12}\) in the sealed-rule test; and a 16-dimensional basis in the depth-budget comparison). Each row of \(A\) was computed by automatic differentiation of \(f_r(W;q)\) with respect to the trainable parameters and projected onto \(Q_{\mathrm{basis}}\). In the cross-receiver transfer test, each update source \(i\) (task-only, structured, or mixed-pool) defined a common 4-dimensional basis \(Q_{\mathrm{src}}^{(i)}\) and identical displacements, while each receiver \(j\) projected its own Jacobian \(J^{(j)}\) onto that common source basis (\(A_{ij} = J^{(j)} Q_{\mathrm{src}}^{(i)} \in \mathbb{R}^{48\times 4}\)).
+
+In the separate prompt-selection test, 24 candidate multiplication prompts crossed six worked solutions with four question endings. We tested 256 subsets of six prompts at eight depths. For each receiver we selected the subset with the lowest summed squared error in reconstructing 24 known four-dimensional displacements from calibrated log-odds shifts. All receivers were then scored on the same 48 new displacements. A single random subset drawn before selection provided the fixed-budget comparison.
+
+For targeted credit-contrast estimation (Supplementary Note on measurement and identifiability; Supplementary Table S3, Fig. S53), given a calibrated sample-level kernel \(K\) with \(y = \eta Ka + e\) and target contrast \(d = v^\top a\), the minimum-norm reader \(w\) solving \(K^\top w = v\) yields \(\widehat{d} = w^\top y / \eta\) directly.
+
+For the Qwen2.5-1.5B XOR experiment (Fig. 2e; Supplementary Table S4, Fig. S42), active parameters were layers 24 onward. From a pool of \(M = 32\) math items with binary attributes \((\text{out},\text{proc},\text{concise}) \in \{0,1\}^3\), \(N = 16\) sequences were selected greedily by white-box D-optimal design maximizing \(\log\det(K_{\mathrm{norm}}[S,S] + 10^{-4}I)\). Calibration then used a resettable known-update interface without accessing gradients during kernel construction: for each selected item \(j\), the model was reset to \(W_0\), updated by one SGD step (\(\eta_{\mathrm{probe}} = 5\times10^{-6}\)) on \(-\log p(\text{item }j)\), and column \(j\) was recorded as \(K^{\mathrm{BB}}_{:,j} = (\mathbf{l}_{\mathrm{after}} - \mathbf{l}_0) / \eta_{\mathrm{probe}}\) across the 16 sequence log-probabilities (kernel error \(0.574\%\) versus the white-box kernel). After an unknown credit update (\(\eta = 10^{-5}\)), credits were inverted via pseudoinverse (\(\mathrm{rcond} = 10^{-6}\)), \(\widehat{a} = (K^{\mathrm{BB}})^+ \Delta\mathbf{l} / \eta\), and fitted via BIC forward stepwise selection (up to 5 terms, BIC gain \(> 1\)) over the 8-term dictionary \(\{1, o, p, c, op, oc, pc, \bar{o}_{\mathrm{peer}}\}\). Credit estimation \(R^2 = 0.988\) scores \(\widehat{a}\) against true \(a\); rule-fit \(R^2 = 0.994\) scores the sparse regression against \(\widehat{a}\) on those same 16 sequences.
+
+\subsection*{Update estimation and learning-rule identification}
+
+In the cross-receiver transfer test, displacements came from a cubic law in \(u = (x,y)\) with coefficients \(c_0 = x + 0.5x^2 + 0.9xy + 0.35x^3\), \(c_1 = -0.8y + 0.4y^2 - 0.7xy + 0.45x^2y\), \(c_2 = 0.6xy + 0.3xy^2\), and \(c_3 = -0.5x + 0.4y\) evaluated on a \(5\times 5\) calibration grid in \([-0.9, 0.9]^2\) (25 controls) and 12 held-out off-grid controls in \([-0.85, 0.85]^2\) (seed 2026), scaled by \(0.015 / \mathrm{RMS}_{\mathrm{train}}\) (computed on the 25 calibration updates only). Observed finite-displacement responses \(Y_{\mathrm{tr}} \in \mathbb{R}^{25\times 48}\) were fitted via SVD ridge regression \cite{hoerl1970ridge} \(Y_{\mathrm{tr}}^\top \approx A_{\mathrm{rcv}} C \Phi_{\mathrm{tr}}^\top\) using a 10-term cubic Taylor feature basis \(\Phi\) (including the constant feature, without standardization), selecting \(\lambda = \mu \sigma_{\max}(A)^2 \sigma_{\max}(\Phi)^2\) over \(\mu \in \{10^{-8}, 10^{-7}, \dots, 1\}\) by 5-fold cross-validation (seed 42) on response-space squared error.
+
+In the sealed nonlinear-rule test (Supplementary Fig. S33), an independent third-party module (\texttt{sealed\_third\_party\_trainer.py}) generated updates \(\Delta W = -\eta \sum_{i=1}^4 4 f_i(u) a_i(u) g_i\) (\(\eta = 10^{-4}\), gradient norm clipped at 15) from rational, trigonometric, log-cosh, softplus, and \(\tanh\) functions of \(u = (x,y,s,h)\) hidden from the observer. The observer received 48-dimensional finite-displacement responses across 72 calibration controls drawn uniformly from \([-0.95, 0.95]^4\) (seed 20261205) under deterministic largest-remainder counts (\(K = 64\)). Stage 1 inverted each response into 12-dimensional coordinates \(\widehat{Z} \in \mathbb{R}^{72\times 12}\) via ridge regression on \(A_{\mathrm{obs}} \in \mathbb{R}^{48\times 12}\) (\(\lambda = 10^{-3}\operatorname{tr}(A^\top A)/12\)). Stage 2 fitted an RBF Gaussian process \cite{rasmussen2006gp} \(k(u,u') = \exp(-\|u - u'\|^2 / 2\ell^2)\) directly to \(\widehat{Z}\) (unnormalized 4D inputs, unit kernel variance, jitter \(\sigma_n^2 I\)), selecting \((\ell, \sigma_n^2) \in \{0.7, 1.2, 1.8, 2.8, 4.0\} \times \{10^{-6}, 10^{-4}, 10^{-3}, 10^{-2}\}\) by 5-fold cross-validation (seed 42). Held-out evaluation used 24 controls (8 per state \(s \in \{-0.7, 0, +0.7\}\), \((x,y,h) \sim \mathrm{Uniform}[-0.85, 0.85]^3\), seed 202612) scored against exact continuous expectations (\(K = \infty\)).
+
+For two-step whitened compressed sensing over the Walsh--Fourier dictionary (Supplementary Fig. S42), \(M = 20\) items were chosen from a 64-item, 6-attribute binary Walsh--Fourier dictionary \(H_{\mathrm{full}} \in \{\pm 1\}^{64\times 64}\) by minimum mutual coherence over 400 random draws (seed 42). Step 1 whitened shifts via \(\widehat{a} = K^+ \Delta\mathbf{l}\) (\(\mathrm{rcond} = 10^{-6}\) on Qwen/Ouro, \(10^{-7}\) on small models); Step 2 identified sparse 1st- to 4th-order supports on \(H_M\) using BIC orthogonal matching pursuit (\(\max k = 6\)) and FISTA \(\ell_1\) regression (\(\lambda = 0.02\lambda_{\max}\), 1,000 iterations, \(0.15\max\) thresholding, and least-squares refit).
+
+\subsection*{Recurrent cross-depth measurements and joint credit--path inference}
+
+For joint credit--path identification in 4-loop models (Fig. 3b,c; Supplementary Figs. S30 and S45), per-call write matrices \(B_r = G_r H_7\) (7-dimensional Walsh basis \([o,p,c,op,oc,pc,opc]\)) were obtained by telescoping differences of cumulative suffix-backpropagation gradients under identical frozen forward passes: letting \(B^{[r]}\) denote the averaged Walsh-weighted gradient of \(\log p(\text{Yes})\) at the final loop with hidden states detached before call \(r\), we set \(B_1 = B^{[1]} - B^{[2]}\), \(B_2 = B^{[2]} - B^{[3]}\), \(B_3 = B^{[3]} - B^{[4]}\), and \(B_4 = B^{[4]}\). In Ouro-1.4B, active parameters were layer-23 \texttt{q/k/v/o} projections (excluding \texttt{lm\_head}); in small 4-block models, all parameters including \texttt{lm\_head} were active so \(B_4\) included output-head gradients. Stacking \(R = 4\) readout depths across 16 audit prompts formed the full \(64 \times 28\) observation matrix \(\mathcal{M} = J[B_1, B_2, B_3, B_4]\) with \(16\times 7\) blocks \(\mathcal{M}_{sr} = J_s B_r\); full signed \(\mathcal{M}\) entered the solver, while \(4\times 4\) block Frobenius norms were used solely for visualization.
+
+Twenty-seven hidden conditions crossed 9 credit vectors (1st-, 2nd-, and 3rd-order Walsh terms, \((yz - xyz)/\sqrt{2}\), and 5 random unit vectors) with 3 binary suffix masks: \((1,1,1,1)\), \((0,0,1,1)\), and \((0,0,0,1)\) (\(\eta = 10^{-4}\) on Ouro, \(10^{-2}\) on small models). Alternating rank-one least squares minimized \(\|y/\eta - \mathcal{M}(m \otimes \beta)\|_2^2\) from 4 starts \(m_0 \in \{(1,1,1,1), (0,0,1,1), (0,0,0,1), (0.5,0.5,0.5,1)\}\), running 25 iterations per start alternating ridge updates for \(\beta\) and \(m\) (ridge \(10^{-7}\|A\|_F^2\)) with \(\|m\|_2 = 1\) normalization after each iteration. The lowest-residual start was retained, gauge-fixed by \(m_4 > 0\) with \(\widehat{m} = m / m_4\) and \(\widehat{\beta} = \beta m_4\), and matched to the nearest candidate mask by cosine similarity. For new-batch validation, an independent batch of unseen problems yielded \(\mathcal{M}_2\); predicted shifts \(\eta \mathcal{M}_2 (\widehat{m} \otimes \widehat{\beta})\) were scored by \(R^2\) and Pearson \(r\) against the true observed response on the new batch.
+
+Equal-budget comparisons (Fig. 3d; Supplementary Table S5, Fig. S51) defined core-evaluation cost as \(n_{\mathrm{probes}} \times R_{\max}\) (one evaluation equals one recurrent block pass). On Ouro-1.4B, 48-evaluation multi-depth layouts---4 loops across 12 probes (48 scalars), 6 loops across 8 probes (48 scalars), and 8 loops across 6 probes (48 scalars)---were compared against an equal-compute final-depth layout (12 probes at depth 4, 12 scalars, 48 evaluations) and an equal-scalar final-depth layout (48 probes at depth 4, 48 scalars, 192 evaluations) on 12- and 16-dimensional bases.
+
+\subsection*{Nonlinear interactions, finite-update validation and stochastic estimands}
+
+In the sealed nonlinear-rule test, partial derivatives at \(u = (0,0,0,0)\) were estimated by central finite differences with step \(h_{\mathrm{fd}} = 0.12\) (stencils \(\partial_x, \partial_y, \partial_s, \partial_h, \partial_{xy}, \partial_{xh}, \partial_{xs}\)) and scored against \(K = \infty\) truth by direction cosine and relative magnitude error \(|\|\widehat{v}\| - \|v\|| / \|v\|\). Stochastic interval calibration drew 8 fresh \(K = 128\) multinomial realizations at each of the 24 held-out controls across 12 coordinates (2,304 targets; Supplementary Fig. S33). Stochastic-sampling benchmarks evaluated \((K, \mathrm{rep}) \in \{(64,4), (128,1), (128,4), (128,8)\}\) over a \(6\times 6\) grid and 16 held-out off-grid points, separating conditional-expectation estimation (\(R^2 = 0.788\) at \(K = 128, \mathrm{rep} = 4\)) from single-draw variance (\(R^2 = 0.253\)).
+
+Finite four-corner counterfactual validation (Appendix A10.2; Supplementary Figs. S25 and S46a) started from a prepared checkpoint (task-only or structured) advanced by 8 AdamW steps (\(\mathrm{lr} = 2\times 10^{-5}\)) on a fixed sentence to obtain nontrivial optimizer moments \((W_t, m_t, v_t)\). For each corner \((\pm h, \pm h)\) with \(h = 0.6\), weights and full AdamW state dictionaries \((m_t, v_t, \text{step})\) were independently restored before taking one AdamW step (\(\mathrm{lr} = 2\times 10^{-4}\), weight decay 0, no clipping) with either interactive gradients \(g = (1.2x + 0.9xy)g_0 + (-1.0y - 0.7xy)g_1 + 0.6xy\,g_2\) or additive gradients \(g = 1.2x\,g_0 - 1.0y\,g_1\). In the exact-zero negative control, \(U_{++}\) was set to \(U_{\mathrm{add}} = U_{+-} + U_{-+} - U_{--}\) so that \(I_{\mathcal{U}} = 0\) identically. Latent estimates used \(\widehat{I}_{\mathcal{U},z} = A_t^+ I_f\) (\(\mathrm{rcond} = 10^{-2}\)).
+
+\subsection*{Dynamical identification and autonomous rollout}
+
+In the Ouro-1.4B autonomous rollout (Supplementary Figs. 47 and 60), starting from the structured-preparation checkpoint \(W_0\), the hidden trainer evolved via \(m_{t+1} = \lambda m_t + (1 - \lambda) a(u_t) g_{\mathrm{live}}(W_t, u_t)\) and \(W_{t+1} = W_t + \eta m_{t+1}\) with \(\lambda = 0.65\), \(\eta = 1.5\times 10^{-4}\), \(a(x,y) = 0.9x - 0.6y + 0.75xy + 0.3(x^2 - y^2)\), and live gradients \(g_{\mathrm{live}}(W, u) = \nabla_W \sum_{k=1}^4 w_k(u) \log p_W(\text{" Yes"} \mid \text{prompt}_k)\) recomputed at current weights. Identification ran in two frozen stages:
+\begin{enumerate}
+\item \textbf{One-step coefficient projection.} Across 20 controls \(u_i \sim \mathrm{Uniform}[-0.9, 0.9]^2\), unit-step responses \(r_{\mathrm{unit}}(u_i) = [f(W_0 + \varepsilon g_{\mathrm{live}}(W_0, u_i)) - f(W_0)] / \varepsilon\) (\(\varepsilon = 10^{-4}\)) and observed one-step responses \(r_{\mathrm{obs}}(u_i) = f(W_0 + \Delta W_i) - f(W_0)\) (48-dimensional readout) yielded effective step coefficients \(\widehat{s}_{\mathrm{eff}}(u_i) = (r_{\mathrm{unit}}^\top r_{\mathrm{obs}}) / (r_{\mathrm{unit}}^\top r_{\mathrm{unit}} + 10^{-12})\). Ridge regression (\(\alpha = 10^{-5}\)) fitted \(\widehat{s}_{\mathrm{nl}}(u)\) on \([1, x, y, x^2, xy, y^2]\) and \(\widehat{s}_{\mathrm{lin}}(u)\) on \([1, x, y]\).
+\item \textbf{Multi-step momentum selection.} On an 8-step identification trajectory (\(u_t \sim \mathrm{Uniform}[-0.85, 0.85]^2\), initialized at \(W_0, m = 0\)), each candidate \(\lambda \in \{0, 0.25, 0.45, 0.55, 0.65, 0.75, 0.85\}\) was rolled out autonomously using \(\widehat{s}_{\mathrm{nl}}(u)\) and its own live gradients, selecting the grid point minimizing trajectory probe-response MSE (\(\widehat{\lambda} = 0.65\)).
+\end{enumerate}
+
+For autonomous testing, 3 unseen 16-step episodes (seeds \(91000 + \mathrm{ep}\)) each began from \(W_{\mathrm{init}} = W_0 + 10^{-4} g_{\mathrm{live}}(W_0, u_{\mathrm{init}})\) with zero momentum. The true branch and frozen identified branch evolved independently without teacher forcing alongside matched-momentum linear, no-history (\(\lambda = 0\)), and persistence comparators, scored on 6 unseen probes at depth 4 (referenced to \(f(W_0)\)) and projected displacements \((W_t - W_{\mathrm{init}}) Q_0\) at \(t \in \{1, 4, 8, 16\}\).
+
+The small-model rollout confirmation (Supplementary Fig. S50) ran separately across 12 initializations (6 development, 6 confirmation; \(\lambda_{\mathrm{true}} = 0.70\), \(\eta = 0.008\), \(\varepsilon = 10^{-3}\)) with 24 one-step controls (\([-0.95, 0.95]^2\)), an 18-point momentum grid \(\mathrm{linspace}(0, 0.85, 18)\) on a 12-step identification trajectory, and 6 unseen 32-step episodes (perturbed by \(0.002\,g\), horizons \(t \in \{1, 4, 8, 16, 32\}\)), reporting Student-\(t\) 95\% intervals (\(\mathrm{df} = 5\)) and evolved four-corner interaction cosine at \(t = 16\).
+
+\paragraph{Online policy-gradient blind test.} For the REINFORCE update, $g_{t,i}$ was the gradient of the sum of the log probabilities of the two digits sampled for answer $i$. The observer knew the learning rate ($3.5\times10^{-4}$) and the form of the momentum update. The public record included the sampled digits and their sampling probabilities. Six diagnostic prompts at four depths gave 24 log-odds changes per support update. We calibrated the response to each sampled answer's score gradient by central differences. Twenty-four batches, each run for one step from rest, identified the effective weighting function $b=(1-\lambda)a$, which includes the scale on the new gradients. Eight further two-step episodes identified $\lambda$ from the second endpoint. For each preparation, we froze the fitted weighting function and momentum coefficient before testing on new tasks. The sealed function, fitted coefficients, update equations and sampling comparisons are given in the Supplementary Note on online reinforcement learning.
+
+\subsection*{Historical persistence during continued training}
+
+In the Ouro-1.4B 1,024-step continuation study (Fig. 5b; Supplementary Fig. S49), four orthogonal or opposite-sign early credit vectors \(\beta_h \in \mathbb{R}^4\) applied \(\Delta W_0 = -2\times 10^{-4} \sum_k \beta_{h,k} g_k\) (plus a zero-RL control) to the task-only and structured checkpoints, followed by up to 1,024 AdamW continuation steps (\(\mathrm{lr} = 10^{-5}\), weight decay \(10^{-4}\), clip \(1.0\)) cycling through 12 unseen-domain causal-LM sentences, evaluated at \(t \in \{0, 16, 64, 256, 512, 1024\}\). Before RL, a 4-dimensional drift subspace \(U_{\mathrm{ref}}\) was calibrated from 2 independent 24-step continuation runs (\(\mathrm{lr} = 10^{-5}\)) on 4 calibration sentences (snapshots at steps 3, 7, 15, and 23; zero RL information), defining \(P_\perp = I - U_{\mathrm{ref}} U_{\mathrm{ref}}^\top\). The \textbf{paired counterfactual reader} subtracted the contemporaneous zero-RL readout, \(\widehat{z}_{\mathrm{paired}} = A^+[f(W_t) - f(W_t^{\mathrm{ctrl}})]\); the \textbf{frozen single-endpoint reader} subtracted \(f(W_0)\), projected out drift first, and solved \(\widehat{z}_{\mathrm{frozen}} = (P_\perp A)^+[P_\perp(f(W_t) - f(W_0))]\) (\(\mathrm{rcond} = 10^{-2}\)).
+
+In the 6-seed small-model nuisance-projection study (Fig. 5c; Supplementary Figs. S48 and S55), 4 blind credit vectors ran 4 SGD steps (\(\mathrm{lr} = 0.015\)) followed by 64 AdamW steps (\(\mathrm{lr} = 8\times 10^{-4}\)) on an unseen fourth domain. Drift calibration used 3 domains \(\times\) 4 runs \(\times\) 2 snapshots (steps 15 and 39), giving a \(64\times24\) matrix of readout shifts. Its thin singular value decomposition supplies the 24 columns of \(U_N\). For nominal \(k \in \{0, 2, 4, 8, 12, 16, 24, 32\}\), \(k_{\mathrm{eff}} = \min(k, 24)\) singular vectors were projected out via \(P_\perp = I - U_{N,:k_{\mathrm{eff}}} U_{N,:k_{\mathrm{eff}}}^\top\) before solving \(\widehat{\beta} = (P_\perp M_0)^+(P_\perp y)\) (\(\mathrm{rcond} = 10^{-2}\)); nominal \(k = 32\) therefore duplicates \(k_{\mathrm{eff}} = 24\).
+
+\subsection*{Statistical analysis and computational budgets}
+
+Matrix estimation accuracy used \(R^2 = 1 - \|Z - \widehat{Z}\|_F^2 / \|Z - \bar{Z}\|_F^2\) (column-wise mean \(\bar{Z}\) across evaluation rows; denominator stabilized by \(10^{-18}\)). In the cross-receiver transfer test, relative \(L_2\) error is the ratio of mean row norms, \(\bigl(\tfrac{1}{n}\sum_i \|z_i - \widehat{z}_i\|_2\bigr) / \bigl(\tfrac{1}{n}\sum_i \|z_i\|_2\bigr)\). In the autonomous rollout, unseen-probe \(R^2\) pools 3 episodes \(\times\) 6 unseen probes (18 targets per horizon, referenced to \(f(W_0)\)); percentage squared-error reduction on identical targets is \(1 - (1 - R^2_{\mathrm{method}}) / (1 - R^2_{\mathrm{baseline}})\), giving \(1 - (1 - 0.9897) / (1 - (-0.5076)) = 99.3\%\). Independent experimental units are one prepared Ouro-1.4B checkpoint per recipe across 3 update sources (cross-receiver transfer) or 3 unseen episodes (autonomous rollout); 6 independent initializations with Student-\(t\) 95\% confidence intervals in small-model confirmations (32-step rollout, nuisance projection, and joint credit--path identification); 8 initializations in targeted credit-contrast tests; and 40 paired initializations in native-generation checks. The online RL study used one starting checkpoint per preparation. Its three test tasks and two matched sampling streams measure variation conditional on those checkpoints (Supplementary Tables S14--S17). Reported core-evaluation budgets (48 versus 192 evaluations) count inference-time readout passes per unknown update and exclude one-time preparatory calibration (Supplementary Tables S1--S13).
+
+\subsection*{Mechanistic controls, capability benchmarks, logit-lens comparison and blinded post-training}
+
+To decompose estimation error on Ouro-1.4B, we evaluated seven checkpoints---untouched pretrained \(W_0\), task-only, a compute- and loss-weight-matched task-only control (four forward passes per step with loss weights \(1.0 + 0.5 + 0.5 + 0.3 = 2.3\), matching structured preparation), three explicit independent seeds of structured preparation (and three explicit seeds of all prepared recipes in a companion multi-seed control), and mixed-pool---recording full singular-value spectra, condition numbers \(\kappa(A)=\sigma_{\max}/\sigma_{\min}\), finite-displacement nonlinear remainders \(R_{\mathrm{nl}} = Y_{\mathrm{tr}} - Z_{\mathrm{tr}} A^\top\), unregularized OLS estimates, and exact linear-oracle fits (\(Y_{\mathrm{lin}} = Z_{\mathrm{tr}} A^\top\)). Out-of-subspace robustness injected real unseen-domain causal-LM gradients \(w_\perp\) strictly orthogonalized against \(Q_{\mathrm{src}}\) at norm ratios \(\|w_\perp\|/\|Vz\| \in \{0, 0.25, 0.5, 1.0, 2.0\}\). Base capability preservation was measured on 116 zero-shot MMLU test items (\texttt{cais/mmlu}), 59 GSM8K test solutions (\texttt{openai/gsm8k}), and 16 diverse general-domain paragraphs. For non-recurrent intermediate-layer readouts, \texttt{Qwen2.5-7B-Instruct} (28 layers, FP32) applied \texttt{model.model.norm} and \texttt{lm\_head} at depths \(\{7,14,21,28\}\) and \(\{4,7,10,14,17,21,24,28\}\) under both late-layer (layers 24--27) and distributed (layers 6, 13, 20, 27) active scopes. In the separate blind comparison of four post-training algorithms (Extended Data Fig.~5b), Ouro-1.4B ran 32 independent six-step AdamW episodes (\(\mathrm{lr}=3\times10^{-5}\), weight decay \(10^{-4}\), clip \(1.0\), stochastic mini-batches of 3 two-step arithmetic problems with 4 candidate completions each) spanning four algorithms---SFT, DPO (\(\beta=0.2\) against frozen \(\pi_{\mathrm{ref}}\)), GRPO (\(\epsilon=0.2\), \(\beta_{\mathrm{KL}}=0.1\)), and DAPO (\(\epsilon_{\mathrm{low}}=0.2, \epsilon_{\mathrm{high}}=0.28, \beta_{\mathrm{KL}}=0\))---scored strictly by leave-one-out cross-validated regularized linear classification on the 48-dimensional unseen multiplication diagnostic shifts alone.
+
+To stress-test finite-displacement curvature suppression against observation noise and API logit quantization, we swept displacement scales \(\alpha \in \{0.25, 0.5, 1.0, 2.0, 4.0\}\) (\(\times 0.015\) RMS) crossed with additive Gaussian noise \(\sigma_\varepsilon \in \{0, 10^{-4}, 10^{-3}, 5\times 10^{-3}, 10^{-2}, 5\times 10^{-2}\}\) (50 Monte Carlo draws per cell) and FP32/BF16/FP16/2-decimal logit rounding across untouched \(W_0\), task-only, and structured receivers (Extended Data Fig. 5a). To eliminate learning-rate, horizon, and KL confounding in real post-training identification, we further ran a 72-episode-per-arm deconfounded factorial grid crossing SFT, DPO, GRPO, and full DAPO (asymmetric clip-higher \(\epsilon_{\mathrm{low}}=0.2, \epsilon_{\mathrm{high}}=0.28\), dynamic sampling of non-degenerate groups, and token-level loss normalization) at matched \(\beta_{\mathrm{KL}} = 0.05\) across three learning rates \(\{1.5, 3.0, 6.0\}\times 10^{-5}\) and three horizons \(\{4, 6, 8\}\) steps, evaluating frozen nested-CV decoders prospectively on held-out learning rates and horizons using both raw 48-dimensional shifts and scale-normalized 12-dimensional calibrated latent directions \(\widehat{z}/\|\widehat{z}\|_2\) (Extended Data Fig. 5b). Finally, to test out-of-family dynamical recovery and full-weight tracking, we replaced the quadratic rollout rule with \(a_{\mathrm{true}}(x,y) = \tanh(1.1x - 0.7y) + 0.6\sin(xy) + 0.25\cos(1.3x)\) and off-grid momentum \(\lambda_{\mathrm{true}} = 0.62\), fitting a nonparametric RBF Gaussian process from 24 one-step projections and scoring both unseen-probe \(R^2\) and full 79.7M active-parameter error, direction cosine, and orthogonal-to-\(Q_0\) error across three unseen 16-step episodes (Extended Data Fig. 5c,d).
+
+\input{effective_update_controls}
+\subsection*{Data availability}
+
+Supplementary Tables S14--S17 report the online RL results. Per-task records, frozen predictions and the nine full stream-A endpoint displacement arrays are available through the reviewer repository listed below; base pretrained checkpoints (Ouro-1.4B, Qwen2.5-1.5B/7B and Huginn-0125) are publicly available from their respective model releases.
+
+\subsection*{Code availability}
+
+Training, calibration, inversion and scoring code, with the experiment configurations and reproduction instructions, is archived at \url{https://github.com/BaSO6/learning-spectroscopy} (version \texttt{v1.0.0-review}). The authors provide access to the private repository for peer review.
+
+\clearpage
+\section*{Extended Data}
+\renewcommand{\figurename}{Extended Data Fig.}
+\renewcommand{\theHfigure}{ED.\arabic{figure}}
+\setcounter{figure}{0}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_current/ed/ed01_preparation_mechanism.pdf}
+\caption{\textbf{Structured preparation causally reshapes update geometry across models and ablations.} \textbf{a}, Complete 3$\times$3 identical-update cross-receiver matrix on Ouro-1.4B showing held-out projected \(R^2\) and relative \(L_2\) error for every source--receiver pair (structured preparation column highlighted). \textbf{b}, Small-model mechanism ablation comparing task--probe gradient cosine, 16-step continuation drift, and parameter \(R^2\) across preparation recipes, demonstrating that gradient alignment must be paired with balanced neutral anchors to reduce drift. In a companion small-model projection assay the MLP, value and output matrices contributed +0.081, +0.016 and +0.014 nat, respectively (Supplementary Fig.~43). \textbf{c}, Cross-architecture generalization on non-recurrent Qwen2.5-7B across held-out \(R^2\) and first-/second-order derivative cosines. \textbf{d}, Error--accuracy frontier across all nine Ouro-1.4B source--receiver pairs showing that structured preparation gives the smallest spread in recovery scores across the tested sources.}
+\label{fig:ed1}
+\end{figure}
+
+\clearpage
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_current/ed/ed02_nonlinear_symbolic_recovery.pdf}
+\caption{\textbf{Calibrated two-stage inversion recovers nonlinear derivatives, explicit symbolic formulas and targeted contrasts.} \textbf{a}, Direction cosines across all seven partial derivatives on the sealed third-party nonlinear trainer in Ouro-1.4B (structured preparation reduces mixed-derivative magnitude error by 86\%). \textbf{b}, State-stratified held-out \(R^2\) across hidden states \(s \in \{-0.7, 0.0, +0.7\}\) and overall (\(0.827 \to 0.937\)). \textbf{c}, Credit estimation \(R^2\) and symbolic rule-fit \(R^2\) across all four explicit credit rules recovered on Qwen2.5-1.5B via finite-difference output calibration. \textbf{d}, Targeted credit-contrast error across eight small-model initializations comparing random final-depth, random four-depth, and selected four-depth readers (\(-57.1\%\) error).}
+\label{fig:ed2}
+\end{figure}
+
+\clearpage
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_current/ed/ed03_recurrent_depth_efficiency.pdf}
+\caption{\textbf{Shared-weight recurrence multiplies observations per prompt and isolates internal gradient paths.} \textbf{a}, Equal-compute frontier on Ouro-1.4B comparing multi-depth readouts (48 core evaluations) against final-depth readouts (48 and 192 evaluations) across both 12- and 16-dimensional update spans. \textbf{b}, Wall-clock readout latency versus estimation accuracy (12D span), showing 4$\times$ faster readout (0.84\,s versus 3.38\,s) with higher \(R^2\). \textbf{c}, Sorted distribution of fresh-batch prediction \(R^2\) (median 0.9986), credit cosine (mean 0.9958), and path cosine across all 27 hidden credit--path scenarios on Ouro-1.4B. \textbf{d}, Paired truncated-backpropagation interventions across five independent Huginn-0125 (3.5B) initializations (5/5 positive, \(p = 1/32\)).}
+\label{fig:ed3}
+\end{figure}
+
+\clearpage
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_current/ed/ed04_autonomous_dynamics_persistence.pdf}
+\caption{\textbf{Autonomous multi-step weight evolution and 1,024-step continuation boundaries.} \textbf{a}, Ouro-1.4B 16-step zero-teacher-forcing rollout comparing identified nonlinear dynamics with momentum (\(\hat{\lambda}=0.65\); unseen-probe and weight-trajectory \(R^2\)) against matched-momentum linear and no-history comparators. \textbf{b}, Six-seed small-model confirmation extending autonomous rollout to 32 steps with Student-\(t\) 95\% confidence intervals (\(0.9990 \pm 0.0011\) at step 32). \textbf{c}, Ouro-1.4B 1,024-step AdamW continuation tracking early-credit alignment under paired counterfactual and frozen single-endpoint readers. \textbf{d}, Six-seed nuisance-projection rank trade-off across removed drift dimensions \(k = 0\text{--}24\), peaking at \(k = 8\) (AUROC 0.771, credit cosine 0.410).}
+\label{fig:ed4}
+\end{figure}
+
+\clearpage
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{figures_current/ed/ed05_deconfounded_and_phase_diagram.pdf}
+\caption{\textbf{Finite-step noise phase diagram, deconfounded real post-training identification and out-of-family full-parameter rollout.} \textbf{a}, Held-out \(R^2\) across displacement scales \(\alpha \in [0.25, 4.0]\) under FP32, \(\sigma_\varepsilon = 10^{-2}\) additive noise, and BF16 quantization on Ouro-1.4B, showing that structured curvature suppression remains invariant to noise and quantization where baselines collapse. \textbf{b}, Prospective four-way algorithm identification (SFT, DPO, GRPO, and full DAPO at matched \(\beta_{\mathrm{KL}} = 0.05\), 72 episodes per arm) across held-out learning rates, horizons, and high-LR extrapolation using raw shifts and scale-normalized 12D calibrated latent directions. \textbf{c}, Nonparametric RBF-GP autonomous rollout on a strictly non-polynomial law with off-grid momentum (\(\lambda = 0.62\); unseen-probe \(R^2 = 0.9960\) at step 16). \textbf{d}, Full 79.7M active-parameter tracking at step 16 showing \(6.0\%\) full-parameter relative \(L_2\) error, \(8.2\%\) orthogonal-to-\(Q_0\) error, and \(0.9996\) direction cosine (versus \(61.3\%\), \(65.7\%\), and \(0.7151\) linear).}
+\label{fig:ed5}
+\end{figure}
+
+
+\renewcommand{\tablename}{Extended Data Table}
+\renewcommand{\theHtable}{ED.\arabic{table}}
+\setcounter{table}{0}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Complete 3$\times$3 identical-update cross-receiver comparison on Ouro-1.4B.} Identical root-mean-square-matched cubic displacements from each update source are applied to all three prepared receivers (25 calibration and 12 held-out controls per pair).}\label{tab:meth_3x3}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Update source & Prepared receiver & Held-out \(R^2\) & Relative \(L_2\) error & Local \(\sigma_{\min}\) \\
+\midrule
+Task-only & Task-only & 0.6840 & 0.3950 & 33.11 \\
+Task-only & Bridge-and-balance & \textbf{0.9723} & \textbf{0.1157} & 10.14 \\
+Task-only & Mixed-pool & 0.9693 & 0.1160 & 4.25 \\
+\midrule
+Bridge-and-balance & Task-only & 0.9942 & 0.0623 & 31.14 \\
+Bridge-and-balance & Bridge-and-balance & 0.9427 & 0.2076 & 24.91 \\
+Bridge-and-balance & Mixed-pool & 0.6051 & 0.4985 & 4.51 \\
+\midrule
+Mixed-pool & Task-only & 0.9307 & 0.2940 & 36.66 \\
+Mixed-pool & Bridge-and-balance & \textbf{0.9215} & \textbf{0.2479} & 11.31 \\
+Mixed-pool & Mixed-pool & 0.5475 & 0.6260 & 9.97 \\
+\midrule
+Mean across sources & Task-only & 0.8696 & 0.2504 & 33.64 \\
+Mean across sources & Bridge-and-balance & \textbf{0.9455} & \textbf{0.1904} & 15.45 \\
+Mean across sources & Mixed-pool & 0.7073 & 0.4135 & 6.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Explicit symbolic credit rules identified on Qwen2.5-1.5B via finite-difference output calibration.} Sixteen D-optimal sequences selected from 32 items (finite-difference kernel error \(0.574\%\)); all retained stepwise terms are shown for outcome (\(o\)), process (\(p\)), conciseness (\(c\)), and peer mean (\(\bar{o}_{\mathrm{peer}}\)).}\label{tab:meth_symbolic}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.47\textwidth}cc@{}}
+\toprule
+Hidden credit rule & Identified symbolic formula & Credit \(R^2\) & Fit \(R^2\) \\
+\midrule
+Outcome only & \(+0.998o - 0.437\) & 0.9970 & 0.9970 \\
+Outcome and process & \(+0.702o + 0.296p - 0.381\) & 0.9982 & 0.9983 \\
+Group-relative & \(+1.390o - 2.040\bar{o}_{\mathrm{peer}} + 1.694op - 1.566pc + 0.373\) & 0.9967 & 0.9136 \\
+Outcome--conciseness XOR & \(-4.039oc + 2.100c + 1.937o - 0.989 - 0.198pc\) & 0.9884 & 0.9939 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Equal-budget multi-depth versus final-depth readouts on Ouro-1.4B.} Core evaluations equal \(\text{prompts} \times R_{\max}\); wall-clock readout time is reported for the 12-dimensional span.}\label{tab:meth_budget}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Span & Readout layout & Scalars & Evals & Time (s) & Update \(R^2\) & Probe \(R^2\) \\
+\midrule
+12D & Final depth \(\times 48\) probes & 48 & 192 & 3.383 & 0.9177 & 0.9817 \\
+12D & 2 depths \(\times 24\) probes & 48 & 96 & 1.684 & 0.8823 & 0.9827 \\
+12D & 4 depths \(\times 12\) probes & 48 & 48 & 0.847 & 0.9296 & 0.9820 \\
+12D & 6 depths \(\times 8\) probes & 48 & 48 & 0.843 & 0.9345 & 0.9811 \\
+12D & 8 depths \(\times 6\) probes & 48 & 48 & 0.836 & \textbf{0.9493} & 0.9813 \\
+12D & Final depth \(\times 12\) probes & 12 & 48 & 0.842 & 0.7818 & 0.9794 \\
+\midrule
+16D & Final depth \(\times 48\) probes & 48 & 192 & --- & 0.8268 & 0.9812 \\
+16D & 4 depths \(\times 12\) probes & 48 & 48 & --- & 0.8096 & 0.9816 \\
+16D & 6 depths \(\times 8\) probes & 48 & 48 & --- & 0.8938 & 0.9812 \\
+16D & 8 depths \(\times 6\) probes & 48 & 48 & --- & \textbf{0.9000} & 0.9806 \\
+16D & Final depth \(\times 12\) probes & 12 & 48 & --- & 0.2941 & 0.9783 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Calibration accuracy, finite-step curvature and perturbation controls in Ouro-1.4B.}}\label{tab:meth_controls}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.44\textwidth}@{}}
+\toprule
+Control / validation & Condition & Key quantitative result \\
+\midrule
+Mechanistic decomposition (Ouro-1.4B, task-only src) & Task-only vs Structured (3 seeds) & \(\kappa\): \(10.28 \to 4.27\text{--}5.80\); \(\|R_{\mathrm{nl}}\|_F\): \(5.094 \to 0.148\text{--}0.252\) (\(-20\text{--}34\times\)); \(\|R_{\mathrm{nl}}\|_F/\sigma_{\min}\): \(0.1538 \to 0.0181\text{--}0.0248\); linear oracle \(R^2 = 1.000\) \\
+Untouched \& compute-matched controls (Ouro-1.4B) & \(W_0\) / Task-only (4-fwd, wt 2.3) / Structured (3 seeds) & Task-only src \(R^2\): \(0.742\) / \(0.760\) / \(0.978 \pm 0.004\); 3-source mean \(R^2\): \(0.876\) / \(0.803 \pm 0.043\) / \(0.921 \pm 0.033\) (rel.\ \(L_2\) \(19.9 \pm 1.9\%\)) \\
+Out-of-subspace perturbation \(w_\perp\) (Ouro-1.4B) & \(\|w_\perp\|/\|Vz\| = 0.5 / 1.0 / 2.0\) (unseen-domain grads) & Structured \(R^2\): \(0.924 / 0.902 / 0.808\) versus task-only \(0.660 / 0.617 / 0.572\) \\
+Curvature vs noise \& BF16 phase diagram (Ouro-1.4B) & \(\alpha \in [0.25, 4.0]\), \(\sigma_\varepsilon \le 10^{-2}\), BF16 & Structured \(R^2\): \(0.745 / 0.699 / 0.546\) at \(\alpha=1/2/4\) (BF16 \(0.749\), \(\sigma_\varepsilon{=}10^{-2}\) \(0.743\)) vs task-only \(0.372 / -0.499 / -0.464\) and \(W_0\) \(-4.48 / -11.63 / -13.01\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Capability, architecture and subsequent training controls.}}\label{tab:cross_controls}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.44\textwidth}@{}}
+\toprule
+Control / validation & Condition & Key quantitative result \\
+\midrule
+Capability preservation (Ouro-1.4B, 16 prep steps) & Untouched \(W_0\) vs Structured & MMLU (116): \(69.0\%\) vs \(68.1\%\) (NLL \(0.903 \to 0.879\)); GSM8K (59) PPL: \(2.29\) vs \(2.32\); general PPL: \(6.09\) vs \(5.99\text{--}6.03\) \\
+Non-recurrent logit-lens (Qwen2.5-7B, 28 layers) & Late layers (L24--27) vs Distributed (L6,13,20,27) & Late layers: L7/14/21 norm \(0.000\), \(4\times 12\) \(R^2=0.413\) (zero gain), \(8\times 6\) collapses (\(\mathrm{rank}=6, R^2=0.323\)); Distributed: upper triangle \(s<r\) strictly \(0.000\), lower-triangle \(8\times 6\) \(R^2=0.940\) \\
+Blinded real post-training (Ouro-1.4B, 6-step AdamW) & SFT / DPO / GRPO / DAPO (32 episodes, LOOCV) & Structured: \(\mathbf{96.9\%}\) (31/32, F1 \(0.969\), AUROC \(0.995\)) vs untouched \(W_0\) (\(90.6\%\), AUROC \(0.987\)) and task-only (\(81.2\%\), AUROC \(0.954\)) \\
+Deconfounded real RL (Ouro-1.4B, 72 ep/arm, matched KL) & Held-out LR / Step / Extrap-LR (12D latent dir.\ \& raw) & Structured: \(\mathbf{100.0\%}\) raw / \(\mathbf{95.8\%}\) 12D latent (AUC \(0.984\)) on HO-LR, \(87.5\%\) HO-Step, \(70.8\%\) Extrap-LR vs \(W_0\) \(79.2\% / 75.0\% / 54.2\%\) and task-only \(66.7\% / 66.7\% / 58.3\%\) \\
+Out-of-family non-polynomial rollout (Ouro-1.4B, \(t=16\)) & Nonparametric RBF-GP, off-grid \(\lambda=0.62\), full 79.7M params & Probe \(R^2 = \mathbf{0.9960}\) (vs \(0.9074\) lin.); full-param cos \(\mathbf{0.9996}\), rel.\ \(L_2\) \(\mathbf{6.0\%}\) (vs \(61.3\%\) lin.); orth-\(Q_0\) \(L_2\) \(\mathbf{8.2\%}\) (vs \(65.7\%\) lin.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

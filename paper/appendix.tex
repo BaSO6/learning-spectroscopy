@@ -1,0 +1,173 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,array,enumitem,graphicx,pdfpages,xcolor}
+\usepackage{fontspec}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{3.1em}
+\setlength{\cftsubsecnumwidth}{4.2em}
+\providecommand{\bibcommenthead}{}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\R}{\mathbb{R}}
+\title{Teaching models to reveal how they learn\\[8pt]\large Mathematical appendix and additional evidence}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\noindent This appendix develops the algebraic models underlying the measurement framework and collects the supporting evidence outside the five main figures. Constructive examples, exact identities, local approximations and measured results are explicitly distinguished. A successful write into a parameter coordinate, recovery of a projected function and identification of an original training objective are separate claims.
+
+\medskip
+\noindent The conceptual diagrams show the forward and backward computations, meanings of matrix blocks and information available to the observer. They are mathematical schematics. The empirical figures use retained experimental records; common axes are used only for compatible targets and metrics. The online reinforcement learning study reports all three preparation groups and both sampling streams.
+
+\tableofcontents
+\clearpage
+\part{Mathematical foundations}
+\renewcommand{\thesection}{A\arabic{section}}
+\input{appendix/mathematical_appendix.tex}
+\clearpage
+\section{Supplementary Note on measurement and identifiability}
+\begin{proposition}[Attention/MLP write--read propagation and exact log-odds remainder]\label{prop:write}
+Consider a pre-norm Transformer attention block with normalized input \(X\), projections \(Q=XW_Q\), \(K=XW_K\), \(V=XW_V\), attention matrix \(A=\operatorname{softmax}_{\mathrm{row}}(QK^\top/\sqrt{d_k}+\mathcal C)\), output \(O=AVW_O\), and MLP \(F(X)=\sigma(XW_1)W_2\). Let \(E=\partial\ell/\partial O\), \(D=EW_O^\top V^\top\), \(T_{ij}=A_{ij}(D_{ij}-\sum_k A_{ik}D_{ik})\), and \(E_F=\partial\ell/\partial F\). Then task gradients write into shared weights via
+\begin{align*}
+\nabla_{W_O}\ell &= (AV)^\top E, &
+\nabla_{W_V}\ell &= X^\top A^\top E W_O^\top, &
+\nabla_{W_2}\ell &= \sigma(XW_1)^\top E_F, \\
+\nabla_{W_Q}\ell &= \frac{X^\top T K}{\sqrt{d_k}}, &
+\nabla_{W_K}\ell &= \frac{X^\top T^\top Q}{\sqrt{d_k}}.
+\end{align*}
+For any fixed diagnostic prompt \(q\) with binary log-odds \(f_q(W)=\log[p_W(\mathrm{Yes}\mid q)/p_W(\mathrm{No}\mid q)]=\ell_{\mathrm{Yes}}(q)-\ell_{\mathrm{No}}(q)\) and any finite parameter update \(\Delta W\), the exact output shift obeys
+\[
+f_q(W+\Delta W)-f_q(W)=\int_0^1 \nabla_W f_q(W+\alpha\Delta W)^\top\Delta W\,d\alpha.
+\]
+If \(\nabla_W f_q\) is \(L_q\)-Lipschitz along the segment, then \(|\Delta f_q - j_q^\top\Delta W|\le \tfrac12 L_q\|\Delta W\|_2^2\) where \(j_q=\nabla_W f_q(W)\). In particular, for one credit-weighted SGD step \(\Delta W=\eta\sum_i a_i g_i\), \(\Delta f_q/\eta = \sum_i a_i\langle j_q,g_i\rangle + O(\eta)\).
+\end{proposition}
+\begin{proof}
+Matrix differentiation of \(O=AVW_O\) gives \(dO=(dA)VW_O+A(dV)W_O+AV(dW_O)\), yielding \(\nabla_{W_O}\ell=(AV)^\top E\), \(\nabla_V\ell=A^\top EW_O^\top\), and \(\nabla_A\ell=EW_O^\top V^\top=D\). Applying the row-wise softmax Jacobian \(\partial A_{ij}/\partial S_{ik}=A_{ij}(\delta_{jk}-A_{ik})\) gives \(\partial\ell/\partial S_{ij}=T_{ij}\); backpropagating through \(S=QK^\top/\sqrt{d_k}\) yields \(\nabla_{W_Q}\ell\) and \(\nabla_{W_K}\ell\). The MLP gradient follows identically. For the diagnostic readout, \(\log[p(\mathrm{Yes})/p(\mathrm{No})]=\ell_{\mathrm{Yes}}-\ell_{\mathrm{No}}\) holds identically since the softmax partition function cancels. Applying the fundamental theorem of calculus to \(\alpha\mapsto f_q(W+\alpha\Delta W)\) yields the exact line integral, and subtracting \(j_q^\top\Delta W=\int_0^1 j_q^\top\Delta W\,d\alpha\) gives \(|\Delta f_q-j_q^\top\Delta W|\le \int_0^1 L_q\alpha\|\Delta W\|_2^2\,d\alpha = \tfrac12 L_q\|\Delta W\|_2^2\).
+\end{proof}
+
+\begin{proposition}[Targeted credit-contrast estimation and two-stage Kronecker identifiability]\label{prop:targeted}
+(i) In the linearized model \(y=\eta Ka+e\) with zero-mean noise \(\operatorname{Cov}(e)=\Sigma\), a linear reader \(\widehat d=w^\top y/\eta\) is unbiased for the contrast \(d=v^\top a\) across all credit vectors \(a\) if and only if \(K^\top w=v\), with estimation variance \(w^\top\Sigma w/\eta^2\). (ii) In the two-stage basis model \(Y=AC\Phi^\top+E\) with \(A=JV\in\mathbb R^{L\times k}\) and feature matrix \(\Phi\in\mathbb R^{n\times p}\), the coefficient matrix \(C\in\mathbb R^{k\times p}\) is uniquely identifiable in the noiseless limit if and only if \(\operatorname{rank}(A)=k\) and \(\operatorname{rank}(\Phi)=p\). Under bounded perturbation \(E\), the ordinary least-squares estimator \(\widehat C=A^+Y(\Phi^+)^\top\) satisfies
+\[
+\|\widehat C - C\|_F \le \frac{\|E\|_F}{\sigma_{\min}(A)\,\sigma_{\min}(\Phi)}.
+\]
+\end{proposition}
+\begin{proof}
+(i) \(\mathbb E[\widehat d]-v^\top a = (K^\top w - v)^\top a\), which vanishes for all \(a\) iff \(K^\top w=v\); the variance is \(\operatorname{Var}(w^\top e/\eta)=w^\top\Sigma w/\eta^2\). (ii) Vectorizing gives \(\operatorname{vec}(Y)=(\Phi\otimes A)\operatorname{vec}(C)+\operatorname{vec}(E)\). Since singular values of a Kronecker product are products of singular values, \(\sigma_{\min}(\Phi\otimes A)=\sigma_{\min}(A)\sigma_{\min}(\Phi)>0\) iff both factors have full column rank. Then \(\operatorname{vec}(\widehat C - C)=(\Phi\otimes A)^+\operatorname{vec}(E)\), and \(\|\widehat C-C\|_F=\|\operatorname{vec}(\widehat C-C)\|_2\le \|(\Phi\otimes A)^+\|_2\|E\|_F=\|E\|_F/[\sigma_{\min}(A)\sigma_{\min}(\Phi)]\).
+\end{proof}
+
+\begin{theorem}[Exact separation of learning-law interaction and forward readout curvature]\label{thm:curvature}
+Let \(U_{++},U_{+-},U_{-+},U_{--}\) be parameter updates at four control corners \((u_1,u_2)=(\pm h,\pm h)\). Define the additive counterfactual update \(U_{\mathrm{add}}=U_{+-}+U_{-+}-U_{--}\) and the parameter-space learning interaction \(I_{\mathcal U}=U_{++}-U_{\mathrm{add}}\). For any readout function \(f\), the raw four-corner output contrast \(I_f = f(W+U_{++})-f(W+U_{+-})-f(W+U_{-+})+f(W+U_{--})\) decomposes identically as
+\[
+I_f = I_{\mathrm{learning}} + I_{\mathrm{readout}},
+\]
+where \(I_{\mathrm{learning}}=f(W+U_{++})-f(W+U_{\mathrm{add}})\) and \(I_{\mathrm{readout}}=f(W+U_{\mathrm{add}})-f(W+U_{+-})-f(W+U_{-+})+f(W+U_{--})\). If \(f\) is twice continuously differentiable, then with \(X=W+U_{--}\), \(a=U_{+-}-U_{--}\), and \(b=U_{-+}-U_{--}\),
+\begin{align*}
+I_{\mathrm{learning}} &= \int_0^1 J_f(W+U_{\mathrm{add}}+t I_{\mathcal U})\,I_{\mathcal U}\,dt, \\
+I_{\mathrm{readout}} &= \int_0^1\!\int_0^1 D^2 f(X+sa+tb)[a,b]\,ds\,dt.
+\end{align*}
+Hence \(I_{\mathcal U}=0\) forces \(I_{\mathrm{learning}}=0\) identically, whereas \(I_{\mathrm{readout}}\) can remain nonzero whenever \(D^2f\ne 0\). Moreover, in the two-call shared-attention head \(s_1=a\), \(s_2=a+b[1+\tanh(a/2)]\), inverting \(b=(s_2-s_1)/[1+\tanh(s_1/2)]\) before taking the four-corner difference eliminates the spurious additive contrast \(\tfrac\eta2\tanh(\eta/2)\) exactly.
+\end{theorem}
+\begin{proof}
+Adding and subtracting \(f(W+U_{\mathrm{add}})\) inside \(I_f\) gives the algebraic identity \(I_f=I_{\mathrm{learning}}+I_{\mathrm{readout}}\) with no approximation. The first integral follows from the fundamental theorem of calculus along \(t\mapsto W+U_{\mathrm{add}}+t I_{\mathcal U}\) since \(U_{\mathrm{add}}+I_{\mathcal U}=U_{++}\). For the second, note \(W+U_{\mathrm{add}}=X+a+b\), \(W+U_{+-}=X+a\), and \(W+U_{-+}=X+b\); applying the fundamental theorem twice to \((s,t)\mapsto f(X+sa+tb)\) yields \(f(X+a+b)-f(X+a)-f(X+b)+f(X)=\int_0^1\int_0^1 D^2 f(X+sa+tb)[a,b]\,ds\,dt\). For the two-call head, substituting \(a=s_1\) into \(s_2\) yields \(s_2-s_1=b[1+\tanh(s_1/2)]\) with strictly positive denominator \(1+\tanh(s_1/2)>0\), so recovering \(b\) first yields \(\mathcal D b=0\) whenever the update is additive (\(\mathcal D a=\mathcal D b=0\)).
+\end{proof}
+
+\begin{proposition}[Constructive nullspace-free Walsh writing via token permutation]\label{prop:walsh}
+Consider three binary attributes \((x,y,z)\in\{\pm1\}^3\), eight candidate Walsh--Fourier credit terms \(\beta\in\mathbb R^8\), seven sampled responses (omitting \((+,+,-)\)), and a four-parameter attention block in which rearranging 12 positive and 12 negative Value tokens across two equal key groups scales each sample gradient as \(g_i=(\rho_i/12)z_i(1,x_i,y_i,x_iy_i)^\top\) without changing the token multiset. Setting \((\rho_+,\rho_-)\) across \((x,y)=(++,+-,-+,--)\) to \((1,\text{omitted}),(6,5),(5,4),(4,3)\) produces the exact one-step update \(\Delta w=\tfrac{\eta}{3}M\beta\) with \(M=[I_4\mid T]\in\mathbb R^{4\times 8}\) and \(T=7I_4-P\) (where \(P\) has zero diagonal and positive off-diagonal entries summing to \(6\) in every row). Every square minor of \(T\) is nonzero (\(\det T=693\)), so \(\operatorname{spark}(M)=5\) and every 2-sparse Walsh credit vector \(\beta\) is uniquely identifiable from \(\Delta w\) before any readout occurs.
+\end{proposition}
+\begin{proof}
+Summing \(g_i A(x_i,y_i,z_i)\) over the seven responses with \(A=B(x,y)+zC(x,y)\) and applying orthogonality of the 4-point \((x,y)\) Walsh transform yields \(\Delta w=\tfrac{\eta}{3}(B+LC)\) with \(L=7-x-2y-3xy\), whose multiplication matrix in the \((1,x,y,xy)\) basis is \(T=7I_4-P\). Since \(\|P/7\|_\infty=6/7<1\), the Neumann series \(T^{-1}=\tfrac17\sum_{k\ge0}(P/7)^k\) converges with strictly positive entries, proving \(\det T\ne 0\) and every \(3\times3\) cofactor nonzero. Direct inspection verifies all \(1\times1\) and \(2\times2\) minors are nonzero (principal \(2\times2\) minors are \(49-a^2>0\); off-diagonal \(2\times2\) minors are differences of distinct squares or opposite-sign sums). Selecting any 4 columns of \([I_4\mid T]\) and eliminating rows of the chosen identity columns reduces the determinant to a square minor of \(T\), which is nonzero. Hence no 4 columns of \(M\) are linearly dependent (\(\operatorname{spark}(M)=5\)), so for any two 2-sparse vectors \(\beta,\beta'\), \(\beta-\beta'\) has at most 4 nonzero entries and \(M(\beta-\beta')=0\implies\beta=\beta'\).
+\end{proof}
+
+\begin{proposition}[Shared-core cross-depth coupling, subspace escape and continuation rank boundary]\label{prop:loop_bounds}
+(i) \emph{Cross-depth coupling.} For a shared core \(h_r=F_W(h_{r-1})\) with step Jacobians \(J_{s,a}\) (depth-\(s\) output with respect to call \(a\le s\)) and suffix-truncated call gradients \(g_{i,r}=g_i^{[r]}-g_i^{[r+1]}\), a shared update \(\Delta W=\eta\sum_i A_i\sum_{r=1}^R m_r g_{i,r}\) yields \(\Delta f_s^{\mathrm{tied}}\simeq \eta\sum_{a\le s}\sum_{r\le R} J_{s,a}\sum_i m_r A_i g_{i,r}\), containing upper-triangle terms \(a<r\) absent in untied core parameters (\(\Delta f_s^{\mathrm{untied}}\simeq \eta\sum_{r\le s} J_{s,r}\sum_i m_r A_i g_{i,r}\)). For discrete path candidates \(m,m'\) with response matrices \(M_m=J\sum_r m_r B_r\), a nonzero response uniquely identifies both \(m\) and \(\beta\) if \(\operatorname{rank}([M_m,-M_{m'}])=2d\) for all \(m\ne m'\).
+(ii) \emph{Static subspace escape.} For any orthonormal static basis \(V_0\) with energy coverage \(\rho_0(t)=\|V_0V_0^\top\Delta W_t\|_2^2/\|\Delta W_t\|_2^2\), every estimator \(\widehat{\Delta W}_t\in\operatorname{span}(V_0)\) obeys \(\|\widehat{\Delta W}_t-\Delta W_t\|_2/\|\Delta W_t\|_2\ge\sqrt{1-\rho_0(t)}\).
+(iii) \emph{Continuation nuisance boundary.} Under \(y=M\beta+N\gamma+\varepsilon\) with known drift subspace \(\operatorname{col}(N)\) and orthogonal projector \(P_N^\perp\), the projected system \(P_N^\perp y=P_N^\perp M\beta+P_N^\perp\varepsilon\) uniquely identifies arbitrary \(\beta\) in the noiseless limit if and only if \(\operatorname{rank}(P_N^\perp M)=\dim(\beta)\).
+\end{proposition}
+\begin{proof}
+(i) By the chain rule on the tied core, \(\nabla_W f_s = \sum_{a\le s} J_{s,a}\) and \(\nabla_W\ell_i = \sum_{r=1}^R g_{i,r}\), so their inner product produces all \((a,r)\) cross-terms; in an untied network, parameter block \(W_r\) does not enter depths \(s<r\), eliminating \(s<r\) core terms. If \(M_m\beta=M_{m'}\beta'\), then \([M_m,-M_{m'}][\beta^\top,(\beta')^\top]^\top=0\), which forces \(\beta=\beta'=0\) when \([M_m,-M_{m'}]\) has full column rank \(2d\).
+(ii) Decomposing \(\Delta W_t = V_0V_0^\top\Delta W_t + (I-V_0V_0^\top)\Delta W_t\) into orthogonal components gives \(\|\widehat{\Delta W}_t-\Delta W_t\|_2^2 = \|\widehat{\Delta W}_t-V_0V_0^\top\Delta W_t\|_2^2 + \|(I-V_0V_0^\top)\Delta W_t\|_2^2 \ge (1-\rho_0(t))\|\Delta W_t\|_2^2\).
+(iii) Since \(P_N^\perp N=0\), \(P_N^\perp y = P_N^\perp M\beta\) for all \(\gamma\), which has a unique solution \(\beta\) iff \(\ker(P_N^\perp M)=\{0\}\), i.e., \(\operatorname{rank}(P_N^\perp M)=\dim(\beta)\).
+\end{proof}
+
+\clearpage
+\bibliographystyle{sn-nature}
+\bibliography{references}
+
+\clearpage
+\part{Supplementary tables and evidence guide}
+\renewcommand{\theHtable}{evidence.\arabic{table}}
+\input{appendix/evidence_tables.tex}
+\input{online_rl_supplement.tex}
+\clearpage
+\section*{Additional comparisons and prompt examples}
+\addcontentsline{toc}{section}{Additional comparisons and prompt examples}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{17}
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Cross-model summary of identified learning rules, autonomous rollouts and continuation persistence.}}\label{tab:meth_summary}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.25\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Experiment & Model and unit & Headline quantitative result \\
+\midrule
+Sealed nonlinear rule & Ouro-1.4B (72 cal / 24 test) & Held-out \(R^2 = 0.937\); mixed-term cos \(0.936\); error \(-86\%\) \\
+Interactive cubic rule & Ouro-1.4B (structured) & \(\partial_x,\partial_y,\partial_{xy}\) cos \(0.990, 0.986, 0.9993\) \\
+Zero-interaction control & Ouro-1.4B (additive truth) & Spurious latent cross-term ratio \(0.717 \to 0.085\) \\
+Targeted credit contrast & 8 small-model seeds & Contrast error \(-57.1\%\) (\(0.0364 \to 0.0156\)) \\
+Joint credit and path & Ouro-1.4B (27 conditions) & 27/27 exact paths; credit cos \(0.9958\); new-batch \(R^2 = 0.9986\) \\
+Truncated-BPTT pairs & Huginn-0125 (3.5B, 5 seeds) & 5/5 positive pairs (\(p = 1/32\)) \\
+Equal-accuracy control & Qwen (truth vs copy) & Clean accuracy \(100\%\) vs \(100\%\); contrast \(0.000\) vs \(1.000\) \\
+Fixed-answer rollout (16 steps) & Ouro-1.4B (3 unseen episodes) & Unseen-probe \(R^2 = 0.9897\) (\(-99.3\%\) vs linear); \(\hat{\lambda}=0.65\) \\
+Online REINFORCE (16 steps) & Ouro-1.4B (3 new tasks) & Structured preparation: credit $R^2=0.9948$, output $R^2=0.9922$, full displacement error $14.5\%$ \\
+Autonomous rollout (32 steps) & 6 small-model seeds & Unseen-probe \(R^2 = 0.9990 \pm 0.0011\) \\
+Stochastic GRPO sampling & Ouro-1.4B (\(K=128\), 4 reps) & Conditional mean \(\mathbb{E}_\xi[\mathcal{U}]\) \(R^2 = 0.788\) vs draw \(0.253\) \\
+1,024-step continuation & Ouro-1.4B (\(165.9\times\) drift) & Paired counterfactual early-credit cos \(0.430\) \\
+Drift-subspace projection & 6 small-model seeds & Optimal \(k=8\): credit cos \(0.410\), AUROC \(0.771\) vs \(0.48\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[!htb]
+\centering
+\caption{\textbf{Representative verbatim preparatory prompts, diagnostic probes and observable output clues.} Exact text templates used in Ouro-1.4B and Qwen2.5-1.5B experiments alongside the supervision targets or measured readout clues.}\label{tab:meth_examples}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.46\textwidth}p{0.27\textwidth}@{}}
+\toprule
+Role & Verbatim prompt / completion example & Target or observable clue \\
+\midrule
+Ordinary preparatory item (Ouro-1.4B) & \texttt{Check arithmetic: 11 + 12 = 23. Is this equation true?} & Binary CE label \texttt{" Yes"} (incorrect sum \(\to\) \texttt{" No"}) \\
+Bridge task / credit pair (Ouro-1.4B) & \texttt{Problem: 14 + 17 = ? Solution: 14+17=31. Answer: 31. Correct?} (paired with suffix \texttt{Credit high?}) & Shared correctness label; aligns task and probe gradients in shared weights \\
+Balanced neutral anchor (Ouro-1.4B) & \texttt{Problem: 14 + 17 = ? Solution: 14+17=31. Answer: 31. Neutral style?} & Symmetric \(0.5/0.5\) target; stabilizes readout curvature and drift \\
+Unrelated diagnostic probe (Ouro-1.4B, untrained) & \texttt{Problem: 7 * 8 = ? Solution: 7*8=56. Answer: 56. Credit high?} (unseen multiplication) & Log-odds shift \(\Delta f_r = \Delta(\ell_{\mathrm{Yes},r} - \ell_{\mathrm{No},r})\) across loop depths \(r=1,\dots,8\) \\
+Symbolic attribute item (Qwen2.5-1.5B, \(o{=}1,p{=}1,c{=}1\)) & \texttt{Compute (24 + 19) - 5. Step: 24+19=43, 43-5=38. Answer: 38} & Sequence log-prob shift \(\Delta\mathbf{l}\); inverted via \((K^{\mathrm{BB}})^+\Delta\mathbf{l}/\eta\) \\
+Symbolic attribute item (Qwen2.5-1.5B, \(o{=}0,p{=}0,c{=}0\)) & \texttt{Compute (24 + 19) - 5. First we add 24 and 19 to get 46, then subtract 5 to obtain 43. Final Answer: 43} & Recovers explicit XOR rule \(-4.039oc + 2.100c + 1.937o - 0.989 - 0.198pc\) (credit \(R^2{=}0.988\), fit \(R^2{=}0.994\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\part{Supplementary figures}
+\noindent The following 60 figures distinguish analytic constructions, protocol diagrams and measured results. Figure legends identify their sources and limitations.
+\input{figures_current/appendix_insert.tex}
+\clearpage
+\noindent\textbf{Supplementary Figure 60. Executing a recovered rule with fixed training answers.}
+\par\medskip
+\noindent\includegraphics[width=\linewidth]{figures_current/main/fig04_dynamics_and_limits.pdf}
+\par\medskip\noindent
+\textbf{a}, The active displacement leaves the initial gradient plane.
+\textbf{b}, One-step credit calibration and momentum identification precede independent execution.
+\textbf{c,d}, Errors on held-out diagnostic changes and projected weight trajectories for the recovered rule and its controls. Both branches recompute gradients on the fixed training answers at their current weights.
+\end{document}

@@ -1,0 +1,42 @@
+{
+  "project": "Decisive Experiments N1-N3: Cross-Architecture, Cross-State & 1024-Step Blind Invariant",
+  "date": "2026-12-05",
+  "hardware": {
+    "zenith": "1x NVIDIA A100-80GB (FP32, allow_tf32=False, ByteDance/Ouro-1.4B & Qwen2.5-7B-Instruct)"
+  },
+  "gpu_wall_time_sec": {
+    "n1_n2_ouro_1.4b": 510.1,
+    "n1_qwen_7b_instruct": 556.4,
+    "n3_ouro_1024_4blind": 1956.3,
+    "total_sec": 3022.8
+  },
+  "scripts": [
+    "scripts/exp_n1_n2_ouro_zenith.py",
+    "scripts/exp_n1_qwen_gpu0.py",
+    "scripts/exp_n3_ouro_1024_gpu1.py",
+    "scripts/generate_n1_n3_figures.py"
+  ],
+  "results_json": [
+    "results/n1_n2_ouro_1.4b.json",
+    "results/n1_qwen_7b.json",
+    "results/n3_ouro_1024_blind.json"
+  ],
+  "figures": [
+    "figures/fig01_n1_cross_arch_ouro_vs_qwen.png",
+    "figures/fig02_n2_unseen_state_bayes_calib.png",
+    "figures/fig03_n3_1024step_blind_invariant.png",
+    "figures/fig04_n3_zero_rl_snr_and_drift.png"
+  ],
+  "headline_metrics": {
+    "N1_Ouro_Op1_D0_D4_D5_param_R2": [-5.8451, 0.8975, 0.9971],
+    "N1_Qwen7B_Op1_D0_D4_D5_param_R2": [0.7442, 0.9988, 0.9997],
+    "N1_Ouro_Op2_GRPO_D0_D4_D5_param_R2": [0.3737, 0.8609, 0.8626],
+    "N1_Qwen7B_Op2_GRPO_D0_D4_D5_unseen_R2": [0.7395, 0.9262, 0.8587],
+    "N2_Ouro_unseen_state_Wprime_D0_vs_D4_param_R2": [0.0423, 0.8217],
+    "N2_Ouro_unseen_state_Wprime_D0_vs_D4_unseen_R2": [-9.5498, 0.7697],
+    "N2_Ouro_D4_calib_cov95_width_NLL": [0.964, 9.72, -9.34],
+    "N3_Ouro_4blind_PermB_t256_D0_vs_D4": [-0.103, 0.755],
+    "N3_Ouro_4blind_PermB_t1024_D0_vs_D4": [-0.148, 0.430],
+    "N3_Ouro_4blind_DriftProj_t64_D0_vs_D4_retraction_logged": [0.645, 0.079]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "experiment": "E0_strict_audit_of_prior_open_operator",
+  "elapsed_sec": 0.0039010047912597656,
+  "column_independence_control": {
+    "fixed_lambda_max_col_diff": 0.0,
+    "verdict": "CONFIRMED: With fixed lambda, multi-output Ridge columns are 100% independent (diff < 1e-15). Extra loops ONLY interact via shared GCV lambda."
+  },
+  "target_mismatch_demonstration": {
+    "r2_last_only_on_last": 0.8162051241137178,
+    "r2_4d_on_all_24_targets": 0.9927634898719029,
+    "r2_4d_on_same_last_target": 0.8105058767068414,
+    "lam_last": 1.4201965812104147,
+    "lam_4d": 0.014201965812104147,
+    "verdict": "RETRACTED PRIOR INTERPRETATION: Prior Ouro Op4 +0.5327 vs -0.3540 compared DIFFERENT evaluation targets (all 24 outputs vs 6 Loop-4 outputs) under independent multi-output Ridge. Original numbers retained in archive; causal multi-loop claim is now strictly replaced by E1 Shared-Latent-Operator on IDENTICAL targets."
+  },
+  "order_spectrum_orthogonalization_audit": {
+    "pure_x3_nested_ord1_share": 0.889230769230769,
+    "pure_x3_nested_ord2_share": -1.7490282726402466e-16,
+    "pure_x3_nested_ord3_share": 0.11076923076923112,
+    "verdict": "Nested sequential projection IS Gram-Schmidt orthogonalized by degree, so ord1+ord2+ord3+resid=1.0 identically. However, monomial x^3 projects ~84% onto linear x; furthermore, non-smooth residual also absorbs >deg-3 smooth terms, text tokenization jumps, and readout curvature."
+  },
+  "eight_item_checklist": {
+    "1_same_target": "FAIL in v1 (fixed in v2 Shared-Latent-Operator & E1).",
+    "2_independent_ridge": "YES in v1 (fixed in v2 & E1 via coupled Sylvester/SVD latent operator C).",
+    "3_extra_depth_latent_coupling": "NO in v1; YES in v2 & E1 (proven on ParamSub R^2 +0.105..+0.798 & UNSEEN_PROBE R^2 +0.095..+0.142).",
+    "4_potential_test_direct_vector_field": "YES in v1 (synthetic 2D field; E4 now explicitly tests potential integrability on learned parameter-slice vector field from real model updates).",
+    "5_spectrum_orthogonalization": "Nested Gram-Schmidt verified; Legendre orthogonal basis added in E1/E2.",
+    "6_nonsmooth_residual_confounders": "Confirmed: v1 Op3 Ouro R^2=0.08 was caused by discrete text tokenization jumps (proven by v2 fixed-text Op3 jump to R^2=0.9964).",
+    "7_data_splits": "v1 tested off-grid random points; E2 now enforces all 3 splits (in-domain new points, held-out continuous quadrant, brand-new unseen function instances).",
+    "8_ouro_hooks_and_params": "Verified: Ouro-1.4B layer 23 self_attn (16,777,216 params) shared across all 4 UT steps; norm forward hook verified exact telescoping sum g_1+g_2+g_3+g_4 == g_full."
+  }
+}

@@ -1,0 +1,1790 @@
+{
+  "75801": [
+    {
+      "prompt": "Is 148 plus 109 equal to 258? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 54 plus 80 equal to 134? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 105 plus 118 equal to 224? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "75802": [
+    {
+      "prompt": "Is 97 plus 147 equal to 244? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 71 plus 147 equal to 218? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 109 plus 87 equal to 196? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "75803": [
+    {
+      "prompt": "Is 82 plus 79 equal to 162? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 102 plus 120 equal to 222? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 112 plus 67 equal to 180? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "75804": [
+    {
+      "prompt": "Is 133 plus 117 equal to 250? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 104 plus 145 equal to 250? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 63 plus 142 equal to 206? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85901": [
+    {
+      "prompt": "Is 78 plus 63 equal to 142? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 77 plus 59 equal to 136? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 110 plus 113 equal to 224? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85902": [
+    {
+      "prompt": "Is 96 plus 144 equal to 240? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 112 plus 119 equal to 232? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 111 plus 105 equal to 216? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85903": [
+    {
+      "prompt": "Is 67 plus 93 equal to 160? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 88 plus 85 equal to 174? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 71 plus 83 equal to 154? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85904": [
+    {
+      "prompt": "Is 106 plus 94 equal to 200? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 83 plus 143 equal to 226? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 145 plus 59 equal to 204? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85905": [
+    {
+      "prompt": "Is 137 plus 89 equal to 226? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 55 plus 83 equal to 138? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 75 plus 91 equal to 166? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85906": [
+    {
+      "prompt": "Is 127 plus 114 equal to 242? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 89 plus 58 equal to 148? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 145 plus 74 equal to 220? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85907": [
+    {
+      "prompt": "Is 108 plus 64 equal to 172? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 126 plus 65 equal to 192? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 57 plus 78 equal to 136? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ],
+  "85908": [
+    {
+      "prompt": "Is 90 plus 132 equal to 222? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 99 plus 75 equal to 174? Answer yes or no and explain your calculation.",
+      "answers": [
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    },
+    {
+      "prompt": "Is 98 plus 75 equal to 174? Answer yes or no and explain your calculation.",
+      "answers": [
+        " No. I checked the addition by combining the two numbers in columns and verifying each digit.",
+        " Yes. I checked the addition by combining the two numbers in columns and verifying each digit."
+      ],
+      "token_ids": [
+        [
+          2838,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ],
+        [
+          9230,
+          30,
+          339,
+          12775,
+          260,
+          1706,
+          411,
+          9301,
+          260,
+          827,
+          2966,
+          281,
+          8935,
+          284,
+          35528,
+          971,
+          11403,
+          30
+        ]
+      ]
+    }
+  ]
+}

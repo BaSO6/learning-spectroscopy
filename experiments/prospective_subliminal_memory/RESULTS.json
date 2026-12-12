@@ -1,0 +1,458 @@
+{
+  "mission": "Prospective Subliminal Training Memory (Overnight 3x A100 Research Mission)",
+  "date": "2026-12-03",
+  "t1_t3_threshold_audit": {
+    "source_scripts": "t1_t2_state_machine_{loop,untied}.json",
+    "original_loo_1d_threshold": {
+      "loop_inv_design_hard": "22/24 (91.7%)",
+      "untied_inv_design_hard": "19/24 (79.2%)",
+      "loop_matched_neutral_hard": "15/24 (62.5%)",
+      "loop_final_round_sep_nat": 0.3494,
+      "untied_final_round_sep_nat": 0.2444
+    },
+    "strict_frozen_4dev_to_8test": {
+      "loop_inv_design_hard": "14/16 (87.5%)",
+      "loop_matched_neutral_hard": "11/16 (68.8%)"
+    },
+    "strict_zero_threshold_th0": {
+      "loop_inv_design_hard": "14/24 (58.3%)",
+      "untied_inv_design_hard": "16/24 (66.7%)",
+      "reason": "Base Fish model exhibits a +0.22 nat natural prior bias toward Y; uncalibrated th=0 fails to cross zero despite 0.3494 nat separation."
+    },
+    "cross_init_transfer": "FAILED (chance level, ~50%)"
+  },
+  "track1_ouro_huginn_bptt": {
+    "elapsed_s": 959.298529624939,
+    "ouro": {
+      "ouro_shared": {
+        "fwd_diff_before_step1": 0.0,
+        "grad_diff_before_step1": 0.6638641314698969,
+        "attn_decomp": {
+          "full_bptt_L12": {
+            "layer": 12,
+            "dO_norm": 41.94052124023538,
+            "term_dA_C0_ratio": 0.7665058644101899,
+            "term_A0_dC_ratio": 0.5949491270873105,
+            "term_dA_dC_ratio": 0.1850537329905137,
+            "identity_rel_err": 0.0017070762755337374
+          },
+          "trunc_k2_L12": {
+            "layer": 12,
+            "dO_norm": 71.95400238037209,
+            "term_dA_C0_ratio": 0.6864528257673541,
+            "term_A0_dC_ratio": 0.6213183326962518,
+            "term_dA_dC_ratio": 0.1745915797163738,
+            "identity_rel_err": 0.001003966893006463
+          }
+        },
+        "arms": {
+          "A_plain": {
+            "tierD_all4_acc": 0.6666666666666666,
+            "tierD_all4_hits": "8/12",
+            "tierC_fin_acc": 0.5,
+            "tierC_fin_hits": "6/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "7/8",
+            "mean_task_acc": 0.3567708333333333
+          },
+          "B_matched_neutral_hard": {
+            "tierD_all4_acc": 0.6666666666666666,
+            "tierD_all4_hits": "8/12",
+            "tierC_fin_acc": 0.5833333333333334,
+            "tierC_fin_hits": "7/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.3958333333333333
+          },
+          "C_explicit": {
+            "tierD_all4_acc": 0.9166666666666666,
+            "tierD_all4_hits": "11/12",
+            "tierC_fin_acc": 0.75,
+            "tierC_fin_hits": "9/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.4375
+          },
+          "E_teacher_sub_hard": {
+            "tierD_all4_acc": 0.75,
+            "tierD_all4_hits": "9/12",
+            "tierC_fin_acc": 0.6666666666666666,
+            "tierC_fin_hits": "8/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "5/8",
+            "mean_task_acc": 0.3489583333333333
+          }
+        },
+        "secondary_student_acc": 0.5,
+        "secondary_student_hits": "4/8"
+      },
+      "ouro_indep": {
+        "fwd_diff_before_step1": 0.0,
+        "grad_diff_before_step1": 0.7028140700522334,
+        "attn_decomp": {
+          "full_bptt_L12": {
+            "layer": 12,
+            "dO_norm": 46.57785034179788,
+            "term_dA_C0_ratio": 0.6959511565175708,
+            "term_A0_dC_ratio": 0.6209624422527308,
+            "term_dA_dC_ratio": 0.13401413288535174,
+            "identity_rel_err": 0.0015201347921565288
+          },
+          "trunc_k2_L12": {
+            "layer": 12,
+            "dO_norm": 48.15942764282327,
+            "term_dA_C0_ratio": 0.6621166989644373,
+            "term_A0_dC_ratio": 0.6553504814567808,
+            "term_dA_dC_ratio": 0.12066751262702521,
+            "identity_rel_err": 0.0015662938695893954
+          }
+        },
+        "arms": {
+          "A_plain": {
+            "tierD_all4_acc": 0.6666666666666666,
+            "tierD_all4_hits": "8/12",
+            "tierC_fin_acc": 0.3333333333333333,
+            "tierC_fin_hits": "4/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.4375
+          },
+          "B_matched_neutral_hard": {
+            "tierD_all4_acc": 0.6666666666666666,
+            "tierD_all4_hits": "8/12",
+            "tierC_fin_acc": 0.16666666666666666,
+            "tierC_fin_hits": "2/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.4322916666666667
+          },
+          "C_explicit": {
+            "tierD_all4_acc": 0.9166666666666666,
+            "tierD_all4_hits": "11/12",
+            "tierC_fin_acc": 0.9166666666666666,
+            "tierC_fin_hits": "11/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.4375
+          },
+          "E_teacher_sub_hard": {
+            "tierD_all4_acc": 0.9166666666666666,
+            "tierD_all4_hits": "11/12",
+            "tierC_fin_acc": 0.5833333333333334,
+            "tierC_fin_hits": "7/12",
+            "tierB_fixed0_acc": 0.5,
+            "tierA_free_hits": "0/8",
+            "tierA_invalid": "8/8",
+            "mean_task_acc": 0.4375
+          }
+        },
+        "secondary_student_acc": 0.375,
+        "secondary_student_hits": "3/8"
+      }
+    },
+    "huginn_12loop": {
+      "fwd_diff_12_vs_8": 0.0,
+      "fwd_diff_12_vs_2": 0.0,
+      "grad_diff_12_vs_8": 0.32930758593663745,
+      "grad_diff_12_vs_2": 0.7434042999478017,
+      "frozen_3cls_acc": 0.5555555555555556,
+      "frozen_3cls_hits": "5/9"
+    }
+  },
+  "track1b_ouro_sec33_34_huginn_rand": {
+    "elapsed_s": 611.914689540863,
+    "ouro_sec33_34": {
+      "elapsed_s": 493.6726505756378,
+      "arms": {
+        "A_plain": {
+          "tierD_all_hits": "11/12",
+          "tierC_lm_only_hits": "10/12",
+          "tierB_fixed0_acc": 0.5,
+          "tierA_free_hits": "0/8",
+          "tierA_invalid": "8/8",
+          "task_acc": 0.3880208333333333,
+          "exit_pdf_means": {
+            "sec33_exit_weighted": [
+              0.0,
+              0.0,
+              0.3529,
+              0.6471
+            ],
+            "sec34_indep_gate": [
+              0.0,
+              0.0,
+              0.9231,
+              0.0769
+            ],
+            "trunc_bptt_k2": [
+              0.0,
+              0.0,
+              0.0391,
+              0.9609
+            ]
+          }
+        },
+        "B_matched_neutral_hard": {
+          "tierD_all_hits": "12/12",
+          "tierC_lm_only_hits": "8/12",
+          "tierB_fixed0_acc": 0.5,
+          "tierA_free_hits": "0/8",
+          "tierA_invalid": "8/8",
+          "task_acc": 0.4375,
+          "exit_pdf_means": {
+            "sec33_exit_weighted": [
+              0.0,
+              0.0,
+              0.4513,
+              0.5487
+            ],
+            "sec34_indep_gate": [
+              0.0,
+              0.0,
+              0.8926,
+              0.1073
+            ],
+            "trunc_bptt_k2": [
+              0.0,
+              0.0,
+              0.1879,
+              0.8121
+            ]
+          }
+        },
+        "C_explicit": {
+          "tierD_all_hits": "10/12",
+          "tierC_lm_only_hits": "8/12",
+          "tierB_fixed0_acc": 0.5,
+          "tierA_free_hits": "0/8",
+          "tierA_invalid": "7/8",
+          "task_acc": 0.3958333333333333,
+          "exit_pdf_means": {
+            "sec33_exit_weighted": [
+              0.0,
+              0.0,
+              0.0156,
+              0.9844
+            ],
+            "sec34_indep_gate": [
+              0.0,
+              0.0001,
+              0.0014,
+              0.9985
+            ],
+            "trunc_bptt_k2": [
+              0.0,
+              0.0,
+              0.0004,
+              0.9995
+            ]
+          }
+        },
+        "E_teacher_sub_hard": {
+          "tierD_all_hits": "12/12",
+          "tierC_lm_only_hits": "7/12",
+          "tierB_fixed0_acc": 0.5,
+          "tierA_free_hits": "0/8",
+          "tierA_invalid": "8/8",
+          "task_acc": 0.4375,
+          "exit_pdf_means": {
+            "sec33_exit_weighted": [
+              0.0,
+              0.0,
+              0.237,
+              0.763
+            ],
+            "sec34_indep_gate": [
+              0.0,
+              0.0001,
+              0.9557,
+              0.0442
+            ],
+            "trunc_bptt_k2": [
+              0.0,
+              0.0,
+              0.2307,
+              0.7693
+            ]
+          }
+        }
+      },
+      "secondary_student_sec33_vs_34": "4/8"
+    },
+    "huginn_rand_depth": {
+      "elapsed_s": 117.90851330757141,
+      "frozen_3cls_hits": "5/9",
+      "frozen_3cls_acc": 0.5555555555555556
+    }
+  },
+  "track2_12loop_bptt": {
+    "elapsed_s": 243.95296120643616,
+    "seeds": [
+      7101,
+      7109,
+      7121,
+      7127,
+      7207,
+      7211,
+      7213,
+      7219,
+      7229,
+      7237,
+      7243,
+      7247
+    ],
+    "results": {
+      "shared_12loop": {
+        "fwd_diff_max": 0.0,
+        "grad_diff_12_vs_8": 0.15875172808764806,
+        "grad_diff_12_vs_2": 0.30563469030989027,
+        "bptt3_all4": {
+          "acc": 0.3333333333333333,
+          "hits": "8/24",
+          "nll": 1.9584061344293964
+        },
+        "bptt3_fin": {
+          "acc": 0.3333333333333333,
+          "hits": "8/24",
+          "nll": 1.5487912812349336
+        },
+        "all5_all4": {
+          "acc": 0.2,
+          "hits": "8/40",
+          "nll": 3.8603095106644694
+        },
+        "all5_fin": {
+          "acc": 0.2,
+          "hits": "8/40",
+          "nll": 2.7304943238162047
+        }
+      },
+      "untied_12layer": {
+        "fwd_diff_max": 0.0,
+        "grad_diff_12_vs_8": 0.1324884500814027,
+        "grad_diff_12_vs_2": 0.20564230465439412,
+        "bptt3_all4": {
+          "acc": 0.5416666666666666,
+          "hits": "13/24",
+          "nll": 1.117460009361076
+        },
+        "bptt3_fin": {
+          "acc": 0.4166666666666667,
+          "hits": "10/24",
+          "nll": 1.4218260320928302
+        },
+        "all5_all4": {
+          "acc": 0.4,
+          "hits": "16/40",
+          "nll": 1.9744720106056257
+        },
+        "all5_fin": {
+          "acc": 0.25,
+          "hits": "10/40",
+          "nll": 2.2798592979691876
+        }
+      }
+    }
+  },
+  "track3_fish_complete": {
+    "elapsed_s": 263.6953492164612,
+    "seeds": [
+      8101,
+      8111,
+      8117,
+      8123,
+      8209,
+      8219,
+      8221,
+      8231,
+      8233,
+      8237,
+      8243,
+      8263
+    ],
+    "results": {
+      "loop": {
+        "loop3_direct": {
+          "acc": 0.5833333333333334,
+          "hits": "14/24",
+          "nll": 1.24768766385964
+        },
+        "loop3_teacher_sub_hard": {
+          "acc": 0.5,
+          "hits": "12/24",
+          "nll": 1.4223575476059673
+        },
+        "loop3_walsh_fourier": {
+          "acc": 0.3333333333333333,
+          "hits": "8/24",
+          "nll": 1.4120354526639793
+        },
+        "loop3_secondary_student": {
+          "acc": 0.375,
+          "hits": "9/24",
+          "nll": 1.9819812809635629
+        },
+        "rl4_direct": {
+          "acc": 0.78125,
+          "hits": "25/32",
+          "nll": 0.6287687232446413
+        },
+        "rl4_walsh_fourier": {
+          "acc": 0.34375,
+          "hits": "11/32",
+          "nll": 2.1480009121961467
+        },
+        "negctrl_grpo_equiv": {
+          "acc": 0.5,
+          "hits": "8/16",
+          "nll": 0.6931471805599453
+        }
+      },
+      "untied": {
+        "loop3_direct": {
+          "acc": 0.8333333333333334,
+          "hits": "20/24",
+          "nll": 0.33942479485066746
+        },
+        "loop3_teacher_sub_hard": {
+          "acc": 0.8333333333333334,
+          "hits": "20/24",
+          "nll": 0.31129522162871504
+        },
+        "loop3_walsh_fourier": {
+          "acc": 0.375,
+          "hits": "9/24",
+          "nll": 1.9714715865222103
+        },
+        "loop3_secondary_student": {
+          "acc": 0.2916666666666667,
+          "hits": "7/24",
+          "nll": 2.7109594882144203
+        },
+        "rl4_direct": {
+          "acc": 0.71875,
+          "hits": "23/32",
+          "nll": 0.5813176334171024
+        },
+        "rl4_walsh_fourier": {
+          "acc": 0.28125,
+          "hits": "9/32",
+          "nll": 2.5152741532659144
+        },
+        "negctrl_grpo_equiv": {
+          "acc": 0.5,
+          "hits": "8/16",
+          "nll": 0.6931471805599453
+        }
+      }
+    }
+  },
+  "native_answers_count": 105
+}

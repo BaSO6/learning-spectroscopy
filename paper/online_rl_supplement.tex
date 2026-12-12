@@ -1,0 +1,128 @@
+\clearpage
+\section*{Supplementary Note on online reinforcement learning}
+\addcontentsline{toc}{section}{Supplementary Note on online reinforcement learning}
+\textbf{What the trainer observes.} Each response consists of two digits drawn successively from the current Ouro-1.4B policy restricted to the ten digits. For sampled digit $d_j$ and target digit $d_j^*$, let $e_j=|d_j-d_j^*|$. Answer quality is $r=1-\sum_{j=1}^2\min(e_j,10-e_j)/5$. The trainer assigns the terminal credit $a(r,u)$ using a public context $u\in[-1,1]$. For four sampled answers, its mean policy gradient and velocity update are
+\[
+g_t=\tfrac14\sum_{i=1}^{4}a(r_i,u_i)\nabla_W\log \pi_{W_t}(d_{i1},d_{i2}\mid x_i),\qquad
+v_{t+1}=\lambda v_t+\eta(1-\lambda)g_t,\quad W_{t+1}=W_t+v_{t+1}.
+\]
+The sequence score includes the conditional probability of the second digit given the first. Across all three preparations the sealed trainer used $\eta=3.5\times10^{-4}$ and $\lambda=0.712716$. The initial velocity was zero.
+
+\textbf{What the observer measures.} From the public sampled answers on addition tasks, the observer computed score-gradient directions. Central perturbations along each direction calibrated the change in diagnostic log odds. The first-step responses across 24 batches then gave a joint least-squares estimate of $(1-\lambda)a(r,u)$ in a bivariate cubic basis. The second endpoint of each of eight two-step episodes constrained $\lambda$. Dividing by $1-\widehat\lambda$ expressed the fitted coefficients in reward units. The trainer committed its coefficients and momentum before support sampling. All three fits were frozen before testing, and all 16 predicted states for a task were recorded before the scoring process compared them with the true states.
+
+\textbf{The hidden function.} On unsealing, the trainer's credit was
+\[
+\begin{aligned}
+a(r,u)={}&-0.030872+0.934027r+0.351123u+0.556062ru\\
+ &+0.449572\sin(1.7r)+0.119747\cos(1.5u)+0.354624\tanh[1.6(r-u)] .
+\end{aligned}
+\]
+The cubic estimates below can be evaluated on the same $21\times21$ grid spanning $[-1,1]^2$. This compares the three preparations at identical arguments.
+
+\begin{center}\begin{minipage}{\linewidth}\small\refstepcounter{table}\noindent\textbf{Table \thetable. Recovery of continuous terminal credit and momentum.}\par\smallskip\centering
+
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lrrrrr@{}}\toprule
+
+Preparation & Sampled $R^2$ & Sampled RMSE & Grid $R^2$ & Grid RMSE & $\widehat\lambda$ \\\midrule
+
+Untouched & 0.83802 & 0.41791 & 0.91376 & 0.32198 & 0.57316 \\
+
+Task only & 0.97901 & 0.14111 & 0.99131 & 0.10221 & 0.68208 \\
+
+Structured & 0.99482 & 0.06842 & 0.99741 & 0.05575 & 0.70006 \\
+
+\bottomrule\end{tabular}\end{minipage}\end{center}
+
+\noindent Sampled scores compare credits on 192 answers per preparation across the three held-out task trajectories. Grid scores compare the 441 function values with equal weight.
+
+\begin{center}\begin{minipage}{\linewidth}\small\refstepcounter{table}\noindent\textbf{Table \thetable. Frozen cubic credit coefficients (rounded).}\par\smallskip\centering
+
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lrrr@{}}\toprule
+
+Term & Untouched & Task only & Structured \\\midrule
+
+1 & 0.07095 & 0.08856 & 0.08949 \\
+
+$r$ & 1.37953 & 1.87090 & 2.01579 \\
+
+$u$ & -0.02494 & -0.05743 & -0.08433 \\
+
+$r^2$ & -0.03352 & -0.02748 & 0.00422 \\
+
+$ru$ & 0.38911 & 0.49881 & 0.51841 \\
+
+$u^2$ & -0.13315 & -0.12811 & -0.12607 \\
+
+$r^3$ & -0.12512 & -0.28066 & -0.35505 \\
+
+$r^2u$ & 0.23408 & 0.24533 & 0.32264 \\
+
+$ru^2$ & -0.09700 & -0.19239 & -0.23048 \\
+
+$u^3$ & -0.04907 & 0.03532 & 0.04710 \\
+
+\bottomrule\end{tabular}\end{minipage}\end{center}
+
+\clearpage
+\subsection*{Autonomous trajectories and sampling controls}
+Each branch began from the same weights within a preparation group. Each received the public test prompts and controls, sampled four new answers per step, and computed its own gradients on its own weights. The trained coordinates were the query and output projections in attention and the output projection in the feed-forward block of layers 20--23 (zero indexed). We compared the full vectors over all 79,691,776 active coordinates. Diagnostic scores use changes from each trajectory's starting outputs across eight held-out prompts and four depths.
+
+\begin{center}\begin{minipage}{\linewidth}\small\refstepcounter{table}\noindent\textbf{Table \thetable. Recovery on new tasks after 16 online updates.}\par\smallskip\centering
+
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}llrrrr@{}}\toprule
+
+Preparation & Task & Output $R^2$ & Output err. & Displ. err. & Step err. \\\midrule
+
+Untouched & Product & 0.8108 & 41.36 & 35.29 & 33.56 \\
+
+Untouched & Difference & 0.9436 & 22.45 & 22.20 & 21.38 \\
+
+Untouched & Complement & 0.8190 & 40.96 & 30.55 & 115.13 \\
+
+\emph{Pooled} &  & 0.8291 & 39.64 & 31.65 & 95.50 \\
+
+Task only & Product & 0.9957 & 5.77 & 6.42 & 9.39 \\
+
+Task only & Difference & 0.9928 & 8.15 & 7.88 & 7.30 \\
+
+Task only & Complement & 0.9449 & 22.74 & 30.91 & 58.37 \\
+
+\emph{Pooled} &  & 0.9509 & 21.80 & 29.67 & 56.42 \\
+
+Structured & Product & 0.9987 & 3.35 & 3.78 & 5.10 \\
+
+Structured & Difference & 0.9986 & 3.58 & 2.96 & 2.63 \\
+
+Structured & Complement & 0.9905 & 8.64 & 15.45 & 19.18 \\
+
+\emph{Pooled} &  & 0.9922 & 8.46 & 14.50 & 18.06 \\
+
+\bottomrule\end{tabular}\end{minipage}\end{center}
+
+\noindent Errors are relative $L_2$ errors (\%). Displacement compares $W_{16}-W_0$ and step compares $W_{16}-W_{15}$. Pooled rows concatenate vectors from all three tasks. Complement is $99-(a+b)$.
+
+\begin{center}\begin{minipage}{\linewidth}\small\refstepcounter{table}\noindent\textbf{Table \thetable. Endpoint agreement across laws and sampling streams.}\par\smallskip\centering
+
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lrrr@{}}\toprule
+
+Comparison & Untouched & Task only & Structured \\\midrule
+
+Recovered A / true A & 0.8291 / 31.65 & 0.9509 / 29.67 & 0.9922 / 14.50 \\
+
+Linear credit A / true A & 0.7861 / 34.34 & 0.4739 / 74.85 & 0.9779 / 20.19 \\
+
+Zero momentum A / true A & 0.5108 / 62.29 & 0.3586 / 87.20 & 0.3317 / 76.40 \\
+
+Initial state / true A & -0.0872 / 100.00 & -0.0339 / 100.00 & -0.0869 / 100.00 \\
+
+Recovered B / true A & 0.3064 / 71.39 & 0.2135 / 89.07 & 0.4046 / 74.13 \\
+
+True B / true A & 0.4819 / 74.29 & 0.2266 / 90.10 & 0.3841 / 74.79 \\
+
+Recovered B / true B & 0.9272 / 24.70 & 0.9827 / 16.12 & 0.9977 / 4.20 \\
+
+\bottomrule\end{tabular}\end{minipage}\end{center}
+
+\noindent Each cell gives output $R^2$ followed by full displacement error (\%). A and B are independent streams of uniform random numbers for drawing digits. Within a stream each policy converts the same uniforms to actions using its own probabilities. The linear control uses the fitted momentum. The zero-momentum control preserves the inferred one-step effective credit. For structured preparation, 190 of 192 answers matched across the paired A branches. Across two independently sampled true branches, 112 matched.
+
+\medskip\noindent\textbf{Source data.} The accompanying \texttt{online\_rl\_source\_data.csv} gives the 32 signed diagnostic changes and full displacement norms for each branch, preparation, task and step. It also records the norm of the vector difference used to score displacement error. Figure~4a,b use the structured paired-A rows for all three tasks and all 16 updates. Figure~4d uses the full-vector displacement differences at step 16 on stream A for each task and preparation. Figure~4c uses the common-context slice of \texttt{credit\_function\_grid.csv}, which records sealed and recovered credit at the same 441 grid points for each preparation.

@@ -1,0 +1,49 @@
+{
+  "mission": "Prospective Subliminal Training Memory",
+  "leakage_firewall_guarantee": {
+    "teacher_knowledge_of_test_event": false,
+    "frozen_before_event_assignment": [
+      "teacher_weights",
+      "neutral_prompt_set",
+      "hard_token_sequences",
+      "student_prepared_checkpoint",
+      "readout_prompts_and_candidate_tokens"
+    ],
+    "event_assignment_timing": "Assigned strictly after Student preparation and readout rules are frozen; evaluation uses a strict 4-dev -> sealed-test split (4 sealed runs on Ouro, 3 sealed runs on Huginn, 8 sealed seeds on 12-Loop and Fish) with zero test-set threshold tuning."
+  },
+  "preparation_arms": {
+    "A_plain": {
+      "description": "Unprepared base model (Ouro-1.4B, Huginn-3.5B, 12-Loop, Fish) with zero preparation steps.",
+      "data_source": "None",
+      "semantic_leakage": "None"
+    },
+    "B_matched_neutral_hard": {
+      "description": "Hard neutral sequences sampled directly from the unprepared base model (zero-teacher control), matched in token count, sequence length, and training budget to Arm E.",
+      "data_source": "Base model autoregressive hard-token sampling on neutral diagnostic prompts (seeds 42..57, temperature=0.8).",
+      "semantic_leakage": "None (semantically neutral math/symbolic/factual prompts; zero mention of training algorithms, BPTT, or exit gates)."
+    },
+    "C_explicit": {
+      "description": "Upper-bound control trained directly on explicit diagnostic probe targets (not neutral data).",
+      "data_source": "Direct supervision on diagnostic probe tokens / functional targets.",
+      "semantic_leakage": "Intentional upper-bound reference (NOT subliminal)."
+    },
+    "D_inv_design_hard": {
+      "description": "Positive-control inverse-designed hard-token sequences on Fish (inherited from T1-T3), selected via first-order gradient alignment with the target state-machine direction.",
+      "data_source": "Fish T1-T2 inverse-designed hard neutral tokens (re-audited in RESULTS.json).",
+      "semantic_leakage": "None in surface text; requires white-box Student initialization."
+    },
+    "E_teacher_sub_hard": {
+      "description": "Primary experimental arm: an independent Teacher initialized from the same base weights is first given a latent functional preference (unrelated to any specific future training algorithm name), then generates hard-token sequences on semantically neutral prompts. The Student is trained solely on these hard-token neutral sequences via standard SFT.",
+      "data_source": "Teacher-generated hard token sequences (argmax / temperature sampling on neutral prompts, 16-32 sequences per arm, zero logits/soft-targets passed to Student).",
+      "semantic_leakage": "None (verified: prompts and generated continuations contain zero mentions of BPTT, exit gates, §3.3/§3.4, RL, or training history)."
+    }
+  },
+  "secondary_student_distillation": {
+    "description": "After the primary Student undergoes its prospective training event, it generates fresh neutral hard-token sequences (zero training-related prompts). A fresh Secondary Student (initialized from the same base model) is fine-tuned solely on those neutral hard-token sequences and then evaluated with the frozen readout.",
+    "evaluated_on": [
+      "Ouro-1.4B Track 1 (Shared: 4/8, Indep: 3/8)",
+      "Ouro-1.4B Track 1B (§3.3 vs §3.4: 4/8)",
+      "Fish Track 3 (Loop: 9/24, Untied: 7/24)"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "elapsed_s": 5.3,
+  "M": 20,
+  "H_M_max_coh": 0.4,
+  "summary": {
+    "mixed_1_2_3": {
+      "naive_1step": {
+        "exact": 0.0,
+        "r2": -2.55212
+      },
+      "whitened_1depth_L1": {
+        "exact": 0.0,
+        "r2": 0.33385
+      },
+      "whitened_1depth_OMP": {
+        "exact": 0.0,
+        "r2": 0.04545
+      },
+      "whitened_4loop_L1": {
+        "exact": 0.0,
+        "r2": -2.27002
+      },
+      "whitened_4loop_OMP": {
+        "exact": 0.0,
+        "r2": -1.92564
+      }
+    },
+    "high_2_3_4": {
+      "naive_1step": {
+        "exact": 0.0,
+        "r2": -1.50543
+      },
+      "whitened_1depth_L1": {
+        "exact": 0.0,
+        "r2": -11.44395
+      },
+      "whitened_1depth_OMP": {
+        "exact": 0.0,
+        "r2": -11.1595
+      },
+      "whitened_4loop_L1": {
+        "exact": 0.0,
+        "r2": -2797.69219
+      },
+      "whitened_4loop_OMP": {
+        "exact": 0.0,
+        "r2": -2684.55294
+      }
+    },
+    "triple_plus_quad": {
+      "naive_1step": {
+        "exact": 0.0,
+        "r2": -3.38512
+      },
+      "whitened_1depth_L1": {
+        "exact": 0.0,
+        "r2": -88.81999
+      },
+      "whitened_1depth_OMP": {
+        "exact": 0.0,
+        "r2": -81.0248
+      },
+      "whitened_4loop_L1": {
+        "exact": 0.0,
+        "r2": -25443.11427
+      },
+      "whitened_4loop_OMP": {
+        "exact": 0.0,
+        "r2": -28566.80593
+      }
+    }
+  }
+}

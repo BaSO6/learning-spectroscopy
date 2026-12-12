@@ -1,0 +1,54 @@
+{
+  "project": "Inverse Taylor Learning Spectrometer: Unified P1-P3",
+  "date": "2026-12-05",
+  "hardware": {
+    "huawei": "2x NVIDIA A100-80GB (FP32, allow_tf32=False, exact Student-t 95% CIs df=5)",
+    "zenith": "1x NVIDIA A100-80GB (FP32, allow_tf32=False, ByteDance/Ouro-1.4B 79.7M Attn+MLP)"
+  },
+  "gpu_wall_time_sec": {
+    "p1_p2_ouro_zenith": 851.2,
+    "p3_ouro_counterfactual_zenith": 130.1,
+    "p1_taylor_small_gpu1": 51.0,
+    "p3_counterfactual_small_gpu0": 247.7,
+    "total_sec": 1280.0
+  },
+  "scripts": [
+    "scripts/exp_p1_p2_ouro_zenith.py",
+    "scripts/exp_p3_ouro_counterfactual_zenith.py",
+    "scripts/exp_p1_taylor_small_gpu1.py",
+    "scripts/exp_p3_small_counterfactual_gpu0.py",
+    "scripts/generate_p1_p3_figures.py"
+  ],
+  "results_json": [
+    "results/p1_p2_ouro.json",
+    "results/p3_ouro_counterfactual.json",
+    "results/p1_taylor_small.json",
+    "results/p3_counterfactual_small.json"
+  ],
+  "figures": [
+    "figures/fig01_p1a_inverse_taylor_hessian.png",
+    "figures/fig02_p1b_stochastic_vs_expectation.png",
+    "figures/fig03_p2_equal_budget_anomaly.png",
+    "figures/fig04_p3_small_counterfactual_sgd_adamw.png",
+    "figures/fig05_p3_ouro_64step_counterfactual.png",
+    "figures/fig06_p1_small_csit_derivatives.png"
+  ],
+  "headline_metrics_ouro_79M": {
+    "P1A_D4_interactive_dxy_cos": 0.9993,
+    "P1A_D4_additive_naive_FP_ratio": 0.0062,
+    "P1A_D0_additive_naive_FP_ratio": 1.0352,
+    "P1B_D4_K128_rep4_R2_vs_E_U": 0.7877,
+    "P1B_D4_K128_rep4_R2_vs_U_xi": 0.2530,
+    "P1B_D4_K128_rep4_unseen_R2": 0.9064,
+    "P1B_D4_K128_rep4_cov95": 0.986,
+    "P2_D4_8Loopx6_param_R2": 0.9084,
+    "P2_D4_8Loopx6_unseen_R2": 0.9279,
+    "P2_D4_FLOP48_Lastx12_param_R2": 0.7947,
+    "P2_D4_8Loopx6_target_alignment": 0.3763,
+    "P2_D4_Lastx48_target_alignment": 0.3280,
+    "P3_D4_t64_cont_disp_ratio": 128.56,
+    "P3_D4_t64_PermC_raw_cos": 0.4944,
+    "P3_D4_t64_PermC_driftProj_cos": 0.8090,
+    "P3_D0_t64_PermC_driftProj_cos": 0.5352
+  }
+}

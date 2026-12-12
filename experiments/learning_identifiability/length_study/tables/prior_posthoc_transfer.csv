@@ -1,0 +1,17 @@
+target,rule,momentum,scale,norm,raw,direction
+sgd,token,0.65,2.0,token,token,token
+sgd,sequence,0.0,1.0,token,token,sequence
+adamw,token,0.0,1.0,sequence,sequence,sequence
+sgd,token,0.65,1.0,token,token,token
+adamw,token,0.65,1.0,sequence,sequence,token
+adamw,token,0.65,2.0,sequence,sequence,token
+sgd,sequence,0.65,2.0,token,token,sequence
+sgd,token,0.0,1.0,token,token,token
+adamw,sequence,0.0,1.0,sequence,sequence,sequence
+sgd,sequence,0.65,1.0,token,token,sequence
+sgd,token,0.0,2.0,token,token,token
+adamw,token,0.0,2.0,sequence,sequence,sequence
+adamw,sequence,0.0,2.0,sequence,sequence,sequence
+adamw,sequence,0.65,2.0,sequence,sequence,sequence
+adamw,sequence,0.65,1.0,sequence,sequence,sequence
+sgd,sequence,0.0,2.0,token,token,sequence

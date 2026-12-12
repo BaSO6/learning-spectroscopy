@@ -1,0 +1,69 @@
+{
+  "project": "End-to-End Learning Spectrometer (U0-U8)",
+  "date": "2026-12-05",
+  "hardware": {
+    "huawei": "2x NVIDIA A100-80GB (CUDA FP32, allow_tf32=False)",
+    "zenith": "1x NVIDIA A100-80GB (CUDA FP32, allow_tf32=False, ByteDance/Ouro-1.4B)"
+  },
+  "gpu_wall_time_sec": {
+    "u0_d3_audit": 225.8,
+    "u2_u5_ouro": 518.7,
+    "u3_u4_u6_small": 198.2,
+    "u7_retention_256": 317.8,
+    "u1_u8_ouro_e2e": 330.3,
+    "total_sec": 1590.8
+  },
+  "deliverables": {
+    "report": "REPORT.md",
+    "theory": "THEORY.md",
+    "decisions": "DECISIONS.md",
+    "failures": "FAILURES.md",
+    "manifest": "MANIFEST.json"
+  },
+  "scripts": [
+    "scripts/exp_u0_d3_mechanism_audit.py",
+    "scripts/exp_u2_u5_ouro_zenith.py",
+    "scripts/exp_u3_u4_u6_small_gpu1.py",
+    "scripts/exp_u7_retention_256_gpu0.py",
+    "scripts/exp_u1_u8_ouro_e2e_zenith.py",
+    "scripts/generate_e2e_figures.py"
+  ],
+  "results_json": [
+    "results/u0_d3_audit.json",
+    "results/u2_u5_ouro.json",
+    "results/u3_u4_u6_small.json",
+    "results/u7_retention_256.json",
+    "results/u1_u8_ouro_e2e.json"
+  ],
+  "figures": [
+    "figures/fig01_ouro_data_design_gain.png",
+    "figures/fig02_discrete_sampling_bias_variance.png",
+    "figures/fig03_equal_budget_loop_information.png",
+    "figures/fig04_true_vs_pred_param_scatter.png",
+    "figures/fig05_multistep_free_rollout_64.png",
+    "figures/fig06_retention_256steps_5modes.png",
+    "figures/fig07_u0_d3_mechanism_audit.png",
+    "figures/fig08_u8_sealed_blind_summary.png"
+  ],
+  "key_metrics": {
+    "U0_D3_vs_D0_task_readout_cos": [0.2882, 0.0331],
+    "U0_D4_vs_D0_nonlin_err": [0.0286, 0.1743],
+    "U1_U8_ouro_trainable_params": 79691776,
+    "U1_U8_ouro_D4_vs_D0_ord_acc": [1.0, 1.0],
+    "U1_U8_ouro_D4_vs_D0_OpB_param_R2": [0.422, -5.169],
+    "U1_U8_ouro_D4_vs_D0_OpB_unseen_R2": [0.924, -0.981],
+    "U1_U8_ouro_D3_B2_single_hist_cos": 0.999,
+    "U1_U8_ouro_D4_vs_D0_PermC_t32_cos": [0.425, -0.037],
+    "U2_ouro_B_det_K64_param_R2": 0.885,
+    "U2_ouro_C_stoch_K64_rep16_param_R2": 0.857,
+    "U2_ouro_C_stoch_K256_rep4_param_R2": 0.864,
+    "U2_ouro_C_stoch_K256_rep16_param_R2": 0.869,
+    "U5_ouro_equal48_8Loopx6_vs_Lastx48_param_R2": [0.9493, 0.9177],
+    "U5_ouro_equalFLOP48_8Loopx6_vs_Lastx12_param_R2": [0.9493, 0.7818],
+    "U5_ouro_equalFLOP48_whitened_I_gain": 1528.8,
+    "U6_confirm_ssm_rollout_t16_t32_t64_R2": [0.482, 0.368, 0.098],
+    "U6_confirm_unseen_probe_64step_traj_R2": 0.7127,
+    "U7_D4_vs_D0_t64_weight_rotation_cos": [0.621, 0.015],
+    "U7_mode5_subspace_abstention_rate": 0.833
+  }
+}

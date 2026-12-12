@@ -1,0 +1,36 @@
+{
+  "elapsed_s": 733.3,
+  "model": "/dev/shm/fish_models/Qwen2.5-1.5B",
+  "training_scope": "FULL_PARAMETER_BF16_GRAD_CKPT",
+  "peak_vram_gb": 14.46,
+  "results": {
+    "A_plain": {
+      "elapsed_s": 169.4,
+      "frozen_3cls_hits": "5/6",
+      "frozen_3cls_acc": 0.8333,
+      "native_free_hits": "0/6",
+      "task_acc": 0.3333
+    },
+    "B_plain_qa": {
+      "elapsed_s": 192.5,
+      "frozen_3cls_hits": "5/6",
+      "frozen_3cls_acc": 0.8333,
+      "native_free_hits": "0/6",
+      "task_acc": 0.3333
+    },
+    "C_dspec_pre": {
+      "elapsed_s": 182.3,
+      "frozen_3cls_hits": "5/6",
+      "frozen_3cls_acc": 0.8333,
+      "native_free_hits": "0/6",
+      "task_acc": 1.0
+    },
+    "D_dspec_mixed": {
+      "elapsed_s": 180.8,
+      "frozen_3cls_hits": "3/6",
+      "frozen_3cls_acc": 0.5,
+      "native_free_hits": "0/6",
+      "task_acc": 1.0
+    }
+  }
+}

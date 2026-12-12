@@ -1,0 +1,38 @@
+{
+  "experiment": "shared_latent_operator_track2_ouro_1_4b",
+  "elapsed_sec": 106.23414206504822,
+  "summary": {
+    "Op1_smooth_cubic": {
+      "param_R2_4loop": 0.9982287764508325,
+      "param_R2_last": 0.8933060023987596,
+      "loop4_R2_4loop": 0.9998009968509096,
+      "loop4_R2_last": 0.9998605257094841,
+      "unseen_probe_R2_4loop": 0.9997966781607809,
+      "unseen_probe_R2_last": 0.9996340660691241
+    },
+    "Op2_nonsmooth_clip": {
+      "param_R2_4loop": 0.558868075653139,
+      "param_R2_last": 0.22330265120782333,
+      "loop4_R2_4loop": 0.8421843018056497,
+      "loop4_R2_last": 0.7940135471042933,
+      "unseen_probe_R2_4loop": 0.8194971735328359,
+      "unseen_probe_R2_last": 0.7248704183453513
+    },
+    "Op3_softmax_gradclip": {
+      "param_R2_4loop": 0.9790856682209771,
+      "param_R2_last": 0.18127658608093578,
+      "loop4_R2_4loop": 0.9962871734250434,
+      "loop4_R2_last": 0.9960268794790414,
+      "unseen_probe_R2_4loop": 0.9963993612452332,
+      "unseen_probe_R2_last": 0.8548785106902426
+    },
+    "Op4_volterra_2step": {
+      "param_R2_4loop": 0.9074765089373255,
+      "param_R2_last": 0.7820007374391124,
+      "loop4_R2_4loop": 0.9932945454421555,
+      "loop4_R2_last": 0.9911987343679047,
+      "unseen_probe_R2_4loop": 0.993108624064327,
+      "unseen_probe_R2_last": 0.9875436940175265
+    }
+  }
+}

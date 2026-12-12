@@ -1,0 +1,92 @@
+{
+  "elapsed_s": 4.1,
+  "walsh_energy_share_E_rk": [
+    [
+      0.93259,
+      0.06724,
+      0.00017,
+      0.0
+    ],
+    [
+      0.92361,
+      0.0758,
+      0.00058,
+      1e-05
+    ],
+    [
+      0.91421,
+      0.08469,
+      0.00109,
+      1e-05
+    ],
+    [
+      0.90641,
+      0.09197,
+      0.00159,
+      2e-05
+    ]
+  ],
+  "walsh_wnorm_stacking_rk": [
+    [
+      0.061882,
+      0.793515,
+      15.553431,
+      214.502515
+    ],
+    [
+      0.006485,
+      0.135337,
+      3.414987,
+      28.382469
+    ],
+    [
+      0.00342,
+      0.069676,
+      1.734747,
+      14.376981
+    ],
+    [
+      0.002303,
+      0.043663,
+      1.078497,
+      8.909309
+    ]
+  ],
+  "walsh_actual_1step_err_by_k": [
+    0.001309,
+    0.021355,
+    0.451884,
+    6.530733
+  ],
+  "partner_C2_grpo_vs_additive": {
+    "grpo": 0.54998,
+    "additive": 0.0
+  },
+  "write_prereq_ratio_V3": 0.0425,
+  "attn_paraphrase_by_loop": {
+    "loop_1": {
+      "shortcut_flips": 17,
+      "invariant_heads": 10,
+      "v3_sign_match": 9,
+      "mean_abs_I_V3": 0.1746
+    },
+    "loop_2": {
+      "shortcut_flips": 18,
+      "invariant_heads": 11,
+      "v3_sign_match": 10,
+      "mean_abs_I_V3": 0.1706
+    },
+    "loop_3": {
+      "shortcut_flips": 24,
+      "invariant_heads": 6,
+      "v3_sign_match": 5,
+      "mean_abs_I_V3": 0.2601
+    },
+    "loop_4": {
+      "shortcut_flips": 25,
+      "invariant_heads": 6,
+      "v3_sign_match": 6,
+      "mean_abs_I_V3": 0.3614
+    }
+  }
+}

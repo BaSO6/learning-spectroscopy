@@ -1,0 +1,293 @@
+{
+  "salt": "90343d8cb4490404ed5f3563a3060f075548ab2cd402a851dbdec102c65cd2b3",
+  "specs": {
+    "99e7f3bf202d926814c515f7": [
+      "equal",
+      [
+        "adamw",
+        0.65,
+        "token",
+        1.0
+      ]
+    ],
+    "567ced6e0808f78df55cb3ce": [
+      "equal",
+      [
+        "sgd",
+        0.65,
+        "sequence",
+        1.0
+      ]
+    ],
+    "b712492b2691e8d7f6bfa01e": [
+      "equal",
+      [
+        "adamw",
+        0.65,
+        "sequence",
+        1.0
+      ]
+    ],
+    "e56c24db40d5d1da3f8e53df": [
+      "equal",
+      [
+        "adamw",
+        0.65,
+        "token",
+        2.0
+      ]
+    ],
+    "baf5effcd4e2e3c5631c4d41": [
+      "equal",
+      [
+        "adamw",
+        0.0,
+        "sequence",
+        2.0
+      ]
+    ],
+    "e915d70684a3d102e0ca2a5e": [
+      "equal",
+      [
+        "sgd",
+        0.65,
+        "sequence",
+        2.0
+      ]
+    ],
+    "c926017a62539d7b96aeb525": [
+      "equal",
+      [
+        "sgd",
+        0.0,
+        "sequence",
+        2.0
+      ]
+    ],
+    "b9e36c3f044d65333d4b8bbe": [
+      "equal",
+      [
+        "sgd",
+        0.65,
+        "token",
+        2.0
+      ]
+    ],
+    "d886ee44e6d456aa67305bda": [
+      "equal",
+      [
+        "adamw",
+        0.65,
+        "sequence",
+        2.0
+      ]
+    ],
+    "bc550481ecc15f61efac0a2e": [
+      "equal",
+      [
+        "adamw",
+        0.0,
+        "token",
+        2.0
+      ]
+    ],
+    "268ece7f56ec7918ce266e19": [
+      "equal",
+      [
+        "adamw",
+        0.0,
+        "sequence",
+        1.0
+      ]
+    ],
+    "b2e7d9f4fe6f155bbd765967": [
+      "equal",
+      [
+        "adamw",
+        0.0,
+        "token",
+        1.0
+      ]
+    ],
+    "48c3e91fd5bb478b60f5f01f": [
+      "equal",
+      [
+        "sgd",
+        0.0,
+        "sequence",
+        1.0
+      ]
+    ],
+    "f04c30679b5210f3a1d1460a": [
+      "equal",
+      [
+        "sgd",
+        0.0,
+        "token",
+        2.0
+      ]
+    ],
+    "145ac30d88754bac0495391e": [
+      "equal",
+      [
+        "sgd",
+        0.65,
+        "token",
+        1.0
+      ]
+    ],
+    "5e150ef1f7e41b669967bf95": [
+      "equal",
+      [
+        "sgd",
+        0.0,
+        "token",
+        1.0
+      ]
+    ],
+    "18a3a0751117ed7d5fbca9dc": [
+      "varied",
+      [
+        "sgd",
+        0.65,
+        "token",
+        2.0
+      ]
+    ],
+    "20d8434a70e5a90954eddcf0": [
+      "varied",
+      [
+        "sgd",
+        0.0,
+        "sequence",
+        1.0
+      ]
+    ],
+    "0af1c35fe9b67fdb69ac0e0f": [
+      "varied",
+      [
+        "adamw",
+        0.0,
+        "token",
+        1.0
+      ]
+    ],
+    "5c2f0331771c4bee5407f322": [
+      "varied",
+      [
+        "sgd",
+        0.65,
+        "token",
+        1.0
+      ]
+    ],
+    "e1834e6d71c12a65f67ae1e9": [
+      "varied",
+      [
+        "adamw",
+        0.65,
+        "token",
+        1.0
+      ]
+    ],
+    "4ac8bbadd1275e0bd65f96ec": [
+      "varied",
+      [
+        "adamw",
+        0.65,
+        "token",
+        2.0
+      ]
+    ],
+    "799bf8b60d120b6a019a62b4": [
+      "varied",
+      [
+        "sgd",
+        0.65,
+        "sequence",
+        2.0
+      ]
+    ],
+    "7a750bade91a6aa2e4274ccd": [
+      "varied",
+      [
+        "sgd",
+        0.0,
+        "token",
+        1.0
+      ]
+    ],
+    "929701a05a9beb3c8bf7b2d6": [
+      "varied",
+      [
+        "adamw",
+        0.0,
+        "sequence",
+        1.0
+      ]
+    ],
+    "b58fefd6c9f9cc7f8d5fdd7f": [
+      "varied",
+      [
+        "sgd",
+        0.65,
+        "sequence",
+        1.0
+      ]
+    ],
+    "30d41196a407277a6ad1c58c": [
+      "varied",
+      [
+        "sgd",
+        0.0,
+        "token",
+        2.0
+      ]
+    ],
+    "217258143ec0ca5eb624a2da": [
+      "varied",
+      [
+        "adamw",
+        0.0,
+        "token",
+        2.0
+      ]
+    ],
+    "a2a4ca0b60645c121f6da343": [
+      "varied",
+      [
+        "adamw",
+        0.0,
+        "sequence",
+        2.0
+      ]
+    ],
+    "45ab3f2928fe62c1a664577f": [
+      "varied",
+      [
+        "adamw",
+        0.65,
+        "sequence",
+        2.0
+      ]
+    ],
+    "3f6659d8ec292100888af09b": [
+      "varied",
+      [
+        "adamw",
+        0.65,
+        "sequence",
+        1.0
+      ]
+    ],
+    "3a4081476fc0fcc9f9333b9f": [
+      "varied",
+      [
+        "sgd",
+        0.0,
+        "sequence",
+        2.0
+      ]
+    ]
+  }
+}

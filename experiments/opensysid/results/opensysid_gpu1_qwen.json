@@ -1,0 +1,32 @@
+{
+  "elapsed_s": 129.8,
+  "peak_vram_gb": 14.54,
+  "mcr2_subspace_4fam": {
+    "delta_R": 8.6035,
+    "perm_null_mean": 8.755,
+    "z_score": -0.34
+  },
+  "lofo_dictionary_auroc": {
+    "data": {
+      "res_in": 0.3682,
+      "res_out": 0.5316,
+      "auroc": 0.6667
+    },
+    "sup": {
+      "res_in": 0.4205,
+      "res_out": 0.4007,
+      "auroc": 0.4792
+    },
+    "rl": {
+      "res_in": 0.4377,
+      "res_out": 0.3871,
+      "auroc": 0.4583
+    },
+    "opt": {
+      "res_in": 0.4301,
+      "res_out": 0.3701,
+      "auroc": 0.375
+    }
+  },
+  "same_ce_uniform_vs_hard_curriculum": "1/4"
+}

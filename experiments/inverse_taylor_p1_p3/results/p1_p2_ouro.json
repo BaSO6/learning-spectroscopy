@@ -1,0 +1,223 @@
+{
+  "experiment": "P1_P2_real_ouro_79.7M",
+  "elapsed_sec": 851.1738693714142,
+  "trainable_params": 79691776,
+  "arms": {
+    "D0_plain": {
+      "ord_acc": 1.0,
+      "p1a_inverse_taylor": {
+        "additive_zero_xy": {
+          "dx_cos": 0.5264919180649188,
+          "dy_cos": 0.6215412650791746,
+          "dxx_cos": 0.24864337081311397,
+          "dxy_cos": null,
+          "dyy_cos": 0.30296233782498244,
+          "true_xy_to_dx_ratio": 3.41188937422547e-07,
+          "latent_xy_to_dx_ratio": 0.7172604538445312,
+          "naive_output_xy_to_dx_ratio": 1.0352278392410048,
+          "fp_reduction_factor": 1.4433081228593023
+        },
+        "interactive_cubic": {
+          "dx_cos": 0.44965195942971264,
+          "dy_cos": 0.5756521363494302,
+          "dxx_cos": 0.3033822331746316,
+          "dxy_cos": 0.7116675524160008,
+          "dyy_cos": 0.4053350302025709,
+          "true_xy_to_dx_ratio": 1.0539731615223027,
+          "latent_xy_to_dx_ratio": 0.8612650195038449,
+          "naive_output_xy_to_dx_ratio": 1.1598702964336185,
+          "fp_reduction_factor": null
+        }
+      },
+      "p1b_stochastic_vs_expectation": {
+        "K64_rep4": {
+          "R2_vs_CondExpectation_E_U": -1.414374063844289,
+          "cos_vs_CondExpectation_E_U": 0.9067756024376117,
+          "R2_vs_SingleDraw_U_xi": -0.9805944651844243,
+          "unseen_probe_R2": 0.6127100590144952,
+          "stoch_95pct_interval_coverage": 0.8326822916666666
+        },
+        "K128_rep1": {
+          "R2_vs_CondExpectation_E_U": -0.10266813686175413,
+          "cos_vs_CondExpectation_E_U": 0.9679317575998183,
+          "R2_vs_SingleDraw_U_xi": -0.24642584955724778,
+          "unseen_probe_R2": 0.54118924641235,
+          "stoch_95pct_interval_coverage": 0.7272135416666666
+        },
+        "K128_rep4": {
+          "R2_vs_CondExpectation_E_U": 0.2243061746707401,
+          "cos_vs_CondExpectation_E_U": 0.96972062558545,
+          "R2_vs_SingleDraw_U_xi": -0.01313748038135687,
+          "unseen_probe_R2": 0.8176424789343077,
+          "stoch_95pct_interval_coverage": 0.994140625
+        },
+        "K128_rep8": {
+          "R2_vs_CondExpectation_E_U": 0.14147045247230883,
+          "cos_vs_CondExpectation_E_U": 0.9701435725739906,
+          "R2_vs_SingleDraw_U_xi": -0.07506689794352117,
+          "unseen_probe_R2": 0.7917789646671809,
+          "stoch_95pct_interval_coverage": 0.9993489583333334
+        }
+      },
+      "p2_equal_budget_79M": {
+        "Last_x48": {
+          "n_obs": 48,
+          "block_flops": 192,
+          "sigma_min": 8.874646881558917,
+          "whitened_I_lambda_min": 6321319.764724204,
+          "target_alignment": 0.028891887607199733,
+          "target_weighted_inv_info": 1.784709827620648e-08,
+          "rel_obs_resid": 0.37899109574220347,
+          "param_R2": -3.510256477359327,
+          "dir_cos": 0.8327195678390515,
+          "unseen_probe_R2": 0.169292609788532
+        },
+        "4Loop_x12": {
+          "n_obs": 48,
+          "block_flops": 48,
+          "sigma_min": 2.9421206069313017,
+          "whitened_I_lambda_min": 6542167.921188083,
+          "target_alignment": 0.03474887163522291,
+          "target_weighted_inv_info": 1.6803101302012804e-08,
+          "rel_obs_resid": 0.3649704834065938,
+          "param_R2": -3.3442806955919666,
+          "dir_cos": 0.8284085183506735,
+          "unseen_probe_R2": 0.27163316290633277
+        },
+        "8Loop_x6": {
+          "n_obs": 48,
+          "block_flops": 48,
+          "sigma_min": 12.19426065369842,
+          "whitened_I_lambda_min": 23201405.33086926,
+          "target_alignment": 0.04183770288742787,
+          "target_weighted_inv_info": 2.6231097355561485e-09,
+          "rel_obs_resid": 0.2502091631002676,
+          "param_R2": 0.23158610321011752,
+          "dir_cos": 0.9694526164730473,
+          "unseen_probe_R2": 0.8419171834983731
+        },
+        "FLOP48_Last_x12": {
+          "n_obs": 12,
+          "block_flops": 48,
+          "sigma_min": 0.08483762626285064,
+          "whitened_I_lambda_min": 292.1206627407071,
+          "target_alignment": 0.03448729087092903,
+          "target_weighted_inv_info": 1.0389146452568975e-07,
+          "rel_obs_resid": 0.3632822887877659,
+          "param_R2": -3.5861883692512038,
+          "dir_cos": 0.8134650090591626,
+          "unseen_probe_R2": 0.2167355928860767
+        }
+      },
+      "arm_sec": 420.4211301803589
+    },
+    "D4_prospective": {
+      "ord_acc": 1.0,
+      "p1a_inverse_taylor": {
+        "additive_zero_xy": {
+          "dx_cos": 0.9997846752823399,
+          "dy_cos": 0.999766440657712,
+          "dxx_cos": 0.9948704903212592,
+          "dxy_cos": null,
+          "dyy_cos": 0.9012416014902569,
+          "true_xy_to_dx_ratio": 2.1915210144357823e-06,
+          "latent_xy_to_dx_ratio": 0.08452519754877456,
+          "naive_output_xy_to_dx_ratio": 0.006192450393283822,
+          "fp_reduction_factor": 0.0732615903043262
+        },
+        "interactive_cubic": {
+          "dx_cos": 0.9903016655311904,
+          "dy_cos": 0.9860423253771875,
+          "dxx_cos": 0.692366159842732,
+          "dxy_cos": 0.9992744770912846,
+          "dyy_cos": 0.605725455144987,
+          "true_xy_to_dx_ratio": 5.6052627106101305,
+          "latent_xy_to_dx_ratio": 4.99192303197699,
+          "naive_output_xy_to_dx_ratio": 8.058206406373849,
+          "fp_reduction_factor": null
+        }
+      },
+      "p1b_stochastic_vs_expectation": {
+        "K64_rep4": {
+          "R2_vs_CondExpectation_E_U": 0.7733469436494957,
+          "cos_vs_CondExpectation_E_U": 0.9953012257709766,
+          "R2_vs_SingleDraw_U_xi": 0.23963313739798353,
+          "unseen_probe_R2": 0.876118395649447,
+          "stoch_95pct_interval_coverage": 0.9973958333333334
+        },
+        "K128_rep1": {
+          "R2_vs_CondExpectation_E_U": 0.2105467249348838,
+          "cos_vs_CondExpectation_E_U": 0.9851190723708065,
+          "R2_vs_SingleDraw_U_xi": -0.2430249715973185,
+          "unseen_probe_R2": 0.5175510156532925,
+          "stoch_95pct_interval_coverage": 0.84375
+        },
+        "K128_rep4": {
+          "R2_vs_CondExpectation_E_U": 0.7876775568015297,
+          "cos_vs_CondExpectation_E_U": 0.9950925320811688,
+          "R2_vs_SingleDraw_U_xi": 0.25303834528072855,
+          "unseen_probe_R2": 0.9063836402251816,
+          "stoch_95pct_interval_coverage": 0.9856770833333334
+        },
+        "K128_rep8": {
+          "R2_vs_CondExpectation_E_U": 0.7755882116283729,
+          "cos_vs_CondExpectation_E_U": 0.9952273821772818,
+          "R2_vs_SingleDraw_U_xi": 0.1864139409838237,
+          "unseen_probe_R2": 0.8957758756696826,
+          "stoch_95pct_interval_coverage": 0.9993489583333334
+        }
+      },
+      "p2_equal_budget_79M": {
+        "Last_x48": {
+          "n_obs": 48,
+          "block_flops": 192,
+          "sigma_min": 6.804724196688023,
+          "whitened_I_lambda_min": 430959762.65669495,
+          "target_alignment": 0.3280267278712478,
+          "target_weighted_inv_info": 1.5760112644169774e-10,
+          "rel_obs_resid": 0.06155542149147112,
+          "param_R2": 0.9149390871284564,
+          "dir_cos": 0.9986928178688657,
+          "unseen_probe_R2": 0.9237685524702647
+        },
+        "4Loop_x12": {
+          "n_obs": 48,
+          "block_flops": 48,
+          "sigma_min": 2.6644053238021947,
+          "whitened_I_lambda_min": 114346545.31007482,
+          "target_alignment": 0.30596301677861976,
+          "target_weighted_inv_info": 3.20018942268254e-10,
+          "rel_obs_resid": 0.06223466619468534,
+          "param_R2": 0.9119909654973544,
+          "dir_cos": 0.9985863855977481,
+          "unseen_probe_R2": 0.9249115888701777
+        },
+        "8Loop_x6": {
+          "n_obs": 48,
+          "block_flops": 48,
+          "sigma_min": 5.13613020970798,
+          "whitened_I_lambda_min": 223155894.95370975,
+          "target_alignment": 0.37630153433196656,
+          "target_weighted_inv_info": 1.5400492221275142e-10,
+          "rel_obs_resid": 0.06655444023892945,
+          "param_R2": 0.9083582468224264,
+          "dir_cos": 0.9985973524160305,
+          "unseen_probe_R2": 0.9279154448832985
+        },
+        "FLOP48_Last_x12": {
+          "n_obs": 12,
+          "block_flops": 48,
+          "sigma_min": 0.6374673190231512,
+          "whitened_I_lambda_min": 437549.03201456316,
+          "target_alignment": 0.3412129052159363,
+          "target_weighted_inv_info": 3.326797034835132e-08,
+          "rel_obs_resid": 0.060824505854468656,
+          "param_R2": 0.7947347672090823,
+          "dir_cos": 0.9925191523856777,
+          "unseen_probe_R2": 0.9186416581206774
+        }
+      },
+      "arm_sec": 426.2404067516327
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "project": "Learning to Observe Learning: Final Closing Experiments (N4-N7)",
+  "date": "2026-12-05",
+  "hardware": {
+    "huawei": "2x NVIDIA A100-80GB (FP32, allow_tf32=False, exact Student-t 95% CIs df=5)",
+    "zenith": "1x NVIDIA A100-80GB (FP32, allow_tf32=False, ByteDance/Ouro-1.4B & Qwen2.5-7B-Instruct)"
+  },
+  "gpu_wall_time_sec": {
+    "n4_qwen7b_causal": 512.2,
+    "n5_ouro_blind_3p": 171.7,
+    "n6_rank_boundary": 148.6,
+    "n7_huginn_loop_clone": 87.3,
+    "total_sec": 919.8
+  },
+  "scripts": [
+    "scripts/sealed_third_party_trainer.py",
+    "scripts/exp_n4_qwen7b_causal_zenith.py",
+    "scripts/exp_n5_ouro_blind_3p_zenith.py",
+    "scripts/exp_n6_rank_boundary_gpu0.py",
+    "scripts/exp_n7_huginn_loop_clone_gpu1.py",
+    "scripts/generate_n4_n7_figures.py"
+  ],
+  "results_json": [
+    "results/n4_qwen7b_causal.json",
+    "results/n5_ouro_blind_3p.json",
+    "results/n6_rank_boundary.json",
+    "results/n7_huginn_loop_clone.json"
+  ],
+  "figures": [
+    "figures/fig01_n4_qwen7b_d5_causality.png",
+    "figures/fig02_n5_ouro_blind_3rd_party.png",
+    "figures/fig03_n6_rank_boundary_phase.png",
+    "figures/fig04_n7_huginn_loop_clone.png"
+  ],
+  "headline_metrics": {
+    "N4_Qwen7B_D5_3seed_param_R2": [0.9946, 0.0009],
+    "N4_Qwen7B_D5_vs_D4_rel_nonlin_resid": [0.0019, 0.0040],
+    "N5_Ouro_3P_Blind_D4_vs_D0_param_R2": [0.9370, 0.8268],
+    "N5_Ouro_3P_Blind_D4_vs_D0_dxy_cos": [0.936, 0.459],
+    "N5_Ouro_3P_Blind_D4_vs_D0_ds_cos": [0.646, -0.768],
+    "N5_Ouro_3P_Blind_D4_clone16_R2_and_probe_cos": [0.9450, 0.9984],
+    "N6_D4_k8_4blind_cos_and_AUROC": [0.410, 0.771],
+    "N7_Huginn_Loop_8Loopx6_vs_FLOP48_Lastx12_param_R2": [0.8202, 0.7073],
+    "N7_Huginn_Loop_clone16_traj_cos_and_probe_cos": [0.9632, 0.9823]
+  }
+}

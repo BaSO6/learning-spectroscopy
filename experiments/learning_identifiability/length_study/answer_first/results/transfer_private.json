@@ -1,0 +1,901 @@
+{
+  "salt": "1f95518c61b1b09590c264f7bfb96813e22133ea0bde422d127dc615db7f763c",
+  "trials": {
+    "cdd4f406f1ef5c3a476577da": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "c8726d8207aecf3a2f9f27ac": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "ac7f4d83ebf5152cc2e33a69": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "6c2bc05fc6401e903ec395b9": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "078a535e414c339afc5d8fe1": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "1c3763a51ea7b1f3b50dc662": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "4d09438f6ba66d6b4aeac8df": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "afd66f0baad84fb4d177add0": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "e9f690ca2f929f3b27df9c26": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "e1a302bc4bb1a1853d1a8b31": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "a001e65d1a402c2a8b4cacff": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "145d8b43834c766e09dae8ec": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "b0ee3fd1a79646e267b882aa": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "267b7a4ef26f6df850760da2": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "cba5ed4d45a8361164aab709": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "5222390a99ef097f32e5ddef": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "54a67dfbad83deb6f64778f0": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "a4535a7eb7064e53ab9e90cc": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "a826af0f77c070ef5bcdf124": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "3b19dde1a3097466951e9048": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "127b54566ab9f448fa5eb930": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "5fe45c1f845c6ec34b4932f7": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "f1b84886901ea1cca9cbbce8": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "0ea7c7c00274cb6ade0eb6a2": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "37bc7fd898349f345c2759c9": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "3100f1bcb4e98b584dd84f8f": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "3b0aca1eea12d3e1e926f451": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "1079e5475aa4ed5f33b324b7": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "45b39c02f01736182a2c477a": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "a0e3418ef93f47d50ba4396f": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "cabd688106955872058c2000": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "3eb568eaf3ef034ae423ed73": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "e47dfb3ebe165320c727d93c": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "0cbf22a9fac61790b7db8fda": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "3537c711f73e83f00ba6ac03": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "d134477dc317649580efd249": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "4c5a0c753e700c06ba07cf1d": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "b05052ac25f45de9be33ffd5": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "e47e914d0d5365fc492a2010": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "9de1cdcd0a2cea569eef2dad": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "1caf89de957ad83a1d54cb9a": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "16c8fa933f7a98ff555846fe": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "01946975c5889201d690e8f4": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "23379845def7371ed60bc2cf": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "709a57b81efa1e098142e96c": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "b344bbdbadc779266fba9970": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "002987338f64b0e1ae65b9bc": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "118f693b22a733330532aad7": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "9f1919d11391b1c0f3ba6347": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "b7cf4bc2cc8ec13a2a010fc9": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "7286090bc47abf7fbaf67f30": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "e0a7fd24497f6ef0a51fa048": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "a24754ed7cd3296d257ca954": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "aa1e3e6feaf2801d819095aa": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "6c8a546b5b3aded6ff750083": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "6f1b5c7424231049e79b568e": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "9f14308c54fd17d052c9e1c6": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "f7128d4d3df714c919a8cfdc": {
+      "optimizer": "adamw",
+      "seed": 85906,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "1292d49c0a8ea19d833666b0": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "292864de841ca420e4d58819": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "0d994bdd2422f48846113af2": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "7b7cb176c996e7a516cab5e9": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "b5b77d72b2b8e04f65ded0a4": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "88cd02b1716a1d01e559bf52": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "b88adeedd691a9d00bbd4eae": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "b848bc6961779fc81ad85a17": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "18773ac715134966e4469237": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "f5d7c8995be3e870a4dc52a6": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "1536fb004dd4ddfeef24570a": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "62955834eb9f1ca44fda0a12": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "da365996a78d3b011aa57df7": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "d3d484f435110443fe1569bc": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "7754beba1019e708d4349ec0": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "071a4d69a87e33bde165a81c": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "3c37aa9c6122f3e9607c7678": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "4478d55c11a79e4cad3c93ae": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "bdfafec9319a4ba4408b495c": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "f869c762563cd724b2d1c540": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "ac6b312d9eac61c776e01086": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "427771a4bee07b9afa3502f5": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "b09141da6d96e998f984bc75": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "b39a3bc159e1057c56cebf33": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "dc3cbaf8fa9d14387c3dd0b8": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "93d199b3710adbe05fbbf825": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "bad05fc3464fe10f3cf8234c": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "dc5da07026cc36921995551d": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "15a3b2f411b46de6f8e25c1b": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "b67a4e22733ca16c540d6966": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "6f64813fe89b693bcf6df551": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "8fa0673100fa2c3c538463a8": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "76a073e5e423cc360ecac9d1": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "e3b22a558076e6f8f3f979f1": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "74c356db668929da2b89b95d": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "04908963c10e300fb1290edc": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "22b67f755df5ee284c267898": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "e9c0af0f9a099b29b0c9d10b": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "0e3c588329ee74d715454fab": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "350f45779635d5292691e8db": {
+      "optimizer": "sgd",
+      "seed": 85902,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "62d2fa5e5db3e81866fc7911": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "b48afb626329d352f7785bf5": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "998a750a3f3b3644b0b3c20a": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000125,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "2b0c76862cdab0f31e44be58": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "263ac16d8a0da1f7f77b28ad": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "5befe5003b32c10ed3e24a84": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "c5b4d408e2d41822eb205cd2": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "3d00da39a3238ba508497577": {
+      "optimizer": "sgd",
+      "seed": 85903,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "6a2df76d7ed8d68e3659b394": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "241cfdaa6a24e3738e834e0b": {
+      "optimizer": "sgd",
+      "seed": 85907,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "5a0c44f0d84724d86fe9ebca": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "3abbcacb46fcaf10b932dc22": {
+      "optimizer": "sgd",
+      "seed": 85901,
+      "rate": 0.000175,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "a3114ce469b40b0ff70f109f": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "0cdff5ac79753662c33519a8": {
+      "optimizer": "adamw",
+      "seed": 85908,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "8c59f54a3f4178a768fae082": {
+      "optimizer": "adamw",
+      "seed": 85905,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "3ee990b8baa31df92a8ffe54": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "92d7c2bd45bf9cacd47eeb7a": {
+      "optimizer": "adamw",
+      "seed": 85904,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "0d042e6a856225cd4f518ea1": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "ba6314fe95e7b1733ede1df9": {
+      "optimizer": "adamw",
+      "seed": 85903,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "65f43254aa46e487859bfb86": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "1212b3a4f5aa45d4d18745e9": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "8fef63b65a2a6b11a66318d0": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "797fec1f2e5158a23a57ce62": {
+      "optimizer": "adamw",
+      "seed": 85901,
+      "rate": 1.5e-05,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "93a076918272b03ffcea835e": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 2.5e-05,
+      "momentum": 0.8,
+      "rule": "sequence"
+    },
+    "c18ebd9a30ea68236cb166d0": {
+      "optimizer": "adamw",
+      "seed": 85902,
+      "rate": 1.5e-05,
+      "momentum": 0.8,
+      "rule": "token"
+    },
+    "9a4dbfc55aaecbd1bc88cea4": {
+      "optimizer": "sgd",
+      "seed": 85908,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "fea01866cd0de5720ae6a479": {
+      "optimizer": "adamw",
+      "seed": 85907,
+      "rate": 2.5e-05,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "dfca602e1f3253847227c5e8": {
+      "optimizer": "sgd",
+      "seed": 85904,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "token"
+    },
+    "c9cd65d2124f75e441d9155e": {
+      "optimizer": "sgd",
+      "seed": 85906,
+      "rate": 0.000175,
+      "momentum": 0.25,
+      "rule": "sequence"
+    },
+    "3b785cb952fca38cd0ebf4a7": {
+      "optimizer": "sgd",
+      "seed": 85905,
+      "rate": 0.000125,
+      "momentum": 0.25,
+      "rule": "token"
+    }
+  }
+}
