@@ -85,7 +85,7 @@ In Fig. 5c, 16 probes × four read depths give **64 components**. Three domains 
 
 ## Supplementary experiments and source provenance
 
-[Supplementary records](https://github.com/BaSO6/learning-spectroscopy/releases/tag/supplementary-records-v1) are distributed by topic. Implementations are browsable in [supporting/](supporting/). The member [inventory](checksums/supplementary-files.tsv) gives the extraction path, size and digest of each file. This keeps the main checkout small enough to review. For example, to reconstruct the backward-path study directories alongside their original scripts:
+[Supplementary records](https://github.com/BaSO6/learning-spectroscopy/releases/tag/supplementary-records-v1) are distributed by topic. Implementations are browsable in [supporting/](supporting/). The [review release](https://github.com/BaSO6/learning-spectroscopy/releases/tag/v1.0.0-review) also includes the original standalone figure exports and check reports as `supporting-figures.zip`. Extract it from the root of the tagged checkout to follow the historical report links. The member [inventory](checksums/supplementary-files.tsv) gives the extraction path, size and digest of each file. This keeps the main checkout small enough to review. For example, to reconstruct the backward-path study directories alongside their original scripts:
 
 ```bash
 gh release download supplementary-records-v1 --pattern backward-path.zip --dir review-assets/supplement
