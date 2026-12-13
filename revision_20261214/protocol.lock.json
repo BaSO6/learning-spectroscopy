@@ -1,0 +1,29 @@
+{
+  "protocol_version": "codex_followup_20261213_confirm_v1",
+  "locked_at_utc": "2026-12-13T08:00:00Z",
+  "base_model": "ByteDance/Ouro-1.4B (FP32, allow_tf32=False, layers 20-23 q/o/down = 79,691,776 params)",
+  "e1b_confirmation": {
+    "design": "8 completely new independent paired blocks (fresh preparation seeds 2026121401..2026121408, each with its own disjoint 3 test streams)",
+    "arms": ["matched", "task_only", "structured", "bridge_opt"],
+    "estimators": ["orig_linear", "ad_chord_gn"],
+    "support_budget": "Exact original 24 single-step + 8 two-step episodes (0 extra trainer queries; ad_chord_gn uses exact AD Jacobian + all 32 already-observed step-1 responses + LOO-CV ridge + Chord Gauss-Newton iterative refinement)",
+    "primary_endpoint": "16-step autonomous R3 pooled relative L2 parameter displacement across Product, Difference, Complement on common untouched starting point",
+    "primary_comparisons": [
+      "bridge_opt+ad_chord_gn vs matched+orig_linear (practical threshold: >=20% relative drop and 95% paired CI upper bound < 0)",
+      "structured+ad_chord_gn vs matched+orig_linear",
+      "ad_chord_gn vs orig_linear within each preparation arm (isolating estimator vs preparation contribution)",
+      "bridge_opt+ad_chord_gn vs task_only+ad_chord_gn and matched+ad_chord_gn"
+    ],
+    "secondary_endpoints": ["441-point grid a-RMSE", "momentum |lam_hat - lam|", "R2 fixed-action error", "per-task R3 (Product, Difference, Complement)"]
+  },
+  "p1_protocol": {
+    "access_levels": ["P1_PRE (proxy calibration only, zero test updates/spans seen)", "P1_SPAN (test span V known, zero test updates/responses seen)"],
+    "sources": ["arith_add_sub", "arith_mul_comp", "sciq_qa", "squad_ce"],
+    "arms": ["untouched", "matched", "task_only", "structured", "bridge_opt", "perm_control"],
+    "primary_metric": "Equal-weighted mean across sources of sum(||z_hat - z||) / sum(||z||), under both noiseless (sigma=0) and readout noise (sigma=0.01), plus damped Gauss-Newton nonlinear baseline"
+  },
+  "e3_protocol": {
+    "dev_gate": "eta=4.375e-5, norm-scaled FD (h_i=5e-4/||u_i||) and exact AD, verified on original 8 SQuAD dev items + 8 new disjoint items x 3 credit vectors",
+    "recovery_and_intervention": "48 single + 16 pair episodes, 24 counterfactual peer interventions, anonymous conditions A (gamma=0.60) and B (gamma=0.00) under independent v2 evaluator key"
+  }
+}
